@@ -11,7 +11,7 @@ public class Matrix<T> where T : INumberBase<T>
 
     public int RowCount => _rows;
     public int ColumnCount => _columns;
-    public int FlattenedLength => _rows * _columns;
+    public long FlattenedLength => (long)_rows * _columns;
 
     public Matrix(int rows, int columns)
     {

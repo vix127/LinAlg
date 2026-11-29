@@ -1,6 +1,4 @@
-﻿using System;
-using System.Data.Common;
-using System.Numerics;
+﻿using System.Numerics;
 using System.Runtime.CompilerServices;
 
 namespace LinAlg;

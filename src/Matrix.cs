@@ -31,7 +31,7 @@ public class Matrix<T> where T : INumberBase<T>
             if (columnIndex is < 0 || columnIndex >= _columns)
                 throw new IndexOutOfRangeException($"Column index {columnIndex} is out of range.");
 
-            return _values[rowIndex, columnIndex] = _values[rowIndex, columnIndex];
+            return _values[rowIndex, columnIndex];
         }
 
         set

@@ -1,5 +1,5 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/LinAlg.csproj" />
+    <Project Path="src/LinAlg/LinAlg.csproj" />
   </Folder>
 </Solution>

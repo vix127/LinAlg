@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data.Common;
 using System.Numerics;
 
 namespace LinAlg;
@@ -7,7 +8,7 @@ public class Matrix<T> where T : INumberBase<T>
 {
     private readonly int _rows;
     private readonly int _columns;
-    private T[,] _values;
+    private T[] _values;
 
     public int RowCount => _rows;
     public int ColumnCount => _columns;
@@ -15,34 +16,35 @@ public class Matrix<T> where T : INumberBase<T>
 
     public Matrix(int rows, int columns)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(rows);
+        ArgumentOutOfRangeException.ThrowIfNegative(columns);
+
+        int length = checked(rows * columns);
+
         _rows = rows;
         _columns = columns;
 
-        _values = new T[_rows, _columns];
+        _values = new T[length];
     }
 
-    public T this[int rowIndex, int columnIndex]
+    public T this[int row, int column]
     {
         get
         {
-            if (rowIndex is < 0 || rowIndex >= _rows)
-                throw new IndexOutOfRangeException($"Row index {rowIndex} is out of range.");
+            if ((uint)row >= (uint)_rows ||
+                (uint)column >= (uint)_columns)
+                throw new IndexOutOfRangeException("Row or column value out of bounds");
 
-            if (columnIndex is < 0 || columnIndex >= _columns)
-                throw new IndexOutOfRangeException($"Column index {columnIndex} is out of range.");
-
-            return _values[rowIndex, columnIndex] = _values[rowIndex, columnIndex];
+            return _values[row * ColumnCount + column];
         }
 
         set
         {
-            if (rowIndex is < 0 || rowIndex >= _rows)
-                throw new IndexOutOfRangeException($"Row index {rowIndex} is out of range.");
+            if ((uint)row >= (uint)_rows ||
+                (uint)column >= (uint)_columns)
+                throw new IndexOutOfRangeException("Row or column value out of bounds");
 
-            if (columnIndex is < 0 || columnIndex >= _columns)
-                throw new IndexOutOfRangeException($"Column index {columnIndex} is out of range.");
-
-            _values[rowIndex, columnIndex] = value;
+            _values[row * ColumnCount + column] = value;
         }
     }
 }

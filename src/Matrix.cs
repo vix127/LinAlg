@@ -16,10 +16,15 @@ public class Matrix<T> where T : INumberBase<T>
 
     public Matrix(int rows, int columns)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(rows);
+        ArgumentOutOfRangeException.ThrowIfNegative(columns);
+
+        int length = checked(rows * columns);
+
         _rows = rows;
         _columns = columns;
 
-        _values = new T[rows * columns];
+        _values = new T[length];
     }
 
     public T this[int row, int column]

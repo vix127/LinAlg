@@ -48,6 +48,16 @@ public class Matrix<T> where T : INumberBase<T>
         }
     }
 
+    public T UncheckedGet(int row, int column)
+    {
+        return _values[row * ColumnCount + column];
+    }
+
+    public void UncheckedSet(int row, int column, T value)
+    {
+        _values[row * ColumnCount + column] = value;
+    }
+
     public Span<T> AsSpan()
     {
         return new(_values);

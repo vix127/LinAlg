@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data.Common;
 using System.Numerics;
+using System.Runtime.CompilerServices;
 
 namespace LinAlg;
 
@@ -48,11 +49,13 @@ public class Matrix<T> where T : INumberBase<T>
         }
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public T UncheckedGet(int row, int column)
     {
         return _values[row * ColumnCount + column];
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UncheckedSet(int row, int column, T value)
     {
         _values[row * ColumnCount + column] = value;

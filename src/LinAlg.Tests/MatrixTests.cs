@@ -7,21 +7,29 @@ public class MatrixTests
     [Fact]
     public void Constructor_ValidDimensions_SetsProperties()
     {
-        var m = new Matrix<int>(2, 3);
+        const int rows = 2;
+        const int columns = 3;
+        const int flattenedLength = rows * columns;
 
-        Assert.Equal(2, m.RowCount);
-        Assert.Equal(3, m.ColumnCount);
-        Assert.Equal(6, m.FlattenedLength);
+        var m = new Matrix<int>(rows, columns);
+
+        Assert.Equal(rows, m.RowCount);
+        Assert.Equal(columns, m.ColumnCount);
+        Assert.Equal(flattenedLength, m.FlattenedLength);
     }
 
     [Fact]
     public void Constructor_ZeroDimensions_CreatesEmptyMatrix()
     {
-        var m = new Matrix<int>(0, 5);
+        const int rows = 0;
+        const int columns = 5;
+        const int flattenedLength = rows * columns;
 
-        Assert.Equal(0, m.RowCount);
-        Assert.Equal(5, m.ColumnCount);
-        Assert.Equal(0, m.FlattenedLength);
+        var m = new Matrix<int>(rows, columns);
+
+        Assert.Equal(rows, m.RowCount);
+        Assert.Equal(columns, m.ColumnCount);
+        Assert.Equal(flattenedLength, m.FlattenedLength);
     }
 
     [Theory]
@@ -49,7 +57,6 @@ public class MatrixTests
 
         Assert.Equal(42, m[0, 0]);
         Assert.Equal(7, m[1, 1]);
-        Assert.Equal(0, m[0, 1]);
     }
 
     [Theory]

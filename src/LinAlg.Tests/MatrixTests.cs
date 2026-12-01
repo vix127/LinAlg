@@ -126,4 +126,81 @@ public class MatrixTests
 
         Assert.Equal(5, span[1]);
     }
+
+    [Fact]
+    public void Transpose_NonSquareMatrix_SwapsDimensionsAndValues()
+    {
+        var m = new Matrix<int>(2, 3);
+        m[0, 0] = 1;
+        m[0, 1] = 2;
+        m[0, 2] = 3;
+        m[1, 0] = 4;
+        m[1, 1] = 5;
+        m[1, 2] = 6;
+
+        var transposed = m.Transpose();
+
+        Assert.Equal(3, transposed.RowCount);
+        Assert.Equal(2, transposed.ColumnCount);
+
+        Assert.Equal(1, transposed[0, 0]);
+        Assert.Equal(4, transposed[0, 1]);
+        Assert.Equal(2, transposed[1, 0]);
+        Assert.Equal(5, transposed[1, 1]);
+        Assert.Equal(3, transposed[2, 0]);
+        Assert.Equal(6, transposed[2, 1]);
+    }
+
+    [Fact]
+    public void Transpose_SquareMatrix_SwapsElements()
+    {
+        var m = new Matrix<int>(2, 2);
+        m[0, 0] = 1;
+        m[0, 1] = 2;
+        m[1, 0] = 3;
+        m[1, 1] = 4;
+
+        var transposed = m.Transpose();
+
+        Assert.Equal(2, transposed.RowCount);
+        Assert.Equal(2, transposed.ColumnCount);
+
+        Assert.Equal(1, transposed[0, 0]);
+        Assert.Equal(3, transposed[0, 1]);
+        Assert.Equal(2, transposed[1, 0]);
+        Assert.Equal(4, transposed[1, 1]);
+    }
+
+    [Theory]
+    [InlineData(0, 5)]
+    [InlineData(5, 0)]
+    [InlineData(0, 0)]
+    public void Transpose_EmptyMatrix_ReturnsEmptyMatrixWithSwappedDimensions(int rows, int columns)
+    {
+        var m = new Matrix<int>(rows, columns);
+
+        var transposed = m.Transpose();
+
+        Assert.Equal(columns, transposed.RowCount);
+        Assert.Equal(rows, transposed.ColumnCount);
+        Assert.Equal(0, transposed.FlattenedLength);
+    }
+
+    [Fact]
+    public void Transpose_DoesNotModifyOriginal()
+    {
+        var m = new Matrix<int>(1, 2);
+        m[0, 0] = 1;
+        m[0, 1] = 2;
+
+        var transposed = m.Transpose();
+
+        Assert.Equal(1, m.RowCount);
+        Assert.Equal(2, m.ColumnCount);
+        Assert.Equal(1, m[0, 0]);
+        Assert.Equal(2, m[0, 1]);
+
+        transposed[0, 0] = 10;
+        Assert.Equal(1, m[0, 0]);
+    }
 }

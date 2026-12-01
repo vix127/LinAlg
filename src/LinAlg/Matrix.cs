@@ -64,4 +64,19 @@ public class Matrix<T> where T : INumberBase<T>
     {
         return new(_values);
     }
+
+    public Matrix<T> Transpose()
+    {
+        var result = new Matrix<T>(_columns, _rows);
+
+        for (int row = 0; row < _rows; row++)
+        {
+            for (int column = 0; column < _columns; column++)
+            {
+                result.UncheckedSet(column, row, _values[row * _columns + column]);
+            }
+        }
+
+        return result;
+    }
 }

@@ -13,6 +13,7 @@ public class Matrix<T> where T : INumberBase<T>
     public int RowCount => _rows;
     public int ColumnCount => _columns;
     public long FlattenedLength => (long)_rows * _columns;
+    public bool IsSquare => _rows == _columns;
 
     public Matrix(int rows, int columns)
     {
@@ -76,6 +77,26 @@ public class Matrix<T> where T : INumberBase<T>
             {
                 result.UncheckedSet(column, row, _values[row * _columns + column]);
             }
+        }
+
+        return result;
+    }
+}
+
+public static class Matrix
+{
+    public static Matrix<T> IdentityMatrix<T>(Matrix<T> matrix) where T : INumberBase<T>
+    {
+        ArgumentNullException.ThrowIfNull(matrix);
+
+        if (!matrix.IsSquare)
+            throw new ArgumentException("An identity matrix must be square.", nameof(matrix));
+
+        var result = new Matrix<T>(matrix.RowCount, matrix.ColumnCount);
+
+        for (int i = 0; i < matrix.RowCount; i++)
+        {
+            result.UncheckedSet(i, i, T.One);
         }
 
         return result;

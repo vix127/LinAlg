@@ -138,6 +138,20 @@ public class Matrix<T> where T : INumberBase<T>
 
         return true;
     }
+
+    public bool IsUpperTriangular()
+    {
+        for (int row = 0; row < _rows; row++)
+        {
+            for (int column = 0; column < _columns && column < row; column++)
+            {
+                if (!T.IsZero(_values[row * _columns + column]))
+                    return false;
+            }
+        }
+
+        return true;
+    }
 }
 
 public static class Matrix

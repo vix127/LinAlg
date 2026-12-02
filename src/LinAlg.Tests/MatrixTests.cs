@@ -18,6 +18,18 @@ public class MatrixTests
         Assert.Equal(flattenedLength, m.FlattenedLength);
     }
 
+    [Theory]
+    [InlineData(2, 2, true)]
+    [InlineData(2, 3, false)]
+    [InlineData(3, 2, false)]
+    [InlineData(0, 0, true)]
+    public void IsSquare_ReflectsDimensions(int rows, int columns, bool expected)
+    {
+        var m = new Matrix<int>(rows, columns);
+
+        Assert.Equal(expected, m.IsSquare);
+    }
+
     [Fact]
     public void Constructor_ZeroDimensions_CreatesEmptyMatrix()
     {

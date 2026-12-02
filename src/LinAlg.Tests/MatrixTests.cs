@@ -215,4 +215,77 @@ public class MatrixTests
         transposed[0, 0] = 10;
         Assert.Equal(1, m[0, 0]);
     }
+
+    [Fact]
+    public void IsDiagonal_DiagonalMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[0, 0] = 1;
+        m[1, 1] = 2;
+        m[2, 2] = 3;
+
+        Assert.True(m.IsDiagonal());
+    }
+
+    [Fact]
+    public void IsDiagonal_IdentityMatrix_ReturnsTrue()
+    {
+        var m = Matrix.IdentityMatrix(new Matrix<int>(3, 3));
+
+        Assert.True(m.IsDiagonal());
+    }
+
+    [Fact]
+    public void IsDiagonal_ZeroMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(3, 3);
+
+        Assert.True(m.IsDiagonal());
+    }
+
+    [Fact]
+    public void IsDiagonal_OffDiagonalNonZero_ReturnsFalse()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[0, 1] = 1;
+
+        Assert.False(m.IsDiagonal());
+    }
+
+    [Fact]
+    public void IsDiagonal_SingleElement_ReturnsTrue()
+    {
+        var m = new Matrix<int>(1, 1);
+        m[0, 0] = 5;
+
+        Assert.True(m.IsDiagonal());
+    }
+
+    [Fact]
+    public void IsDiagonal_EmptyMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(0, 0);
+
+        Assert.True(m.IsDiagonal());
+    }
+
+    [Fact]
+    public void IsDiagonal_RectangularMatrixWithOnlyDiagonalNonZero_ReturnsTrue()
+    {
+        var m = new Matrix<int>(2, 3);
+        m[0, 0] = 1;
+        m[1, 1] = 2;
+
+        Assert.True(m.IsDiagonal());
+    }
+
+    [Fact]
+    public void IsDiagonal_RectangularMatrixWithOffDiagonalNonZero_ReturnsFalse()
+    {
+        var m = new Matrix<int>(2, 3);
+        m[0, 0] = 1;
+        m[0, 2] = 2;
+
+        Assert.False(m.IsDiagonal());
+    }
 }

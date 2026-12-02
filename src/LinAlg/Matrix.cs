@@ -95,6 +95,32 @@ public class Matrix<T> where T : INumberBase<T>
 
         return true;
     }
+
+    public bool IsIdentity()
+    {
+        if (!IsSquare)
+            return false;
+
+        for (int row = 0; row < _rows; row++)
+        {
+            for (int column = 0; column < _columns; column++)
+            {
+                T value = _values[row * _columns + column];
+
+                if (row == column)
+                {
+                    if (value != T.One)
+                        return false;
+                }
+                else if (!T.IsZero(value))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
 }
 
 public static class Matrix

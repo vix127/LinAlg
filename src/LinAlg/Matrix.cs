@@ -121,6 +121,23 @@ public class Matrix<T> where T : INumberBase<T>
 
         return true;
     }
+
+    public bool IsSymmetric()
+    {
+        if (!IsSquare)
+            return false;
+
+        for (int row = 0; row < _rows; row++)
+        {
+            for (int column = row + 1; column < _columns; column++)
+            {
+                if (_values[row * _columns + column] != _values[column * _columns + row])
+                    return false;
+            }
+        }
+
+        return true;
+    }
 }
 
 public static class Matrix

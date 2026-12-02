@@ -288,4 +288,82 @@ public class MatrixTests
 
         Assert.False(m.IsDiagonal());
     }
+
+    [Fact]
+    public void IsIdentity_IdentityMatrix_ReturnsTrue()
+    {
+        var m = Matrix.IdentityMatrix(new Matrix<int>(3, 3));
+
+        Assert.True(m.IsIdentity());
+    }
+
+    [Fact]
+    public void IsIdentity_DoubleIdentity_ReturnsTrue()
+    {
+        var m = Matrix.IdentityMatrix(new Matrix<double>(2, 2));
+
+        Assert.True(m.IsIdentity());
+    }
+
+    [Fact]
+    public void IsIdentity_ZeroMatrix_ReturnsFalse()
+    {
+        var m = new Matrix<int>(3, 3);
+
+        Assert.False(m.IsIdentity());
+    }
+
+    [Fact]
+    public void IsIdentity_MissingDiagonalOne_ReturnsFalse()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[0, 0] = 1;
+        m[1, 1] = 1;
+        m[2, 2] = 2;
+
+        Assert.False(m.IsIdentity());
+    }
+
+    [Fact]
+    public void IsIdentity_OffDiagonalNonZero_ReturnsFalse()
+    {
+        var m = Matrix.IdentityMatrix(new Matrix<int>(3, 3));
+        m[0, 1] = 1;
+
+        Assert.False(m.IsIdentity());
+    }
+
+    [Fact]
+    public void IsIdentity_NonSquareMatrix_ReturnsFalse()
+    {
+        var m = new Matrix<int>(2, 3);
+
+        Assert.False(m.IsIdentity());
+    }
+
+    [Fact]
+    public void IsIdentity_SingleOne_ReturnsTrue()
+    {
+        var m = new Matrix<int>(1, 1);
+        m[0, 0] = 1;
+
+        Assert.True(m.IsIdentity());
+    }
+
+    [Fact]
+    public void IsIdentity_SingleNonOne_ReturnsFalse()
+    {
+        var m = new Matrix<int>(1, 1);
+        m[0, 0] = 2;
+
+        Assert.False(m.IsIdentity());
+    }
+
+    [Fact]
+    public void IsIdentity_EmptyMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(0, 0);
+
+        Assert.True(m.IsIdentity());
+    }
 }

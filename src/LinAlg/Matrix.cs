@@ -60,6 +60,7 @@ public class Matrix<T> where T : INumberBase<T>
         _values[row * ColumnCount + column] = value;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Span<T> AsSpan()
     {
         return new(_values);

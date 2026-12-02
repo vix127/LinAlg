@@ -81,6 +81,20 @@ public class Matrix<T> where T : INumberBase<T>
 
         return result;
     }
+
+    public bool IsDiagonal()
+    {
+        for (int row = 0; row < _rows; row++)
+        {
+            for (int column = 0; column < _columns; column++)
+            {
+                if (row != column && !T.IsZero(_values[row * _columns + column]))
+                    return false;
+            }
+        }
+
+        return true;
+    }
 }
 
 public static class Matrix

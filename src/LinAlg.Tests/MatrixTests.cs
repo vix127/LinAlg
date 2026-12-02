@@ -366,4 +366,87 @@ public class MatrixTests
 
         Assert.True(m.IsIdentity());
     }
+
+    [Fact]
+    public void IsSymmetric_SymmetricMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[0, 0] = 1;
+        m[0, 1] = 2;
+        m[0, 2] = 3;
+        m[1, 0] = 2;
+        m[1, 1] = 4;
+        m[1, 2] = 5;
+        m[2, 0] = 3;
+        m[2, 1] = 5;
+        m[2, 2] = 6;
+
+        Assert.True(m.IsSymmetric());
+    }
+
+    [Fact]
+    public void IsSymmetric_IdentityMatrix_ReturnsTrue()
+    {
+        var m = Matrix.IdentityMatrix(new Matrix<int>(3, 3));
+
+        Assert.True(m.IsSymmetric());
+    }
+
+    [Fact]
+    public void IsSymmetric_DiagonalMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[0, 0] = 1;
+        m[1, 1] = 2;
+        m[2, 2] = 3;
+
+        Assert.True(m.IsSymmetric());
+    }
+
+    [Fact]
+    public void IsSymmetric_AsymmetricMatrix_ReturnsFalse()
+    {
+        var m = new Matrix<int>(2, 2);
+        m[0, 1] = 1;
+        m[1, 0] = 2;
+
+        Assert.False(m.IsSymmetric());
+    }
+
+    [Fact]
+    public void IsSymmetric_NonSquareMatrix_ReturnsFalse()
+    {
+        var m = new Matrix<int>(2, 3);
+
+        Assert.False(m.IsSymmetric());
+    }
+
+    [Fact]
+    public void IsSymmetric_SingleElement_ReturnsTrue()
+    {
+        var m = new Matrix<int>(1, 1);
+        m[0, 0] = 5;
+
+        Assert.True(m.IsSymmetric());
+    }
+
+    [Fact]
+    public void IsSymmetric_EmptyMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(0, 0);
+
+        Assert.True(m.IsSymmetric());
+    }
+
+    [Fact]
+    public void IsSymmetric_DoubleMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<double>(2, 2);
+        m[0, 0] = 1.5;
+        m[0, 1] = -2.5;
+        m[1, 0] = -2.5;
+        m[1, 1] = 3.5;
+
+        Assert.True(m.IsSymmetric());
+    }
 }

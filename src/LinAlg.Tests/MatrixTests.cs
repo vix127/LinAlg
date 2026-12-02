@@ -547,4 +547,102 @@ public class MatrixTests
 
         Assert.False(m.IsUpperTriangular());
     }
+
+    [Fact]
+    public void IsLowerTriangular_LowerTriangularMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[0, 0] = 1;
+        m[1, 0] = 2;
+        m[1, 1] = 3;
+        m[2, 0] = 4;
+        m[2, 1] = 5;
+        m[2, 2] = 6;
+
+        Assert.True(m.IsLowerTriangular());
+    }
+
+    [Fact]
+    public void IsLowerTriangular_IdentityMatrix_ReturnsTrue()
+    {
+        var m = Matrix.IdentityMatrix(new Matrix<int>(3, 3));
+
+        Assert.True(m.IsLowerTriangular());
+    }
+
+    [Fact]
+    public void IsLowerTriangular_DiagonalMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[0, 0] = 1;
+        m[1, 1] = 2;
+        m[2, 2] = 3;
+
+        Assert.True(m.IsLowerTriangular());
+    }
+
+    [Fact]
+    public void IsLowerTriangular_ZeroMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(3, 3);
+
+        Assert.True(m.IsLowerTriangular());
+    }
+
+    [Fact]
+    public void IsLowerTriangular_UpperTriangularMatrix_ReturnsFalse()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[0, 0] = 1;
+        m[0, 1] = 2;
+        m[0, 2] = 3;
+        m[1, 1] = 4;
+        m[1, 2] = 5;
+        m[2, 2] = 6;
+
+        Assert.False(m.IsLowerTriangular());
+    }
+
+    [Fact]
+    public void IsLowerTriangular_SingleElement_ReturnsTrue()
+    {
+        var m = new Matrix<int>(1, 1);
+        m[0, 0] = 5;
+
+        Assert.True(m.IsLowerTriangular());
+    }
+
+    [Fact]
+    public void IsLowerTriangular_EmptyMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(0, 0);
+
+        Assert.True(m.IsLowerTriangular());
+    }
+
+    [Fact]
+    public void IsLowerTriangular_TallRectangularMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(3, 2);
+        m[0, 0] = 1;
+        m[1, 0] = 2;
+        m[1, 1] = 3;
+        m[2, 0] = 4;
+        m[2, 1] = 5;
+
+        Assert.True(m.IsLowerTriangular());
+    }
+
+    [Fact]
+    public void IsLowerTriangular_WideRectangularMatrixWithAboveDiagonalValue_ReturnsFalse()
+    {
+        var m = new Matrix<int>(2, 3);
+        m[0, 0] = 1;
+        m[0, 1] = 2;
+        m[0, 2] = 3;
+        m[1, 1] = 4;
+        m[1, 2] = 5;
+
+        Assert.False(m.IsLowerTriangular());
+    }
 }

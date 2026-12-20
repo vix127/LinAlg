@@ -96,6 +96,126 @@ public class MatrixTests
     }
 
     [Fact]
+    public void RowIndexer_Get_ReturnsRowElementsInOrder()
+    {
+        var m = new Matrix<int>(3, 2);
+        m[0, 0] = 1; m[0, 1] = 2;
+        m[1, 0] = 3; m[1, 1] = 4;
+        m[2, 0] = 5; m[2, 1] = 6;
+
+        Span<int> row = m[1];
+
+        Assert.Equal(2, row.Length);
+        Assert.Equal(3, row[0]);
+        Assert.Equal(4, row[1]);
+    }
+
+    [Fact]
+    public void RowIndexer_Get_ReflectsMatrixMutation()
+    {
+        var m = new Matrix<int>(2, 2);
+        Span<int> row = m[0];
+
+        m[0, 1] = 42;
+
+        Assert.Equal(42, row[1]);
+    }
+
+    [Fact]
+    public void RowIndexer_Get_WritesThroughToMatrix()
+    {
+        var m = new Matrix<int>(2, 2);
+        Span<int> row = m[1];
+
+        row[0] = 5;
+        row[1] = 6;
+
+        Assert.Equal(5, m[1, 0]);
+        Assert.Equal(6, m[1, 1]);
+        Assert.Equal(0, m[0, 0]);
+    }
+
+    [Fact]
+    public void RowIndexer_Set_ReplacesEntireRow()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[1, 0] = 9; m[1, 1] = 9; m[1, 2] = 9;
+
+        m[1] = new[] { 1, 2, 3 };
+
+        Assert.Equal(1, m[1, 0]);
+        Assert.Equal(2, m[1, 1]);
+        Assert.Equal(3, m[1, 2]);
+        Assert.Equal(0, m[0, 0]);
+        Assert.Equal(0, m[2, 2]);
+    }
+
+    [Fact]
+    public void RowIndexer_SetFromAnotherRow_CopiesValues()
+    {
+        var m = new Matrix<int>(2, 3);
+        m[0, 0] = 1; m[0, 1] = 2; m[0, 2] = 3;
+
+        m[1] = m[0];
+        m[0] = new[] { 4, 5, 6 };
+
+        Assert.Equal(4, m[0, 0]);
+        Assert.Equal(1, m[1, 0]);
+        Assert.Equal(2, m[1, 1]);
+        Assert.Equal(3, m[1, 2]);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(2)]
+    public void RowIndexer_GetOutOfBounds_Throws(int row)
+    {
+        var m = new Matrix<int>(2, 2);
+
+        Assert.Throws<IndexOutOfRangeException>(() => _ = m[row]);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(2)]
+    public void RowIndexer_SetOutOfBounds_Throws(int row)
+    {
+        var m = new Matrix<int>(2, 2);
+
+        Assert.Throws<IndexOutOfRangeException>(() => m[row] = new[] { 1, 2 });
+    }
+
+    [Theory]
+    [InlineData(1)] // shorter than row
+    [InlineData(3)] // longer than row
+    public void RowIndexer_SetWrongLength_ThrowsAndLeavesRowUnchanged(int length)
+    {
+        var m = new Matrix<int>(2, 2);
+        m[0, 0] = 1; m[0, 1] = 2;
+
+        Assert.Throws<ArgumentException>(() => m[0] = new int[length]);
+
+        Assert.Equal(1, m[0, 0]);
+        Assert.Equal(2, m[0, 1]);
+    }
+
+    [Fact]
+    public void RowIndexer_ZeroColumns_GetReturnsEmptySpan()
+    {
+        var m = new Matrix<int>(2, 0);
+
+        Assert.Empty(m[0].ToArray());
+    }
+
+    [Fact]
+    public void RowIndexer_ZeroColumns_SetEmpty_DoesNotThrow()
+    {
+        var m = new Matrix<int>(2, 0);
+
+        m[0] = Array.Empty<int>();
+    }
+
+    [Fact]
     public void UncheckedGetSet_WritesAndReadsValue()
     {
         var m = new Matrix<int>(2, 2);

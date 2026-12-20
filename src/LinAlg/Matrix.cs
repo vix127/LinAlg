@@ -36,6 +36,14 @@ public class Matrix<T> : IMatrix<T>
         _values = values;
     }
 
+    /// <summary>
+    /// Gets or sets the element at the specified row and column.
+    /// </summary>
+    /// <remarks>Does bounds checking. Use UncheckedGet and UncheckedSet methods for unchecked access.</remarks>
+    /// <param name="row">The zero-based row index.</param>
+    /// <param name="column">The zero-based column index.</param>
+    /// <returns>The element at the specified row and column.</returns>
+    /// <exception cref="IndexOutOfRangeException">The row or column index is outside the matrix bounds.</exception>
     public T this[int row, int column]
     {
         get
@@ -54,6 +62,42 @@ public class Matrix<T> : IMatrix<T>
                 throw new IndexOutOfRangeException("Row or column value out of bounds");
 
             _values[row * ColumnCount + column] = value;
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the specified row.
+    /// </summary>
+    /// <remarks>
+    /// The getter returns a writable view over the row without copying.
+    /// The setter replaces the entire row and requires a span whose length equals the column count.
+    /// </remarks>
+    /// <param name="row">The zero-based row index.</param>
+    /// <returns>A span over the elements of the specified row.</returns>
+    /// <exception cref="IndexOutOfRangeException"><paramref name="row"/> is outside the valid range.</exception>
+    /// <exception cref="ArgumentException">The assigned span's length does not equal the column count.</exception>
+    public Span<T> this[int row]
+    {
+        get
+        {
+            if ((uint)row >= (uint)_rows)
+                throw new IndexOutOfRangeException("Row value out of bounds");
+
+            return new Span<T>(_values, row * _columns, _columns);
+        }
+
+        set
+        {
+            if ((uint)row >= (uint)_rows)
+                throw new IndexOutOfRangeException("Row value out of bounds");
+
+            if (value.Length != _columns)
+                throw new ArgumentException(
+                    $"Row span must have length of {_columns}.", nameof(value));
+
+            var rowSpan = new Span<T>(_values, row * _columns, _columns);
+
+            value.CopyTo(rowSpan);
         }
     }
 

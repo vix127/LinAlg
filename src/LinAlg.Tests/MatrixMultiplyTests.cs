@@ -80,7 +80,7 @@ public class MatrixMultiplyTests
     public void MultiplyBy_Identity_PreservesMatrix()
     {
         var a = CreateRandomDoubleMatrix(29, 29, seed: 7);
-        var identity = Matrix.IdentityMatrix(a);
+        var identity = Matrix.IdentityMatrixOf(a);
 
         var left = identity.MultiplyBy(a);
         var right = a.MultiplyBy(identity);

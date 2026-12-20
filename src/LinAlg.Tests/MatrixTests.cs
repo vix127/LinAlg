@@ -230,7 +230,7 @@ public class MatrixTests
     [Fact]
     public void IsDiagonal_IdentityMatrix_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrix(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
 
         Assert.True(m.IsDiagonal());
     }
@@ -292,7 +292,7 @@ public class MatrixTests
     [Fact]
     public void IsIdentity_IdentityMatrix_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrix(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
 
         Assert.True(m.IsIdentity());
     }
@@ -300,7 +300,7 @@ public class MatrixTests
     [Fact]
     public void IsIdentity_DoubleIdentity_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrix(new Matrix<double>(2, 2));
+        var m = Matrix.IdentityMatrixOf(new Matrix<double>(2, 2));
 
         Assert.True(m.IsIdentity());
     }
@@ -327,7 +327,7 @@ public class MatrixTests
     [Fact]
     public void IsIdentity_OffDiagonalNonZero_ReturnsFalse()
     {
-        var m = Matrix.IdentityMatrix(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
         m[0, 1] = 1;
 
         Assert.False(m.IsIdentity());
@@ -387,7 +387,7 @@ public class MatrixTests
     [Fact]
     public void IsSymmetric_IdentityMatrix_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrix(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
 
         Assert.True(m.IsSymmetric());
     }
@@ -467,7 +467,7 @@ public class MatrixTests
     [Fact]
     public void IsUpperTriangular_IdentityMatrix_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrix(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
 
         Assert.True(m.IsUpperTriangular());
     }
@@ -565,7 +565,7 @@ public class MatrixTests
     [Fact]
     public void IsLowerTriangular_IdentityMatrix_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrix(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
 
         Assert.True(m.IsLowerTriangular());
     }

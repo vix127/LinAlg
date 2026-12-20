@@ -9,7 +9,7 @@ public class MatrixUtilityTests
     {
         var source = new Matrix<int>(3, 3);
 
-        var identity = Matrix.IdentityMatrix(source);
+        var identity = Matrix.IdentityMatrixOf(source);
 
         Assert.Equal(3, identity.RowCount);
         Assert.Equal(3, identity.ColumnCount);
@@ -30,7 +30,7 @@ public class MatrixUtilityTests
         source[0, 0] = 5;
         source[1, 1] = 7;
 
-        Matrix.IdentityMatrix(source);
+        Matrix.IdentityMatrixOf(source);
 
         Assert.Equal(5, source[0, 0]);
         Assert.Equal(7, source[1, 1]);
@@ -43,7 +43,7 @@ public class MatrixUtilityTests
     {
         var source = new Matrix<int>(0, 0);
 
-        var identity = Matrix.IdentityMatrix(source);
+        var identity = Matrix.IdentityMatrixOf(source);
 
         Assert.Equal(0, identity.RowCount);
         Assert.Equal(0, identity.ColumnCount);
@@ -55,7 +55,7 @@ public class MatrixUtilityTests
     {
         var source = new Matrix<double>(2, 2);
 
-        var identity = Matrix.IdentityMatrix(source);
+        var identity = Matrix.IdentityMatrixOf(source);
 
         Assert.Equal(1.0, identity[0, 0]);
         Assert.Equal(1.0, identity[1, 1]);
@@ -68,12 +68,12 @@ public class MatrixUtilityTests
     {
         var source = new Matrix<int>(2, 3);
 
-        Assert.Throws<ArgumentException>(() => Matrix.IdentityMatrix(source));
+        Assert.Throws<ArgumentException>(() => Matrix.IdentityMatrixOf(source));
     }
 
     [Fact]
     public void IdentityMatrix_Null_Throws()
     {
-        Assert.Throws<ArgumentNullException>(() => Matrix.IdentityMatrix<int>(null!));
+        Assert.Throws<ArgumentNullException>(() => Matrix.IdentityMatrixOf<int>(null!));
     }
 }

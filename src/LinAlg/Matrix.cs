@@ -327,7 +327,7 @@ public class Matrix<T> : IMatrix<T>
 
 public static class Matrix
 {
-    public static Matrix<T> IdentityMatrix<T>(Matrix<T> matrix) where T : INumberBase<T>
+    public static Matrix<T> IdentityMatrixOf<T>(Matrix<T> matrix) where T : INumberBase<T>
     {
         ArgumentNullException.ThrowIfNull(matrix);
 

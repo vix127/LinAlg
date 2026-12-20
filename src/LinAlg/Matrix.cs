@@ -9,7 +9,7 @@ public class Matrix<T> : IMatrix<T>
 {
     private readonly int _rows;
     private readonly int _columns;
-    private T[] _values;
+    private readonly T[] _values;
 
     public int RowCount => _rows;
     public int ColumnCount => _columns;

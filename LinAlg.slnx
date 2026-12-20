@@ -3,4 +3,7 @@
     <Project Path="src/LinAlg/LinAlg.csproj" />
     <Project Path="src/LinAlg.Tests/LinAlg.Tests.csproj" />
   </Folder>
+  <Folder Name="/examples/">
+    <Project Path="examples/LinAlg.Examples/LinAlg.Examples.csproj" />
+  </Folder>
 </Solution>

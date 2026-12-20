@@ -1,0 +1,8 @@
+namespace LinAlg.Examples;
+
+internal static class Program
+{
+	internal static void Main()
+	{
+	}
+}

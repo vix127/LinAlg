@@ -4,7 +4,8 @@ using System.Runtime.CompilerServices;
 
 namespace LinAlg;
 
-public class Matrix<T> where T : INumberBase<T>
+public class Matrix<T> : IMatrix<T>
+    where T : INumberBase<T>
 {
     private readonly int _rows;
     private readonly int _columns;
@@ -26,6 +27,13 @@ public class Matrix<T> where T : INumberBase<T>
         _columns = columns;
 
         _values = new T[length];
+    }
+
+    private Matrix(int rows, int columns, T[] values)
+    {
+        _rows = rows;
+        _columns = columns;
+        _values = values;
     }
 
     public T this[int row, int column]
@@ -82,8 +90,37 @@ public class Matrix<T> where T : INumberBase<T>
         return result;
     }
 
+    public Matrix<T> MultiplyBy(Matrix<T> other)
+    {
+        if (_columns != other._rows)
+        {
+            throw new ArgumentException(
+                $"Cannot multiply a {_rows}x{_columns} matrix by a {other._rows}x{other._columns} matrix. Column count of the left matrix must match row count of the right matrix.",
+                nameof(other));
+        }
+
+        if (_rows is 0 || other._columns is 0)
+            return new Matrix<T>(_rows, other._columns);
+
+        if (_columns is 0)
+        {
+            var zero = new Matrix<T>(_rows, other._columns);
+            Array.Fill(zero._values, T.Zero);
+
+            return zero;
+        }
+
+        T[] result = MatrixMultiplier.Multiply(_values, other._values, _rows, _columns, other._columns);
+        return new Matrix<T>(_rows, other._columns, result);
+    }
+
     public bool IsDiagonal()
     {
+        if (_rows is <= 1 && _columns is <= 1)
+        {
+            return true;
+        }
+
         for (int row = 0; row < _rows; row++)
         {
             for (int column = 0; column < _columns; column++)
@@ -100,6 +137,11 @@ public class Matrix<T> where T : INumberBase<T>
     {
         if (!IsSquare)
             return false;
+
+        if (_rows is 1 || _columns is 1)
+        {
+            return UncheckedGet(0, 0) == T.One;
+        }
 
         for (int row = 0; row < _rows; row++)
         {
@@ -165,6 +207,121 @@ public class Matrix<T> where T : INumberBase<T>
         }
 
         return true;
+    }
+
+    public bool IsZero()
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool IsSkewSymmetric()
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool IsScalar()
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool IsInvertible()
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool IsSingular()
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool IsOrthogonal()
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool IsIdempotent()
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool IsNilpotent()
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool IsInvolutory()
+    {
+        throw new NotImplementedException();
+    }
+
+    public T Trace()
+    {
+        throw new NotImplementedException();
+    }
+
+    public T Determinant()
+    {
+        if (_rows is 2 && _columns is 2)
+        {
+            return UncheckedGet(0, 0) * UncheckedGet(1, 1) - UncheckedGet(0, 1) * UncheckedGet(1, 0);
+        }
+
+        throw new NotImplementedException();
+    }
+
+    public int Rank()
+    {
+        throw new NotImplementedException();
+    }
+
+    public int Nullity()
+    {
+        throw new NotImplementedException();
+    }
+
+    IMatrix<T> IMatrix<T>.Transpose()
+    {
+        return Transpose();
+    }
+
+    public IMatrix<T> Inverse()
+    {
+        throw new NotImplementedException();
+    }
+
+    public IMatrix<T> Minor(int row, int column)
+    {
+        throw new NotImplementedException();
+    }
+
+    public T Cofactor(int row, int column)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IMatrix<T> Adjugate()
+    {
+        throw new NotImplementedException();
+    }
+
+    public IMatrix<T> Add(IMatrix<T> other)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IMatrix<T> Subtract(IMatrix<T> other)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IMatrix<T> Multiply(IMatrix<T> other)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IMatrix<T> Multiply(T scalar)
+    {
+        throw new NotImplementedException();
     }
 }
 

@@ -102,11 +102,11 @@ public class Matrix<T> : IMatrix<T>
         if (_rows is 0 || other._columns is 0)
             return new Matrix<T>(_rows, other._columns);
 
-        if (_columns == 0)
+        if (_columns is 0)
         {
             var zero = new Matrix<T>(_rows, other._columns);
-            if (!typeof(T).IsValueType)
-                Array.Fill(zero._values, T.Zero);
+            Array.Fill(zero._values, T.Zero);
+
             return zero;
         }
 

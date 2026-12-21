@@ -101,6 +101,24 @@ public class Matrix<T> : IMatrix<T>
         }
     }
 
+    /// <summary>
+    /// Gets or sets the specified row, supporting from-end indexing.
+    /// </summary>
+    /// <remarks>
+    /// The getter returns a writable view over the row without copying.
+    /// The setter replaces the entire row and requires a span whose length equals the column count.
+    /// </remarks>
+    /// <param name="row">The zero-based row index, or a from-end index.</param>
+    /// <returns>A span over the elements of the specified row.</returns>
+    /// <exception cref="IndexOutOfRangeException">The resolved row index is outside the matrix bounds.</exception>
+    /// <exception cref="ArgumentException">The assigned span's length does not equal the column count.</exception>
+    public Span<T> this[Index row]
+    {
+        get => this[row.IsFromEnd ? _rows - row.Value : row.Value];
+
+        set => this[row.IsFromEnd ? _rows - row.Value : row.Value] = value;
+    }
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public T UncheckedGet(int row, int column)
     {

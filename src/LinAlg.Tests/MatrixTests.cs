@@ -216,6 +216,132 @@ public class MatrixTests
     }
 
     [Fact]
+    public void IndexRowIndexer_GetFromStart_ReturnsRow()
+    {
+        var m = new Matrix<int>(3, 2);
+        m[0, 0] = 1; m[0, 1] = 2;
+        m[1, 0] = 3; m[1, 1] = 4;
+        m[2, 0] = 5; m[2, 1] = 6;
+
+        Span<int> row = m[new Index(1)];
+
+        Assert.Equal(2, row.Length);
+        Assert.Equal(3, row[0]);
+        Assert.Equal(4, row[1]);
+    }
+
+    [Fact]
+    public void IndexRowIndexer_GetFromEnd_ReturnsRow()
+    {
+        var m = new Matrix<int>(3, 2);
+        m[0, 0] = 1; m[0, 1] = 2;
+        m[1, 0] = 3; m[1, 1] = 4;
+        m[2, 0] = 5; m[2, 1] = 6;
+
+        Span<int> last = m[^1];
+        Span<int> secondLast = m[^2];
+
+        Assert.Equal(5, last[0]);
+        Assert.Equal(6, last[1]);
+        Assert.Equal(3, secondLast[0]);
+        Assert.Equal(4, secondLast[1]);
+    }
+
+    [Fact]
+    public void IndexRowIndexer_Get_WritesThroughToMatrix()
+    {
+        var m = new Matrix<int>(2, 2);
+        Span<int> row = m[^1];
+
+        row[0] = 5;
+        row[1] = 6;
+
+        Assert.Equal(5, m[1, 0]);
+        Assert.Equal(6, m[1, 1]);
+        Assert.Equal(0, m[0, 0]);
+    }
+
+    [Fact]
+    public void IndexRowIndexer_Set_ReplacesEntireRow()
+    {
+        var m = new Matrix<int>(3, 2);
+        m[2, 0] = 9; m[2, 1] = 9;
+
+        m[^1] = new[] { 1, 2 };
+
+        Assert.Equal(1, m[2, 0]);
+        Assert.Equal(2, m[2, 1]);
+        Assert.Equal(0, m[0, 0]);
+        Assert.Equal(0, m[1, 0]);
+    }
+
+    [Fact]
+    public void IndexRowIndexer_SetFromStart_ReplacesEntireRow()
+    {
+        var m = new Matrix<int>(2, 2);
+        m[0, 0] = 9; m[0, 1] = 9;
+
+        m[new Index(0)] = new[] { 4, 5 };
+
+        Assert.Equal(4, m[0, 0]);
+        Assert.Equal(5, m[0, 1]);
+        Assert.Equal(0, m[1, 0]);
+    }
+
+    [Fact]
+    public void IndexRowIndexer_FromEndZero_Throws()
+    {
+        var m = new Matrix<int>(2, 2);
+
+        Assert.Throws<IndexOutOfRangeException>(() => _ = m[^0]);
+        Assert.Throws<IndexOutOfRangeException>(() => m[^0] = new[] { 1, 2 });
+    }
+
+    [Theory]
+    [InlineData(3)]
+    [InlineData(4)]
+    public void IndexRowIndexer_FromEndOutOfBounds_Throws(int fromEnd)
+    {
+        var m = new Matrix<int>(2, 2);
+
+        Assert.Throws<IndexOutOfRangeException>(() => _ = m[new Index(fromEnd, fromEnd: true)]);
+        Assert.Throws<IndexOutOfRangeException>(() => m[new Index(fromEnd, fromEnd: true)] = new[] { 1, 2 });
+    }
+
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void IndexRowIndexer_FromStartOutOfBounds_Throws(int row)
+    {
+        var m = new Matrix<int>(2, 2);
+
+        Assert.Throws<IndexOutOfRangeException>(() => _ = m[new Index(row)]);
+        Assert.Throws<IndexOutOfRangeException>(() => m[new Index(row)] = new[] { 1, 2 });
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(3)]
+    public void IndexRowIndexer_SetWrongLength_ThrowsAndLeavesRowUnchanged(int length)
+    {
+        var m = new Matrix<int>(2, 2);
+        m[1, 0] = 1; m[1, 1] = 2;
+
+        Assert.Throws<ArgumentException>(() => m[^1] = new int[length]);
+
+        Assert.Equal(1, m[1, 0]);
+        Assert.Equal(2, m[1, 1]);
+    }
+
+    [Fact]
+    public void IndexRowIndexer_ZeroColumns_GetReturnsEmptySpan()
+    {
+        var m = new Matrix<int>(2, 0);
+
+        Assert.Empty(m[^1].ToArray());
+    }
+
+    [Fact]
     public void UncheckedGetSet_WritesAndReadsValue()
     {
         var m = new Matrix<int>(2, 2);

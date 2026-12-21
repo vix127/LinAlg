@@ -423,12 +423,17 @@ public class Matrix<T> : IMatrix<T>
         throw new NotImplementedException();
     }
 
+    /// <summary>
+    /// Gets the sum of the elements on the main diagonal.
+    /// </summary>
+    /// <returns>The sum of the elements on the main diagonal.</returns>
+    /// <exception cref="ArgumentException">The matrix is not square.</exception>
     public T Trace()
     {
         if (!IsSquare)
-            throw new ArgumentException("");
+            throw new ArgumentException("Trace is only defined for square matrices.");
 
-        var accumulator = T.Zero;
+        T accumulator = T.Zero;
 
         for (int i = 0; i < _rows; i++)
         {

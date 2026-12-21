@@ -357,9 +357,40 @@ public class Matrix<T> : IMatrix<T>
         throw new NotImplementedException();
     }
 
+    /// <summary>
+    /// Determines whether the matrix is a scalar matrix.
+    /// </summary>
+    /// <returns><see langword="true"/> if the matrix is a diagonal matrix whose diagonal elements are all equal;
+    /// otherwise, <see langword="false"/>.</returns>
     public bool IsScalar()
     {
-        throw new NotImplementedException();
+        if (!IsSquare)
+            return false;
+
+        if (_rows is 0)
+            return true;
+
+        T diagonal = _values[0];
+
+        for (int row = 0; row < _rows; row++)
+        {
+            for (int column = 0; column < _columns; column++)
+            {
+                T value = _values[row * _columns + column];
+
+                if (row == column)
+                {
+                    if (value != diagonal)
+                        return false;
+                }
+                else if (!T.IsZero(value))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     public bool IsInvertible()

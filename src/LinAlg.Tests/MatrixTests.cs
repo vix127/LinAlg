@@ -984,4 +984,62 @@ public class MatrixTests
 
         Assert.False(m.IsScalar());
     }
+
+    [Fact]
+    public void Trace_SquareMatrix_ReturnsSumOfMainDiagonal()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[0, 0] = 1; m[0, 1] = 10; m[0, 2] = 20;
+        m[1, 0] = 30; m[1, 1] = 2; m[1, 2] = 40;
+        m[2, 0] = 50; m[2, 1] = 60; m[2, 2] = 3;
+
+        Assert.Equal(6, m.Trace());
+    }
+
+    [Fact]
+    public void Trace_DoubleMatrix_ReturnsSumOfMainDiagonal()
+    {
+        var m = new Matrix<double>(2, 2);
+        m[0, 0] = 1.5;
+        m[0, 1] = 100.0;
+        m[1, 0] = -100.0;
+        m[1, 1] = 2.5;
+
+        Assert.Equal(4.0, m.Trace());
+    }
+
+    [Fact]
+    public void Trace_IdentityMatrix_ReturnsDimension()
+    {
+        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
+
+        Assert.Equal(3, m.Trace());
+    }
+
+    [Fact]
+    public void Trace_SingleElement_ReturnsElement()
+    {
+        var m = new Matrix<int>(1, 1);
+        m[0, 0] = 7;
+
+        Assert.Equal(7, m.Trace());
+    }
+
+    [Fact]
+    public void Trace_EmptyMatrix_ReturnsZero()
+    {
+        var m = new Matrix<int>(0, 0);
+
+        Assert.Equal(0, m.Trace());
+    }
+
+    [Theory]
+    [InlineData(2, 3)]
+    [InlineData(3, 2)]
+    public void Trace_NonSquareMatrix_Throws(int rows, int columns)
+    {
+        var m = new Matrix<int>(rows, columns);
+
+        Assert.Throws<ArgumentException>(() => m.Trace());
+    }
 }

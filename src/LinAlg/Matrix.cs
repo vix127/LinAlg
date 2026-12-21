@@ -425,7 +425,17 @@ public class Matrix<T> : IMatrix<T>
 
     public T Trace()
     {
-        throw new NotImplementedException();
+        if (!IsSquare)
+            throw new ArgumentException("");
+
+        var accumulator = T.Zero;
+
+        for (int i = 0; i < _rows; i++)
+        {
+            accumulator += _values[i * _columns + i];
+        }
+
+        return accumulator;
     }
 
     public T Determinant()

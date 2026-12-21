@@ -11,11 +11,33 @@ public class Matrix<T> : IMatrix<T>
     private readonly int _columns;
     private readonly T[] _values;
 
+    /// <summary>
+    /// Gets the number of rows in the matrix.
+    /// </summary>
     public int RowCount => _rows;
+
+    /// <summary>
+    /// Gets the number of columns in the matrix.
+    /// </summary>
     public int ColumnCount => _columns;
+
+    /// <summary>
+    /// Gets the total number of elements in the matrix.
+    /// </summary>
     public long FlattenedLength => (long)_rows * _columns;
+
+    /// <summary>
+    /// Gets a value indicating whether the matrix has the same number of rows and columns.
+    /// </summary>
     public bool IsSquare => _rows == _columns;
 
+    /// <summary>
+    /// Initializes a new matrix with the specified number of rows and columns.
+    /// </summary>
+    /// <remarks>Throws an exception if the number of rows or columns is negative, or if the total number of
+    /// elements exceeds the maximum array length.</remarks>
+    /// <param name="rows">The number of rows.</param>
+    /// <param name="columns">The number of columns.</param>
     public Matrix(int rows, int columns)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(rows);
@@ -119,24 +141,46 @@ public class Matrix<T> : IMatrix<T>
         set => this[row.IsFromEnd ? _rows - row.Value : row.Value] = value;
     }
 
+    /// <summary>
+    /// Gets the element at the specified row and column.
+    /// </summary>
+    /// <remarks>No bounds checking is performed.</remarks>
+    /// <param name="row">The zero-based row index.</param>
+    /// <param name="column">The zero-based column index.</param>
+    /// <returns>The element at the specified row and column.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public T UncheckedGet(int row, int column)
     {
         return _values[row * ColumnCount + column];
     }
 
+    /// <summary>
+    /// Sets the element at the specified row and column.
+    /// </summary>
+    /// <remarks>No bounds checking is performed.</remarks>
+    /// <param name="row">The zero-based row index.</param>
+    /// <param name="column">The zero-based column index.</param>
+    /// <param name="value">The value to assign.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UncheckedSet(int row, int column, T value)
     {
         _values[row * ColumnCount + column] = value;
     }
 
+    /// <summary>
+    /// Exposes the underlying values as a span.
+    /// </summary>
+    /// <returns>A span that represents the underlying values.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Span<T> AsSpan()
     {
         return new(_values);
     }
 
+    /// <summary>
+    /// Returns the transpose of the matrix.
+    /// </summary>
+    /// <returns>A new matrix with rows and columns swapped.</returns>
     public Matrix<T> Transpose()
     {
         var result = new Matrix<T>(_columns, _rows);
@@ -152,6 +196,12 @@ public class Matrix<T> : IMatrix<T>
         return result;
     }
 
+    /// <summary>
+    /// Multiplies this matrix by another matrix.
+    /// </summary>
+    /// <param name="other">The matrix to multiply by.</param>
+    /// <returns>A new matrix containing the matrix product.</returns>
+    /// <exception cref="ArgumentException">The column count of this matrix does not match the row count of <paramref name="other" />.</exception>
     public Matrix<T> MultiplyBy(Matrix<T> other)
     {
         if (_columns != other._rows)
@@ -176,6 +226,11 @@ public class Matrix<T> : IMatrix<T>
         return new Matrix<T>(_rows, other._columns, result);
     }
 
+    /// <summary>
+    /// Determines whether the matrix is diagonal.
+    /// </summary>
+    /// <returns><see langword="true"/> if all elements outside the main diagonal are zero;
+    /// otherwise, <see langword="false"/>.</returns>
     public bool IsDiagonal()
     {
         if (_rows is <= 1 && _columns is <= 1)
@@ -195,6 +250,12 @@ public class Matrix<T> : IMatrix<T>
         return true;
     }
 
+    /// <summary>
+    /// Determines whether this matrix is an identity matrix.
+    /// </summary>
+    /// <returns><see langword="true"/> if the matrix is square and contains ones on the diagonal
+    /// and zeros elsewhere; otherwise,
+    /// <see langword="false"/>.</returns>
     public bool IsIdentity()
     {
         if (!IsSquare)
@@ -226,6 +287,11 @@ public class Matrix<T> : IMatrix<T>
         return true;
     }
 
+    /// <summary>
+    /// Determines whether the matrix is symmetric.
+    /// </summary>
+    /// <returns><see langword="true"/> if the matrix is square and symmetric; otherwise,
+    /// <see langword="false"/>.</returns>
     public bool IsSymmetric()
     {
         if (!IsSquare)
@@ -243,6 +309,11 @@ public class Matrix<T> : IMatrix<T>
         return true;
     }
 
+    /// <summary>
+    /// Determines whether all entries below the main diagonal are zero.
+    /// </summary>
+    /// <returns><see langword="true"/> if the matrix is upper triangular; otherwise,
+    /// <see langword="false"/>.</returns>
     public bool IsUpperTriangular()
     {
         for (int row = 0; row < _rows; row++)
@@ -257,6 +328,11 @@ public class Matrix<T> : IMatrix<T>
         return true;
     }
 
+    /// <summary>
+    /// Determines whether all entries above the main diagonal are zero.
+    /// </summary>
+    /// <returns><see langword="true"/> if the matrix is lower triangular; otherwise,
+    /// <see langword="false"/>.</returns>
     public bool IsLowerTriangular()
     {
         for (int row = 0; row < _rows; row++)
@@ -389,6 +465,13 @@ public class Matrix<T> : IMatrix<T>
 
 public static class Matrix
 {
+    /// <summary>
+    /// Creates an identity matrix with the same dimensions as a square matrix.
+    /// </summary>
+    /// <typeparam name="T">The numeric type of the matrix elements.</typeparam>
+    /// <param name="matrix">The square matrix that determines the dimensions of the identity matrix.</param>
+    /// <returns>A square identity matrix with the same dimensions as <paramref name="matrix" />.</returns>
+    /// <exception cref="ArgumentException"><paramref name="matrix" /> is not square.</exception>
     public static Matrix<T> IdentityMatrixOf<T>(Matrix<T> matrix) where T : INumberBase<T>
     {
         ArgumentNullException.ThrowIfNull(matrix);

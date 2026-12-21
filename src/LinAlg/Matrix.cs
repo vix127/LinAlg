@@ -74,7 +74,7 @@ public class Matrix<T> : IMatrix<T>
                 (uint)column >= (uint)_columns)
                 throw new IndexOutOfRangeException("Row or column value out of bounds");
 
-            return _values[row * ColumnCount + column];
+            return UncheckedGet(row, column);
         }
 
         set
@@ -83,7 +83,7 @@ public class Matrix<T> : IMatrix<T>
                 (uint)column >= (uint)_columns)
                 throw new IndexOutOfRangeException("Row or column value out of bounds");
 
-            _values[row * ColumnCount + column] = value;
+            UncheckedSet(row, column, value);
         }
     }
 

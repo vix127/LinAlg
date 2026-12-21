@@ -522,6 +522,7 @@ public class Matrix<T> : IMatrix<T>
     /// Call only after ensuring the matrix is 2-by-2
     /// </remarks>
     /// <returns>The determinant of the 2 x 2 matrix.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private T Determinant2x2()
     {
         return UncheckedGet(0, 0) * UncheckedGet(1, 1) - UncheckedGet(0, 1) * UncheckedGet(1, 0);
@@ -534,6 +535,7 @@ public class Matrix<T> : IMatrix<T>
     /// Call only after ensuring the matrix is 3-by-3 
     /// </remarks>
     /// <returns>The determinant of the matrix.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private T Determinant3x3()
     {
         T a = UncheckedGet(0, 0);

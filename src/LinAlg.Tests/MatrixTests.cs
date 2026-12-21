@@ -891,4 +891,97 @@ public class MatrixTests
 
         Assert.False(m.IsLowerTriangular());
     }
+
+    [Fact]
+    public void IsScalar_ScalarMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[0, 0] = 5;
+        m[1, 1] = 5;
+        m[2, 2] = 5;
+
+        Assert.True(m.IsScalar());
+    }
+
+    [Fact]
+    public void IsScalar_DoubleScalarMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<double>(2, 2);
+        m[0, 0] = 2.5;
+        m[1, 1] = 2.5;
+
+        Assert.True(m.IsScalar());
+    }
+
+    [Fact]
+    public void IsScalar_IdentityMatrix_ReturnsTrue()
+    {
+        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
+
+        Assert.True(m.IsScalar());
+    }
+
+    [Fact]
+    public void IsScalar_ZeroMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(3, 3);
+
+        Assert.True(m.IsScalar());
+    }
+
+    [Fact]
+    public void IsScalar_SingleElement_ReturnsTrue()
+    {
+        var m = new Matrix<int>(1, 1);
+        m[0, 0] = 7;
+
+        Assert.True(m.IsScalar());
+    }
+
+    [Fact]
+    public void IsScalar_EmptyMatrix_ReturnsTrue()
+    {
+        var m = new Matrix<int>(0, 0);
+
+        Assert.True(m.IsScalar());
+    }
+
+    [Fact]
+    public void IsScalar_DiagonalElementsNotEqual_ReturnsFalse()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[0, 0] = 5;
+        m[1, 1] = 6;
+        m[2, 2] = 5;
+
+        Assert.False(m.IsScalar());
+    }
+
+    [Fact]
+    public void IsScalar_OffDiagonalNonZero_ReturnsFalse()
+    {
+        var m = new Matrix<int>(2, 2);
+        m[0, 0] = 5;
+        m[0, 1] = 1;
+        m[1, 1] = 5;
+
+        Assert.False(m.IsScalar());
+    }
+
+    [Theory]
+    [InlineData(2, 3)]
+    [InlineData(3, 2)]
+    [InlineData(1, 2)]
+    public void IsScalar_NonSquareMatrix_ReturnsFalse(int rows, int columns)
+    {
+        var m = new Matrix<int>(rows, columns);
+        int diagonal = Math.Min(rows, columns);
+
+        for (int i = 0; i < diagonal; i++)
+        {
+            m[i, i] = 5;
+        }
+
+        Assert.False(m.IsScalar());
+    }
 }

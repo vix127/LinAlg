@@ -459,7 +459,12 @@ public class Matrix<T> : IMatrix<T>
 
     public bool IsSingular()
     {
-        throw new NotImplementedException();
+        if (!IsSquare)
+        {
+            throw new InvalidOperationException("Singularity is only defined for square matrices.");
+        }
+
+        return Determinant() == T.Zero;
     }
 
     public bool IsOrthogonal()

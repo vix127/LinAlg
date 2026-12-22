@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 
 namespace LinAlg;
 
@@ -352,9 +353,62 @@ public class Matrix<T> : IMatrix<T>
         return true;
     }
 
+    /// <summary>
+    /// Determines whether all elements of the matrix are zero.
+    /// </summary>
+    /// <returns><see langword="true"/> if all elements are zero; otherwise, <see langword="false"/>.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveOptimization)]
     public bool IsZero()
     {
-        throw new NotImplementedException();
+        int length = _values.Length;
+
+        if (length is 0)
+            return true;
+
+        ref T values = ref MemoryMarshal.GetArrayDataReference(_values);
+        int i = 0;
+
+        if (Vector.IsHardwareAccelerated && Vector<T>.IsSupported)
+        {
+            int width = Vector<T>.Count;
+            var zero = Vector<T>.Zero;
+
+            for (; i <= length - 4 * width; i += 4 * width)
+            {
+                if (!Vector.EqualsAll(Vector.LoadUnsafe(ref values, (nuint)i), zero) ||
+                    !Vector.EqualsAll(Vector.LoadUnsafe(ref values, (nuint)(i + width)), zero) ||
+                    !Vector.EqualsAll(Vector.LoadUnsafe(ref values, (nuint)(i + 2 * width)), zero) ||
+                    !Vector.EqualsAll(Vector.LoadUnsafe(ref values, (nuint)(i + 3 * width)), zero))
+                {
+                    return false;
+                }
+            }
+
+            for (; i <= length - width; i += width)
+            {
+                if (!Vector.EqualsAll(Vector.LoadUnsafe(ref values, (nuint)i), zero))
+                    return false;
+            }
+        }
+
+        for (; i <= length - 4; i += 4)
+        {
+            if (!T.IsZero(Unsafe.Add(ref values, i)) ||
+                !T.IsZero(Unsafe.Add(ref values, i + 1)) ||
+                !T.IsZero(Unsafe.Add(ref values, i + 2)) ||
+                !T.IsZero(Unsafe.Add(ref values, i + 3)))
+            {
+                return false;
+            }
+        }
+
+        for (; i < length; i++)
+        {
+            if (!T.IsZero(Unsafe.Add(ref values, i)))
+                return false;
+        }
+
+        return true;
     }
 
     public bool IsSkewSymmetric()

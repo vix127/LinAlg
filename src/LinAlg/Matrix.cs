@@ -486,11 +486,11 @@ public class Matrix<T> : IMatrix<T>
     /// Gets the sum of the elements on the main diagonal.
     /// </summary>
     /// <returns>The sum of the elements on the main diagonal.</returns>
-    /// <exception cref="ArgumentException">The matrix is not square.</exception>
+    /// <exception cref="InvalidOperationException">The matrix is not square.</exception>
     public T Trace()
     {
         if (!IsSquare)
-            throw new ArgumentException("Trace is only defined for square matrices.");
+            throw new InvalidOperationException("Trace is only defined for square matrices.");
 
         T accumulator = T.Zero;
 

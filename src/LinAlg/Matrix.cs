@@ -183,6 +183,11 @@ public class Matrix<T> : IMatrix<T>
     /// <returns>A new matrix with rows and columns swapped.</returns>
     public Matrix<T> Transpose()
     {
+        if (FlattenedLength is 0)
+        {
+            return Matrix.Empty<T>();
+        }
+
         var result = new Matrix<T>(_columns, _rows);
 
         for (int row = 0; row < _rows; row++)
@@ -579,4 +584,11 @@ public static class Matrix
 
         return result;
     }
+
+    /// <summary>
+    /// Creates an empty matrix.
+    /// </summary>
+    /// <typeparam name="T">The numeric type of the matrix elements.</typeparam>
+    /// <returns>A matrix with zero rows and zero columns.</returns>
+    public static Matrix<T> Empty<T>() where T : INumberBase<T> => new(0, 0);
 }

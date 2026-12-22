@@ -183,9 +183,9 @@ public class Matrix<T> : IMatrix<T>
     /// <returns>A new matrix with rows and columns swapped.</returns>
     public Matrix<T> Transpose()
     {
-        if (FlattenedLength is 0)
+        if (_rows is 0 || _columns is 0)
         {
-            return Matrix.Empty<T>();
+            return new Matrix<T>(_columns, _rows);
         }
 
         var result = new Matrix<T>(_columns, _rows);
@@ -266,7 +266,7 @@ public class Matrix<T> : IMatrix<T>
         if (!IsSquare)
             return false;
 
-        if (_rows is 1 || _columns is 1)
+        if (_rows is 1)
         {
             return UncheckedGet(0, 0) == T.One;
         }

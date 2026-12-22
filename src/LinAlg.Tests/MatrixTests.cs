@@ -1040,7 +1040,7 @@ public class MatrixTests
     {
         var m = new Matrix<int>(rows, columns);
 
-        Assert.Throws<ArgumentException>(() => m.Trace());
+        Assert.Throws<InvalidOperationException>(() => m.Trace());
     }
 
     [Theory]

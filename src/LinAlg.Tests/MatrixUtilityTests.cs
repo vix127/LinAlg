@@ -76,4 +76,41 @@ public class MatrixUtilityTests
     {
         Assert.Throws<ArgumentNullException>(() => Matrix.IdentityMatrixOf<int>(null!));
     }
+
+    [Fact]
+    public void Empty_ReturnsZeroByZeroMatrix()
+    {
+        var empty = Matrix.Empty<int>();
+
+        Assert.Equal(0, empty.RowCount);
+        Assert.Equal(0, empty.ColumnCount);
+        Assert.Equal(0, empty.FlattenedLength);
+        Assert.True(empty.IsSquare);
+    }
+
+    [Fact]
+    public void Empty_AsSpan_ReturnsEmptySpan()
+    {
+        var empty = Matrix.Empty<int>();
+
+        Assert.Empty(empty.AsSpan().ToArray());
+    }
+
+    [Fact]
+    public void Empty_ReturnsNewInstanceEachCall()
+    {
+        var first = Matrix.Empty<int>();
+        var second = Matrix.Empty<int>();
+
+        Assert.NotSame(first, second);
+    }
+
+    [Fact]
+    public void Empty_Double_ReturnsZeroByZeroMatrix()
+    {
+        var empty = Matrix.Empty<double>();
+
+        Assert.Equal(0, empty.RowCount);
+        Assert.Equal(0, empty.ColumnCount);
+    }
 }

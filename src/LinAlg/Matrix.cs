@@ -152,7 +152,7 @@ public class Matrix<T> : IMatrix<T>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public T UncheckedGet(int row, int column)
     {
-        return _values[row * ColumnCount + column];
+        return _values[row * _columns + column];
     }
 
     /// <summary>
@@ -165,7 +165,7 @@ public class Matrix<T> : IMatrix<T>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void UncheckedSet(int row, int column, T value)
     {
-        _values[row * ColumnCount + column] = value;
+        _values[row * _columns + column] = value;
     }
 
     /// <summary>
@@ -195,7 +195,7 @@ public class Matrix<T> : IMatrix<T>
         {
             for (int column = 0; column < _columns; column++)
             {
-                result.UncheckedSet(column, row, _values[row * _columns + column]);
+                result.UncheckedSet(column, row, UncheckedGet(row, column));
             }
         }
 
@@ -248,7 +248,7 @@ public class Matrix<T> : IMatrix<T>
         {
             for (int column = 0; column < _columns; column++)
             {
-                if (row != column && !T.IsZero(_values[row * _columns + column]))
+                if (row != column && !T.IsZero(UncheckedGet(row, column)))
                     return false;
             }
         }
@@ -276,7 +276,7 @@ public class Matrix<T> : IMatrix<T>
         {
             for (int column = 0; column < _columns; column++)
             {
-                T value = _values[row * _columns + column];
+                T value = UncheckedGet(row, column);
 
                 if (row == column)
                 {
@@ -307,7 +307,7 @@ public class Matrix<T> : IMatrix<T>
         {
             for (int column = row + 1; column < _columns; column++)
             {
-                if (_values[row * _columns + column] != _values[column * _columns + row])
+                if (UncheckedGet(row, column) != UncheckedGet(column, row))
                     return false;
             }
         }
@@ -326,7 +326,7 @@ public class Matrix<T> : IMatrix<T>
         {
             for (int column = 0; column < _columns && column < row; column++)
             {
-                if (!T.IsZero(_values[row * _columns + column]))
+                if (!T.IsZero(UncheckedGet(row, column)))
                     return false;
             }
         }
@@ -345,7 +345,7 @@ public class Matrix<T> : IMatrix<T>
         {
             for (int column = row + 1; column < _columns; column++)
             {
-                if (!T.IsZero(_values[row * _columns + column]))
+                if (!T.IsZero(UncheckedGet(row, column)))
                     return false;
             }
         }
@@ -429,13 +429,13 @@ public class Matrix<T> : IMatrix<T>
         if (_rows is 0)
             return true;
 
-        T diagonal = _values[0];
+        T diagonal = UncheckedGet(0, 0);
 
         for (int row = 0; row < _rows; row++)
         {
             for (int column = 0; column < _columns; column++)
             {
-                T value = _values[row * _columns + column];
+                T value = UncheckedGet(row, column);
 
                 if (row == column)
                 {
@@ -496,7 +496,7 @@ public class Matrix<T> : IMatrix<T>
 
         for (int i = 0; i < _rows; i++)
         {
-            accumulator += _values[i * _columns + i];
+            accumulator += UncheckedGet(i, i);
         }
 
         return accumulator;
@@ -512,7 +512,7 @@ public class Matrix<T> : IMatrix<T>
         return _rows switch
         {
             0 => T.One,
-            1 => _values[0],
+            1 => UncheckedGet(0, 0),
             2 => Determinant2x2(),
             3 => Determinant3x3(),
             _ => throw new NotImplementedException($"Determinant is not implemented for {_rows}x{_rows} matrices.")

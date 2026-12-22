@@ -1042,4 +1042,68 @@ public class MatrixTests
 
         Assert.Throws<ArgumentException>(() => m.Trace());
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(7)]
+    [InlineData(8)]
+    [InlineData(9)]
+    [InlineData(15)]
+    [InlineData(16)]
+    [InlineData(17)]
+    [InlineData(31)]
+    [InlineData(32)]
+    [InlineData(33)]
+    [InlineData(63)]
+    [InlineData(64)]
+    [InlineData(65)]
+    [InlineData(100)]
+    public void IsZero_ZeroMatrix_ReturnsTrue(int length)
+    {
+        var m = new Matrix<int>(1, length);
+
+        Assert.True(m.IsZero());
+    }
+
+    [Theory]
+    [InlineData(1, 0)]
+    [InlineData(7, 0)]
+    [InlineData(7, 6)]
+    [InlineData(8, 0)]
+    [InlineData(8, 7)]
+    [InlineData(9, 0)]
+    [InlineData(9, 8)]
+    [InlineData(32, 0)]
+    [InlineData(32, 31)]
+    [InlineData(33, 0)]
+    [InlineData(33, 16)]
+    [InlineData(33, 32)]
+    [InlineData(100, 50)]
+    public void IsZero_SingleNonZeroElement_ReturnsFalse(int length, int index)
+    {
+        var m = new Matrix<int>(1, length);
+        m[0, index] = 1;
+
+        Assert.False(m.IsZero());
+    }
+
+    [Fact]
+    public void IsZero_DoubleNegativeZero_ReturnsTrue()
+    {
+        var m = new Matrix<double>(2, 2);
+        m[0, 0] = -0.0;
+        m[1, 1] = -0.0;
+
+        Assert.True(m.IsZero());
+    }
+
+    [Fact]
+    public void IsZero_DoubleNaN_ReturnsFalse()
+    {
+        var m = new Matrix<double>(1, 1);
+        m[0, 0] = double.NaN;
+
+        Assert.False(m.IsZero());
+    }
 }

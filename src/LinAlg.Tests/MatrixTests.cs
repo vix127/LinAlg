@@ -463,6 +463,46 @@ public class MatrixTests
     }
 
     [Fact]
+    public void TransposeInPlace_SquareMatrix_SwapsElements()
+    {
+        var m = new Matrix<int>(3, 3);
+        m[0, 0] = 1; m[0, 1] = 2; m[0, 2] = 3;
+        m[1, 0] = 4; m[1, 1] = 5; m[1, 2] = 6;
+        m[2, 0] = 7; m[2, 1] = 8; m[2, 2] = 9;
+
+        m.TransposeInPlace();
+
+        Assert.Equal(1, m[0, 0]);
+        Assert.Equal(4, m[0, 1]);
+        Assert.Equal(7, m[0, 2]);
+        Assert.Equal(2, m[1, 0]);
+        Assert.Equal(5, m[1, 1]);
+        Assert.Equal(8, m[1, 2]);
+        Assert.Equal(3, m[2, 0]);
+        Assert.Equal(6, m[2, 1]);
+        Assert.Equal(9, m[2, 2]);
+    }
+
+    [Fact]
+    public void TransposeInPlace_EmptySquareMatrix_DoesNothing()
+    {
+        var m = new Matrix<int>(0, 0);
+
+        m.TransposeInPlace();
+
+        Assert.Equal(0, m.RowCount);
+        Assert.Equal(0, m.ColumnCount);
+    }
+
+    [Fact]
+    public void TransposeInPlace_NonSquareMatrix_Throws()
+    {
+        var m = new Matrix<int>(2, 3);
+
+        Assert.Throws<InvalidOperationException>(() => m.TransposeInPlace());
+    }
+
+    [Fact]
     public void IsDiagonal_DiagonalMatrix_ReturnsTrue()
     {
         var m = new Matrix<int>(3, 3);

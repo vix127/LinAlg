@@ -203,6 +203,30 @@ public class Matrix<T> : IMatrix<T>
     }
 
     /// <summary>
+    /// Transposes this matrix in place by swapping elements across the main diagonal.
+    /// </summary>
+    /// <remarks>
+    /// Throws an exception if the matrix is not square,
+    /// as in-place transposition is only defined for square matrices.
+    /// </remarks>
+    /// <exception cref="InvalidOperationException">The matrix is not square.</exception>
+    public void TransposeInPlace()
+    {
+        if (!IsSquare)
+            throw new InvalidOperationException("In-place transpose is only supported for square matrices.");
+
+        for (int row = 0; row < _rows; row++)
+        {
+            for (int column = row + 1; column < _columns; column++)
+            {
+                T temp = UncheckedGet(row, column);
+                UncheckedSet(row, column, UncheckedGet(column, row));
+                UncheckedSet(column, row, temp);
+            }
+        }
+    }
+
+    /// <summary>
     /// Multiplies this matrix by another matrix.
     /// </summary>
     /// <param name="other">The matrix to multiply by.</param>

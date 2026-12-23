@@ -625,9 +625,45 @@ public class Matrix<T> : IMatrix<T>
         return result;
     }
 
+    /// <summary>
+    /// Subtracts another matrix from this matrix element-wise.
+    /// </summary>
+    /// <param name="other">The matrix to subtract.</param>
+    /// <returns>A new matrix containing the element-wise difference.</returns>
+    /// <exception cref="ArgumentException">The dimensions of <paramref name="other"/> do not match this matrix.</exception>
     public IMatrix<T> Subtract(IMatrix<T> other)
     {
-        throw new NotImplementedException();
+        if (_rows != other.RowCount || _columns != other.ColumnCount)
+        {
+            throw new ArgumentException(
+                $"Cannot subtract a {other.RowCount}x{other.ColumnCount} matrix from a {_rows}x{_columns} matrix. Dimensions must match.",
+                nameof(other));
+        }
+
+        if (_rows is 0 || _columns is 0)
+            return new Matrix<T>(_rows, _columns);
+
+        var result = new Matrix<T>(_rows, _columns);
+
+        if (other is Matrix<T> otherMatrix)
+        {
+            for (int i = 0; i < _values.Length; i++)
+            {
+                result._values[i] = _values[i] - otherMatrix._values[i];
+            }
+        }
+        else
+        {
+            for (int row = 0; row < _rows; row++)
+            {
+                for (int column = 0; column < _columns; column++)
+                {
+                    result.UncheckedSet(row, column, UncheckedGet(row, column) - other[row, column]);
+                }
+            }
+        }
+
+        return result;
     }
 
     public IMatrix<T> Multiply(IMatrix<T> other)

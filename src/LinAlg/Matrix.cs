@@ -583,9 +583,46 @@ public class Matrix<T> : IMatrix<T>
         throw new NotImplementedException();
     }
 
+    /// <summary>
+    /// Adds another matrix to this matrix element-wise.
+    /// </summary>
+    /// <param name="other">The matrix to add.</param>
+    /// <returns>A new matrix containing the element-wise sum.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="other"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException">The dimensions of <paramref name="other"/> do not match this matrix.</exception>
     public IMatrix<T> Add(IMatrix<T> other)
     {
-        throw new NotImplementedException();
+        if (_rows != other.RowCount || _columns != other.ColumnCount)
+        {
+            throw new ArgumentException(
+                $"Cannot add a {other.RowCount}x{other.ColumnCount} matrix to a {_rows}x{_columns} matrix. Dimensions must match.",
+                nameof(other));
+        }
+
+        if (_rows is 0 || _columns is 0)
+            return new Matrix<T>(_rows, _columns);
+
+        var result = new Matrix<T>(_rows, _columns);
+
+        if (other is Matrix<T> otherMatrix)
+        {
+            for (int i = 0; i < _values.Length; i++)
+            {
+                result._values[i] = _values[i] + otherMatrix._values[i];
+            }
+        }
+        else
+        {
+            for (int row = 0; row < _rows; row++)
+            {
+                for (int column = 0; column < _columns; column++)
+                {
+                    result.UncheckedSet(row, column, UncheckedGet(row, column) + other[row, column]);
+                }
+            }
+        }
+
+        return result;
     }
 
     public IMatrix<T> Subtract(IMatrix<T> other)

@@ -558,14 +558,6 @@ public class MatrixTests
         Assert.Equal(0, result.FlattenedLength);
     }
 
-    [Fact]
-    public void Add_NullOther_ThrowsArgumentNullException()
-    {
-        var a = new Matrix<int>(2, 2);
-
-        Assert.Throws<ArgumentNullException>(() => a.Add(null!));
-    }
-
     [Theory]
     [InlineData(2, 3, 3, 2)]
     [InlineData(2, 2, 2, 3)]

@@ -571,6 +571,74 @@ public class MatrixTests
     }
 
     [Fact]
+    public void Subtract_SameDimensions_ReturnsElementWiseDifference()
+    {
+        var a = new Matrix<int>(2, 3);
+        a[0, 0] = 10; a[0, 1] = 20; a[0, 2] = 30;
+        a[1, 0] = 40; a[1, 1] = 50; a[1, 2] = 60;
+
+        var b = new Matrix<int>(2, 3);
+        b[0, 0] = 1; b[0, 1] = 2; b[0, 2] = 3;
+        b[1, 0] = 4; b[1, 1] = 5; b[1, 2] = 6;
+
+        var result = a.Subtract(b);
+
+        Assert.Equal(2, result.RowCount);
+        Assert.Equal(3, result.ColumnCount);
+        Assert.Equal(9, result[0, 0]);
+        Assert.Equal(18, result[0, 1]);
+        Assert.Equal(27, result[0, 2]);
+        Assert.Equal(36, result[1, 0]);
+        Assert.Equal(45, result[1, 1]);
+        Assert.Equal(54, result[1, 2]);
+    }
+
+    [Fact]
+    public void Subtract_DoesNotModifyOperands()
+    {
+        var a = new Matrix<int>(2, 2);
+        a[0, 0] = 5; a[0, 1] = 6;
+        a[1, 0] = 7; a[1, 1] = 8;
+
+        var b = new Matrix<int>(2, 2);
+        b[0, 0] = 1; b[0, 1] = 2;
+        b[1, 0] = 3; b[1, 1] = 4;
+
+        _ = a.Subtract(b);
+
+        Assert.Equal(5, a[0, 0]);
+        Assert.Equal(1, b[0, 0]);
+    }
+
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(0, 3)]
+    [InlineData(3, 0)]
+    public void Subtract_EmptyMatrices_ReturnsEmptyMatrix(int rows, int columns)
+    {
+        var a = new Matrix<int>(rows, columns);
+        var b = new Matrix<int>(rows, columns);
+
+        var result = a.Subtract(b);
+
+        Assert.Equal(rows, result.RowCount);
+        Assert.Equal(columns, result.ColumnCount);
+        Assert.Equal(0, result.FlattenedLength);
+    }
+
+    [Theory]
+    [InlineData(2, 3, 3, 2)]
+    [InlineData(2, 2, 2, 3)]
+    [InlineData(2, 2, 3, 2)]
+    public void Subtract_MismatchedDimensions_ThrowsArgumentException(int rowsA, int colsA, int rowsB, int colsB)
+    {
+        var a = new Matrix<int>(rowsA, colsA);
+        var b = new Matrix<int>(rowsB, colsB);
+
+        Assert.Throws<ArgumentException>(() => a.Subtract(b));
+    }
+
+    [Fact]
     public void IsDiagonal_DiagonalMatrix_ReturnsTrue()
     {
         var m = new Matrix<int>(3, 3);

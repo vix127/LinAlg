@@ -66,6 +66,38 @@ public class MatrixMultiplyTests
     }
 
     [Fact]
+    public void MultiplyOperator_ReturnsMatrixProduct()
+    {
+        var a = new Matrix<int>(2, 3);
+        a[0, 0] = 1; a[0, 1] = 2; a[0, 2] = 3;
+        a[1, 0] = 4; a[1, 1] = 5; a[1, 2] = 6;
+
+        var b = new Matrix<int>(3, 2);
+        b[0, 0] = 7; b[0, 1] = 8;
+        b[1, 0] = 9; b[1, 1] = 10;
+        b[2, 0] = 11; b[2, 1] = 12;
+
+        var c = a * b;
+
+        Assert.Equal(2, c.RowCount);
+        Assert.Equal(2, c.ColumnCount);
+        Assert.Equal(58, c[0, 0]);
+        Assert.Equal(64, c[0, 1]);
+        Assert.Equal(139, c[1, 0]);
+        Assert.Equal(154, c[1, 1]);
+    }
+
+    [Fact]
+    public void MultiplyOperator_NullOperand_ThrowsArgumentNullException()
+    {
+        Matrix<int>? nullMatrix = null;
+        var matrix = new Matrix<int>(1, 1);
+
+        Assert.Throws<ArgumentNullException>(() => nullMatrix! * matrix);
+        Assert.Throws<ArgumentNullException>(() => matrix * nullMatrix!);
+    }
+
+    [Fact]
     public void MultiplyBy_SelfAliased_ReturnsSquare()
     {
         var a = CreateRandomFloatMatrix(37, 37, seed: 42);

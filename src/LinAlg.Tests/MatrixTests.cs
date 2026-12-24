@@ -639,6 +639,72 @@ public class MatrixTests
     }
 
     [Fact]
+    public void AdditionOperator_ReturnsElementWiseSum()
+    {
+        var a = new Matrix<int>(2, 2);
+        a[0, 0] = 1; a[0, 1] = 2;
+        a[1, 0] = 3; a[1, 1] = 4;
+
+        var b = new Matrix<int>(2, 2);
+        b[0, 0] = 5; b[0, 1] = 6;
+        b[1, 0] = 7; b[1, 1] = 8;
+
+        var result = a + b;
+
+        Assert.Equal(2, result.RowCount);
+        Assert.Equal(2, result.ColumnCount);
+        Assert.Equal(6, result[0, 0]);
+        Assert.Equal(8, result[0, 1]);
+        Assert.Equal(10, result[1, 0]);
+        Assert.Equal(12, result[1, 1]);
+    }
+
+    [Fact]
+    public void SubtractionOperator_ReturnsElementWiseDifference()
+    {
+        var a = new Matrix<int>(2, 2);
+        a[0, 0] = 10; a[0, 1] = 20;
+        a[1, 0] = 30; a[1, 1] = 40;
+
+        var b = new Matrix<int>(2, 2);
+        b[0, 0] = 1; b[0, 1] = 2;
+        b[1, 0] = 3; b[1, 1] = 4;
+
+        var result = a - b;
+
+        Assert.Equal(2, result.RowCount);
+        Assert.Equal(2, result.ColumnCount);
+        Assert.Equal(9, result[0, 0]);
+        Assert.Equal(18, result[0, 1]);
+        Assert.Equal(27, result[1, 0]);
+        Assert.Equal(36, result[1, 1]);
+    }
+
+    [Theory]
+    [InlineData(2, 3, 3, 2)]
+    [InlineData(2, 2, 2, 3)]
+    public void AdditionAndSubtractionOperators_MismatchedDimensions_ThrowArgumentException(int rowsA, int colsA, int rowsB, int colsB)
+    {
+        var a = new Matrix<int>(rowsA, colsA);
+        var b = new Matrix<int>(rowsB, colsB);
+
+        Assert.Throws<ArgumentException>(() => a + b);
+        Assert.Throws<ArgumentException>(() => a - b);
+    }
+
+    [Fact]
+    public void AdditionAndSubtractionOperators_NullOperand_ThrowArgumentNullException()
+    {
+        Matrix<int>? nullMatrix = null;
+        var matrix = new Matrix<int>(1, 1);
+
+        Assert.Throws<ArgumentNullException>(() => nullMatrix! + matrix);
+        Assert.Throws<ArgumentNullException>(() => matrix + nullMatrix!);
+        Assert.Throws<ArgumentNullException>(() => nullMatrix! - matrix);
+        Assert.Throws<ArgumentNullException>(() => matrix - nullMatrix!);
+    }
+
+    [Fact]
     public void IsDiagonal_DiagonalMatrix_ReturnsTrue()
     {
         var m = new Matrix<int>(3, 3);

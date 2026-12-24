@@ -50,6 +50,43 @@ public class MatrixScalarMultiplyTests
         Assert.Equal(-2.5, result[2, 3]);
     }
 
+    [Fact]
+    public void MultiplyOperator_ScalarOnEitherSide_ReturnsScaledMatrix()
+    {
+        var m = new Matrix<int>(2, 2);
+        m[0, 0] = 1; m[0, 1] = 2;
+        m[1, 0] = 3; m[1, 1] = 4;
+
+        var right = m * 3;
+        var left = 3 * m;
+
+        Assert.Equal(2, right.RowCount);
+        Assert.Equal(2, right.ColumnCount);
+        Assert.Equal(3, right[0, 0]);
+        Assert.Equal(6, right[0, 1]);
+        Assert.Equal(9, right[1, 0]);
+        Assert.Equal(12, right[1, 1]);
+
+        Assert.Equal(2, left.RowCount);
+        Assert.Equal(2, left.ColumnCount);
+        Assert.Equal(3, left[0, 0]);
+        Assert.Equal(6, left[0, 1]);
+        Assert.Equal(9, left[1, 0]);
+        Assert.Equal(12, left[1, 1]);
+
+        Assert.Equal(1, m[0, 0]);
+        Assert.Equal(4, m[1, 1]);
+    }
+
+    [Fact]
+    public void MultiplyOperator_NullMatrix_ThrowsArgumentNullException()
+    {
+        Matrix<int>? nullMatrix = null;
+
+        Assert.Throws<ArgumentNullException>(() => nullMatrix! * 2);
+        Assert.Throws<ArgumentNullException>(() => 2 * nullMatrix!);
+    }
+
     [Theory]
     [InlineData(1, 0.0f)]
     [InlineData(7, -1.0f)]

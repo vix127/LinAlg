@@ -453,6 +453,17 @@ public class MatrixScalarMultiplyTests
         AssertMatricesEqual(ReferenceScale(m, 1.25m), m.MultiplyBy(1.25m));
     }
 
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(199, 199)]
+    public void MultiplyByScalar_LargeDecimalOverflow_ThrowsOverflowException(int row, int col)
+    {
+        var m = new Matrix<decimal>(200, 200); // 40,000 elements >= generic parallel threshold
+        m[row, col] = decimal.MaxValue;
+
+        Assert.Throws<OverflowException>(() => m.MultiplyBy(2m));
+    }
+
     private static Matrix<float> CreateRandomFloatMatrix(int rows, int cols, int seed)
     {
         var rng = new Random(seed);

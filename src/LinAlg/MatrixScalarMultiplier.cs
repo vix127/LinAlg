@@ -1,6 +1,7 @@
 using System;
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
 using System.Runtime.Intrinsics.X86;
@@ -2259,13 +2260,21 @@ internal static class MatrixScalarMultiplier
             if (chunkCount > 1)
             {
                 int chunkSize = (length + chunkCount - 1) / chunkCount;
-                Parallel.For(0, chunkCount, chunk =>
+                try
                 {
-                    int start = chunk * chunkSize;
-                    int count = Math.Min(chunkSize, length - start);
-                    if (count > 0)
-                        ScaleGenericRange(values, result, scalar, start, count);
-                });
+                    Parallel.For(0, chunkCount, chunk =>
+                    {
+                        int start = chunk * chunkSize;
+                        int count = Math.Min(chunkSize, length - start);
+                        if (count > 0)
+                            ScaleGenericRange(values, result, scalar, start, count);
+                    });
+                }
+                catch (AggregateException ex) when (ex.InnerExceptions.Count > 0)
+                {
+                    ExceptionDispatchInfo.Capture(ex.InnerExceptions[0]).Throw();
+                }
+
                 return result;
             }
         }

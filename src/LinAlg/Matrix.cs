@@ -257,6 +257,20 @@ public class Matrix<T> : IMatrix<T>
     }
 
     /// <summary>
+    /// Multiplies every element of this matrix by a scalar value.
+    /// </summary>
+    /// <param name="scalar">The scalar value to multiply each element by.</param>
+    /// <returns>A new matrix containing the scaled elements.</returns>
+    public Matrix<T> MultiplyBy(T scalar)
+    {
+        if (_rows is 0 || _columns is 0)
+            return new Matrix<T>(_rows, _columns);
+
+        T[] result = MatrixScalarMultiplier.Multiply(_values, scalar);
+        return new Matrix<T>(_rows, _columns, result);
+    }
+
+    /// <summary>
     /// Determines whether the matrix is diagonal.
     /// </summary>
     /// <returns><see langword="true"/> if all elements outside the main diagonal are zero;

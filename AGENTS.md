@@ -4,10 +4,38 @@ Guidance for agents working in this repository.
 
 ## Project structure
 
-- `src/LinAlg/` — the library source code (e.g. `Matrix.cs`).
-- `src/LinAlg.Tests/` — the xUnit test project and test source code.
-- `LinAlg.slnx` — the solution file, which references both projects.
-- `.github/workflows/` — CI workflows for building, testing, and CodeQL analysis.
+```text
+LinAlg/
+├── .github/
+│   └── workflows/
+│       ├── CodeQL.yml
+│       ├── build.yml
+│       └── test.yml
+├── examples/
+│   └── LinAlg.Examples/
+│       ├── LinAlg.Examples.csproj
+│       └── Program.cs
+├── src/
+│   ├── LinAlg/
+│   │   ├── IMatrix.cs
+│   │   ├── LinAlg.csproj
+│   │   ├── Matrix.cs
+│   │   ├── MatrixMultiplier.cs        # Very long; read only when necessary.
+│   │   └── MatrixScalarMultiplier.cs  # Very long; read only when necessary.
+│   └── LinAlg.Tests/
+│       ├── LinAlg.Tests.csproj
+│       ├── MatrixMultiplyTests.cs
+│       ├── MatrixScalarMultiplyTests.cs
+│       ├── MatrixTests.cs
+│       └── MatrixUtilityTests.cs
+├── .gitignore
+├── AGENTS.md
+├── CLAUDE.md
+├── LICENSE
+├── LinAlg.slnx
+├── README.md
+└── TODO.md
+```
 
 ## Branching and commits
 

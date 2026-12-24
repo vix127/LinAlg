@@ -602,7 +602,6 @@ public class Matrix<T> : IMatrix<T>
     /// </summary>
     /// <param name="other">The matrix to add.</param>
     /// <returns>A new matrix containing the element-wise sum.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="other"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The dimensions of <paramref name="other"/> do not match this matrix.</exception>
     public IMatrix<T> Add(IMatrix<T> other)
     {

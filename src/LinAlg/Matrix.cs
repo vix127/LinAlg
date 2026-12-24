@@ -679,6 +679,82 @@ public class Matrix<T> : IMatrix<T>
         return result;
     }
 
+    /// <summary>
+    /// Adds two matrices element-wise.
+    /// </summary>
+    /// <param name="left">The first matrix.</param>
+    /// <param name="right">The second matrix.</param>
+    /// <returns>A new matrix containing the element-wise sum.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="left"/> or <paramref name="right"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException">The dimensions of <paramref name="left"/> and <paramref name="right"/> do not match.</exception>
+    public static Matrix<T> operator +(Matrix<T> left, Matrix<T> right)
+    {
+        ArgumentNullException.ThrowIfNull(left);
+        ArgumentNullException.ThrowIfNull(right);
+
+        return (Matrix<T>)left.Add(right);
+    }
+
+    /// <summary>
+    /// Subtracts one matrix from another element-wise.
+    /// </summary>
+    /// <param name="left">The matrix to subtract from.</param>
+    /// <param name="right">The matrix to subtract.</param>
+    /// <returns>A new matrix containing the element-wise difference.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="left"/> or <paramref name="right"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException">The dimensions of <paramref name="left"/> and <paramref name="right"/> do not match.</exception>
+    public static Matrix<T> operator -(Matrix<T> left, Matrix<T> right)
+    {
+        ArgumentNullException.ThrowIfNull(left);
+        ArgumentNullException.ThrowIfNull(right);
+
+        return (Matrix<T>)left.Subtract(right);
+    }
+
+    /// <summary>
+    /// Multiplies two matrices.
+    /// </summary>
+    /// <param name="left">The left matrix.</param>
+    /// <param name="right">The right matrix.</param>
+    /// <returns>A new matrix containing the matrix product.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="left"/> or <paramref name="right"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException">The column count of <paramref name="left"/> does not match the row count of <paramref name="right"/>.</exception>
+    public static Matrix<T> operator *(Matrix<T> left, Matrix<T> right)
+    {
+        ArgumentNullException.ThrowIfNull(left);
+        ArgumentNullException.ThrowIfNull(right);
+
+        return left.MultiplyBy(right);
+    }
+
+    /// <summary>
+    /// Multiplies every element of a matrix by a scalar value.
+    /// </summary>
+    /// <param name="matrix">The matrix to scale.</param>
+    /// <param name="scalar">The scalar value to multiply each element by.</param>
+    /// <returns>A new matrix containing the scaled elements.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="matrix"/> is <see langword="null"/>.</exception>
+    public static Matrix<T> operator *(Matrix<T> matrix, T scalar)
+    {
+        ArgumentNullException.ThrowIfNull(matrix);
+
+        return matrix.MultiplyBy(scalar);
+    }
+
+    /// <summary>
+    /// Multiplies every element of a matrix by a scalar value.
+    /// </summary>
+    /// <param name="scalar">The scalar value to multiply each element by.</param>
+    /// <param name="matrix">The matrix to scale.</param>
+    /// <returns>A new matrix containing the scaled elements.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="matrix"/> is <see langword="null"/>.</exception>
+    public static Matrix<T> operator *(T scalar, Matrix<T> matrix)
+    {
+        ArgumentNullException.ThrowIfNull(matrix);
+
+        return matrix.MultiplyBy(scalar);
+    }
+
     public IMatrix<T> Multiply(IMatrix<T> other)
     {
         throw new NotImplementedException();

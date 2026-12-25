@@ -21,6 +21,7 @@ LinAlg/
 │   │   ├── LinAlg.csproj
 │   │   ├── RowMajorMatrix.cs          # Very long; read only when necessary.
 │   │   ├── SquareMatrix.cs
+│   │   ├── MatrixDeterminant.cs
 │   │   ├── MatrixMultiplier.cs        # Very long; read only when necessary.
 │   │   └── MatrixScalarMultiplier.cs  # Very long; read only when necessary.
 │   └── LinAlg.Tests/

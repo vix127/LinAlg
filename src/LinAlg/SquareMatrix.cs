@@ -497,8 +497,8 @@ public sealed class SquareMatrix<T> : IMatrix<T>
         {
             0 => T.One,
             1 => UncheckedGet(0, 0),
-            2 => Determinant2x2(),
-            3 => Determinant3x3(),
+            2 => MatrixDeterminant.Determinant2x2<T>(_values),
+            3 => MatrixDeterminant.Determinant3x3<T>(_values),
             _ => throw new NotImplementedException($"Determinant is not implemented for {_size}x{_size} matrices.")
         };
     }
@@ -797,43 +797,5 @@ public sealed class SquareMatrix<T> : IMatrix<T>
         }
 
         return result;
-    }
-
-    /// <summary>
-    /// Calculates the determinant of the 2 x 2 matrix.
-    /// </summary>
-    /// <remarks>
-    /// Call only after ensuring the matrix is 2-by-2.
-    /// </remarks>
-    /// <returns>The determinant of the 2 x 2 matrix.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private T Determinant2x2()
-    {
-        return UncheckedGet(0, 0) * UncheckedGet(1, 1) - UncheckedGet(0, 1) * UncheckedGet(1, 0);
-    }
-
-    /// <summary>
-    /// Calculates the determinant of the 3-by-3 matrix.
-    /// </summary>
-    /// <remarks>
-    /// Call only after ensuring the matrix is 3-by-3.
-    /// </remarks>
-    /// <returns>The determinant of the matrix.</returns>
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private T Determinant3x3()
-    {
-        T a = UncheckedGet(0, 0);
-        T b = UncheckedGet(0, 1);
-        T c = UncheckedGet(0, 2);
-        T d = UncheckedGet(1, 0);
-        T e = UncheckedGet(1, 1);
-        T f = UncheckedGet(1, 2);
-        T g = UncheckedGet(2, 0);
-        T h = UncheckedGet(2, 1);
-        T i = UncheckedGet(2, 2);
-
-        return a * (e * i - f * h)
-             - b * (d * i - f * g)
-             + c * (d * h - e * g);
     }
 }

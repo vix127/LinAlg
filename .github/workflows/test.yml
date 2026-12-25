@@ -3,11 +3,16 @@ name: Tests
 on:
   push:
     branches: [ "main" ]
+    paths:
+      - 'src/**'
+      - 'examples/**'
+      - 'LinAlg.slnx'
   pull_request:
     branches: [ "main" ]
     paths:
       - 'src/**'
       - 'examples/**'
+      - 'LinAlg.slnx'
 
 jobs:
   test:

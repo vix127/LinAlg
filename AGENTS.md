@@ -9,7 +9,6 @@ LinAlg/
 ├── .github/
 │   └── workflows/
 │       ├── CodeQL.yml
-│       ├── build.yml
 │       └── test.yml
 ├── examples/
 │   └── LinAlg.Examples/
@@ -62,6 +61,5 @@ LinAlg/
 
 ## CI
 
-- `.github/workflows/build.yml` — builds on push to `main` and on PRs touching `src/` or `examples/`.
-- `.github/workflows/test.yml` — builds and runs `dotnet test` on the same events.
-- `.github/workflows/CodeQL.yml` — CodeQL analysis on push to `main` and PRs.
+- `.github/workflows/test.yml` — restores, builds, and runs `dotnet test` on push to `main` and on PRs touching `src/`, `examples/`, or `LinAlg.slnx`.
+- `.github/workflows/CodeQL.yml` — CodeQL analysis on push to `main` and PRs touching `src/`, `examples/`, or `LinAlg.slnx`.

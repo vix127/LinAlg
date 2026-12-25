@@ -9,7 +9,6 @@ LinAlg/
 ├── .github/
 │   └── workflows/
 │       ├── CodeQL.yml
-│       ├── build.yml
 │       └── test.yml
 ├── examples/
 │   └── LinAlg.Examples/

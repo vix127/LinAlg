@@ -280,8 +280,9 @@ internal static class MatrixTransposer
         }
         finally
         {
-            ArrayPool<T>.Shared.Return(bufferA);
-            ArrayPool<T>.Shared.Return(bufferB);
+            bool clearArray = RuntimeHelpers.IsReferenceOrContainsReferences<T>();
+            ArrayPool<T>.Shared.Return(bufferA, clearArray);
+            ArrayPool<T>.Shared.Return(bufferB, clearArray);
         }
     }
 

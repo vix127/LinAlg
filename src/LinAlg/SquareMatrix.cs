@@ -225,7 +225,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="other">The matrix to multiply by.</param>
     /// <returns>A new matrix containing the matrix product.</returns>
     /// <exception cref="ArgumentException">The size of <paramref name="other"/> does not match this matrix.</exception>
-    public SquareMatrix<T> Multiply(SquareMatrix<T> other)
+    public SquareMatrix<T> MultiplyBy(SquareMatrix<T> other)
     {
         if (_size != other._size)
         {
@@ -620,7 +620,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <exception cref="ArgumentException">The sizes of <paramref name="left"/> and <paramref name="right"/> do not match.</exception>
     public static SquareMatrix<T> operator *(SquareMatrix<T> left, SquareMatrix<T> right)
     {
-        return left.Multiply(right);
+        return left.MultiplyBy(right);
     }
 
     /// <summary>
@@ -725,7 +725,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
         }
 
         if (other is SquareMatrix<T> square)
-            return Multiply(square);
+            return MultiplyBy(square);
 
         int columns = other.ColumnCount;
 

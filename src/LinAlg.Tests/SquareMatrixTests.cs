@@ -310,7 +310,7 @@ public class SquareMatrixTests
     }
 
     [Fact]
-    public void Multiply_SquareMatrices_ReturnsProduct()
+    public void MultiplyBy_SquareMatrices_ReturnsProduct()
     {
         var a = CreateSquare(2,
             1, 2,
@@ -319,7 +319,7 @@ public class SquareMatrixTests
             5, 6,
             7, 8);
 
-        SquareMatrix<int> result = a.Multiply(b);
+        SquareMatrix<int> result = a.MultiplyBy(b);
 
         Assert.Equal(2, result.Size);
         Assert.Equal([
@@ -329,7 +329,7 @@ public class SquareMatrixTests
     }
 
     [Fact]
-    public void Multiply_DoesNotModifyOperands()
+    public void MultiplyBy_DoesNotModifyOperands()
     {
         var a = CreateSquare(2,
             1, 2,
@@ -338,7 +338,7 @@ public class SquareMatrixTests
             5, 6,
             7, 8);
 
-        _ = a.Multiply(b);
+        _ = a.MultiplyBy(b);
 
         Assert.Equal([1, 2, 3, 4], ReadValues(a));
         Assert.Equal([5, 6, 7, 8], ReadValues(b));
@@ -347,21 +347,21 @@ public class SquareMatrixTests
     [Theory]
     [InlineData(2, 3)]
     [InlineData(3, 2)]
-    public void Multiply_DifferentSizes_ThrowsArgumentException(int sizeA, int sizeB)
+    public void MultiplyBy_DifferentSizes_ThrowsArgumentException(int sizeA, int sizeB)
     {
         var a = new SquareMatrix<int>(sizeA);
         var b = new SquareMatrix<int>(sizeB);
 
-        Assert.Throws<ArgumentException>(() => a.Multiply(b));
+        Assert.Throws<ArgumentException>(() => a.MultiplyBy(b));
     }
 
     [Fact]
-    public void Multiply_EmptyMatrices_ReturnsEmptyMatrix()
+    public void MultiplyBy_EmptyMatrices_ReturnsEmptyMatrix()
     {
         var a = new SquareMatrix<int>(0);
         var b = new SquareMatrix<int>(0);
 
-        var result = a.Multiply(b);
+        var result = a.MultiplyBy(b);
 
         Assert.Equal(0, result.Size);
     }

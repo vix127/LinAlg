@@ -1,3 +1,4 @@
+using System.Numerics;
 using LinAlg;
 
 namespace LinAlg.Tests;
@@ -307,6 +308,35 @@ public class SquareMatrixTests
 
         Assert.Equal(0, m.Size);
         Assert.Empty(ReadValues(m));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    [InlineData(7)]
+    [InlineData(8)]
+    [InlineData(9)]
+    [InlineData(15)]
+    [InlineData(16)]
+    [InlineData(17)]
+    [InlineData(31)]
+    [InlineData(32)]
+    [InlineData(33)]
+    [InlineData(64)]
+    [InlineData(65)]
+    public void TransposeInPlace_VariousSizesAndTypes_MatchesReference(int size)
+    {
+        VerifyTransposeInPlace<int>(size);
+        VerifyTransposeInPlace<uint>(size);
+        VerifyTransposeInPlace<float>(size);
+        VerifyTransposeInPlace<double>(size);
+        VerifyTransposeInPlace<long>(size);
+        VerifyTransposeInPlace<ulong>(size);
+        VerifyTransposeInPlace<short>(size);
+        VerifyTransposeInPlace<decimal>(size);
     }
 
     [Fact]
@@ -897,6 +927,31 @@ public class SquareMatrixTests
         }
 
         return matrix;
+    }
+
+    private static void VerifyTransposeInPlace<T>(int size) where T : INumberBase<T>
+    {
+        var matrix = new SquareMatrix<T>(size);
+        Span<T> values = matrix.AsSpan();
+        var original = new T[size * size];
+
+        for (int i = 0; i < original.Length; i++)
+        {
+            T value = T.CreateChecked(i + 1);
+            values[i] = value;
+            original[i] = value;
+        }
+
+        matrix.TransposeInPlace();
+
+        Assert.Equal(size, matrix.Size);
+        for (int row = 0; row < size; row++)
+        {
+            for (int column = 0; column < size; column++)
+            {
+                Assert.Equal(original[column * size + row], values[row * size + column]);
+            }
+        }
     }
 
     private static RowMajorMatrix<int> CreateRowMajor(int rows, int columns, params int[] values)

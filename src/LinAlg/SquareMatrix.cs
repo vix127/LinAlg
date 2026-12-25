@@ -208,15 +208,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// </summary>
     public void TransposeInPlace()
     {
-        for (int row = 0; row < _size; row++)
-        {
-            for (int column = row + 1; column < _size; column++)
-            {
-                T temp = UncheckedGet(row, column);
-                UncheckedSet(row, column, UncheckedGet(column, row));
-                UncheckedSet(column, row, temp);
-            }
-        }
+        MatrixTransposer.Transpose(AsSpan(), _size);
     }
 
     /// <summary>

@@ -4,6 +4,9 @@ name: CodeQL
 on:
   push:
     branches: [ "main" ]
+    paths:
+      - 'src/**'
+      - 'examples/**'
   pull_request:
     branches: [ "main" ]
     paths:

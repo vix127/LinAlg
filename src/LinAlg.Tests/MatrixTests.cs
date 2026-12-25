@@ -1285,6 +1285,27 @@ public class MatrixTests
         Assert.Throws<InvalidOperationException>(() => m.Trace());
     }
 
+    [Fact]
+    public void Determinant_2x2_ReturnsDet()
+    {
+        var m = new RowMajorMatrix<int>(2, 2);
+        m[0, 0] = 1; m[0, 1] = 2;
+        m[1, 0] = 3; m[1, 1] = 4;
+
+        Assert.Equal(-2, m.Determinant());
+    }
+
+    [Fact]
+    public void Determinant_3x3_ReturnsDet()
+    {
+        var m = new RowMajorMatrix<int>(3, 3);
+        m[0, 0] = 6; m[0, 1] = 1; m[0, 2] = 1;
+        m[1, 0] = 4; m[1, 1] = -2; m[1, 2] = 5;
+        m[2, 0] = 2; m[2, 1] = 8; m[2, 2] = 7;
+
+        Assert.Equal(-306, m.Determinant());
+    }
+
     [Theory]
     [InlineData(0)]
     [InlineData(1)]

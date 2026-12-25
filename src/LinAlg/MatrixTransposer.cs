@@ -25,7 +25,7 @@ internal static class MatrixTransposer
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void Transpose<T>(Span<T> values, int size) where T : INumberBase<T>
     {
-        if (size <= 1)
+        if (size is <= 1)
             return;
 
         if (Avx.IsSupported)

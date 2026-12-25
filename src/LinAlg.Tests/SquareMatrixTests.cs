@@ -80,7 +80,7 @@ public class SquareMatrixTests
 
         Span<int> row = m[1];
 
-        Assert.Equal(new[] { 4, 5, 6 }, row.ToArray());
+        Assert.Equal([4, 5, 6], row.ToArray());
     }
 
     [Fact]
@@ -116,9 +116,9 @@ public class SquareMatrixTests
             9, 9, 9,
             1, 1, 1);
 
-        m[1] = new[] { 2, 3, 4 };
+        m[1] = [2, 3, 4];
 
-        Assert.Equal(new[] { 2, 3, 4 }, m[1].ToArray());
+        Assert.Equal([2, 3, 4], m[1].ToArray());
         Assert.Equal(1, m[0, 0]);
         Assert.Equal(1, m[2, 2]);
     }
@@ -130,7 +130,7 @@ public class SquareMatrixTests
         m[0, 0] = 1; m[0, 1] = 2;
 
         m[1] = m[0];
-        m[0] = new[] { 4, 5 };
+        m[0] = [4, 5];
 
         Assert.Equal(4, m[0, 0]);
         Assert.Equal(1, m[1, 0]);
@@ -154,7 +154,7 @@ public class SquareMatrixTests
     {
         var m = new SquareMatrix<int>(2);
 
-        Assert.Throws<IndexOutOfRangeException>(() => m[row] = new[] { 1, 2 });
+        Assert.Throws<IndexOutOfRangeException>(() => m[row] = [1, 2]);
     }
 
     [Theory]
@@ -178,8 +178,8 @@ public class SquareMatrixTests
             1, 2,
             3, 4);
 
-        Assert.Equal(new[] { 3, 4 }, m[^1].ToArray());
-        Assert.Equal(new[] { 1, 2 }, m[^2].ToArray());
+        Assert.Equal([3, 4], m[^1].ToArray());
+        Assert.Equal([1, 2], m[^2].ToArray());
     }
 
     [Fact]
@@ -189,10 +189,10 @@ public class SquareMatrixTests
             1, 2,
             3, 4);
 
-        m[^1] = new[] { 7, 8 };
+        m[^1] = [7, 8];
 
-        Assert.Equal(new[] { 1, 2 }, m[0].ToArray());
-        Assert.Equal(new[] { 7, 8 }, m[1].ToArray());
+        Assert.Equal([1, 2], m[0].ToArray());
+        Assert.Equal([7, 8], m[1].ToArray());
     }
 
     [Fact]
@@ -202,8 +202,8 @@ public class SquareMatrixTests
 
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[^0]);
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[^3]);
-        Assert.Throws<IndexOutOfRangeException>(() => m[^0] = new[] { 1, 2 });
-        Assert.Throws<IndexOutOfRangeException>(() => m[^3] = new[] { 1, 2 });
+        Assert.Throws<IndexOutOfRangeException>(() => m[^0] = [1, 2]);
+        Assert.Throws<IndexOutOfRangeException>(() => m[^3] = [1, 2]);
     }
 
     [Fact]
@@ -214,7 +214,7 @@ public class SquareMatrixTests
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[0, 0]);
         Assert.Throws<IndexOutOfRangeException>(() => m[0, 0] = 1);
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[0]);
-        Assert.Throws<IndexOutOfRangeException>(() => m[0] = Array.Empty<int>());
+        Assert.Throws<IndexOutOfRangeException>(() => m[0] = []);
         Assert.Empty(m.AsSpan().ToArray());
     }
 
@@ -256,18 +256,16 @@ public class SquareMatrixTests
         SquareMatrix<int> transposed = m.Transpose();
 
         Assert.Equal(3, transposed.Size);
-        Assert.Equal(new[]
-        {
+        Assert.Equal([
             1, 4, 7,
             2, 5, 8,
             3, 6, 9
-        }, ReadValues(transposed));
-        Assert.Equal(new[]
-        {
+        ], ReadValues(transposed));
+        Assert.Equal([
             1, 2, 3,
             4, 5, 6,
             7, 8, 9
-        }, ReadValues(m));
+        ], ReadValues(m));
     }
 
     [Theory]
@@ -293,12 +291,11 @@ public class SquareMatrixTests
 
         m.TransposeInPlace();
 
-        Assert.Equal(new[]
-        {
+        Assert.Equal([
             1, 4, 7,
             2, 5, 8,
             3, 6, 9
-        }, ReadValues(m));
+        ], ReadValues(m));
     }
 
     [Fact]
@@ -325,11 +322,10 @@ public class SquareMatrixTests
         SquareMatrix<int> result = a.Multiply(b);
 
         Assert.Equal(2, result.Size);
-        Assert.Equal(new[]
-        {
+        Assert.Equal([
             19, 22,
             43, 50
-        }, ReadValues(result));
+        ], ReadValues(result));
     }
 
     [Fact]
@@ -344,8 +340,8 @@ public class SquareMatrixTests
 
         _ = a.Multiply(b);
 
-        Assert.Equal(new[] { 1, 2, 3, 4 }, ReadValues(a));
-        Assert.Equal(new[] { 5, 6, 7, 8 }, ReadValues(b));
+        Assert.Equal([1, 2, 3, 4], ReadValues(a));
+        Assert.Equal([5, 6, 7, 8], ReadValues(b));
     }
 
     [Theory]
@@ -387,12 +383,11 @@ public class SquareMatrixTests
 
         SquareMatrix<int> result = m.Multiply(3);
 
-        Assert.Equal(new[]
-        {
+        Assert.Equal([
             3, -6,
             9, 12
-        }, ReadValues(result));
-        Assert.Equal(new[] { 1, -2, 3, 4 }, ReadValues(m));
+        ], ReadValues(result));
+        Assert.Equal([1, -2, 3, 4], ReadValues(m));
     }
 
     [Fact]
@@ -413,8 +408,8 @@ public class SquareMatrixTests
         SquareMatrix<int> rightScaled = m * 3;
         SquareMatrix<int> leftScaled = 3 * m;
 
-        Assert.Equal(new[] { 3, 6, 9, 12 }, ReadValues(rightScaled));
-        Assert.Equal(new[] { 3, 6, 9, 12 }, ReadValues(leftScaled));
+        Assert.Equal([3, 6, 9, 12], ReadValues(rightScaled));
+        Assert.Equal([3, 6, 9, 12], ReadValues(leftScaled));
     }
 
     [Fact]
@@ -429,11 +424,10 @@ public class SquareMatrixTests
 
         SquareMatrix<int> result = a + b;
 
-        Assert.Equal(new[]
-        {
+        Assert.Equal([
             6, 8,
             10, 12
-        }, ReadValues(result));
+        ], ReadValues(result));
     }
 
     [Fact]
@@ -448,11 +442,10 @@ public class SquareMatrixTests
 
         SquareMatrix<int> result = a - b;
 
-        Assert.Equal(new[]
-        {
+        Assert.Equal([
             9, 18,
             27, 36
-        }, ReadValues(result));
+        ], ReadValues(result));
     }
 
     [Fact]
@@ -467,11 +460,10 @@ public class SquareMatrixTests
 
         SquareMatrix<int> result = a * b;
 
-        Assert.Equal(new[]
-        {
+        Assert.Equal([
             19, 22,
             43, 50
-        }, ReadValues(result));
+        ], ReadValues(result));
     }
 
     [Fact]
@@ -486,9 +478,9 @@ public class SquareMatrixTests
 
         SquareMatrix<int> result = a.Add(b);
 
-        Assert.Equal(new[] { 6, 8, 10, 12 }, ReadValues(result));
-        Assert.Equal(new[] { 1, 2, 3, 4 }, ReadValues(a));
-        Assert.Equal(new[] { 5, 6, 7, 8 }, ReadValues(b));
+        Assert.Equal([6, 8, 10, 12], ReadValues(result));
+        Assert.Equal([1, 2, 3, 4], ReadValues(a));
+        Assert.Equal([5, 6, 7, 8], ReadValues(b));
     }
 
     [Fact]
@@ -520,9 +512,9 @@ public class SquareMatrixTests
 
         SquareMatrix<int> result = a.Subtract(b);
 
-        Assert.Equal(new[] { 9, 18, 27, 36 }, ReadValues(result));
-        Assert.Equal(new[] { 10, 20, 30, 40 }, ReadValues(a));
-        Assert.Equal(new[] { 1, 2, 3, 4 }, ReadValues(b));
+        Assert.Equal([9, 18, 27, 36], ReadValues(result));
+        Assert.Equal([10, 20, 30, 40], ReadValues(a));
+        Assert.Equal([1, 2, 3, 4], ReadValues(b));
     }
 
     [Fact]
@@ -767,7 +759,7 @@ public class SquareMatrixTests
 
         var result = Assert.IsType<SquareMatrix<int>>(m.Transpose());
 
-        Assert.Equal(new[] { 1, 3, 2, 4 }, ReadValues(result));
+        Assert.Equal([1, 3, 2, 4], ReadValues(result));
     }
 
     [Fact]
@@ -783,8 +775,8 @@ public class SquareMatrixTests
         var sum = Assert.IsType<SquareMatrix<int>>(left.Add(right));
         var difference = Assert.IsType<SquareMatrix<int>>(left.Subtract(right));
 
-        Assert.Equal(new[] { 11, 22, 33, 44 }, ReadValues(sum));
-        Assert.Equal(new[] { 9, 18, 27, 36 }, ReadValues(difference));
+        Assert.Equal([11, 22, 33, 44], ReadValues(sum));
+        Assert.Equal([9, 18, 27, 36], ReadValues(difference));
     }
 
     [Fact]
@@ -818,7 +810,7 @@ public class SquareMatrixTests
 
         var result = Assert.IsType<SquareMatrix<int>>(left.Multiply(right));
 
-        Assert.Equal(new[] { 19, 22, 43, 50 }, ReadValues(result));
+        Assert.Equal([19, 22, 43, 50], ReadValues(result));
     }
 
     [Fact]
@@ -833,7 +825,7 @@ public class SquareMatrixTests
 
         var result = Assert.IsType<SquareMatrix<int>>(left.Multiply(right));
 
-        Assert.Equal(new[] { 19, 22, 43, 50 }, ReadValues(result));
+        Assert.Equal([19, 22, 43, 50], ReadValues(result));
     }
 
     [Fact]
@@ -850,7 +842,7 @@ public class SquareMatrixTests
 
         Assert.Equal(2, result.RowCount);
         Assert.Equal(3, result.ColumnCount);
-        Assert.Equal(new[] { 1, 2, 8, 3, 4, 18 }, ReadValues(result));
+        Assert.Equal([1, 2, 8, 3, 4, 18], ReadValues(result));
     }
 
     [Fact]
@@ -902,7 +894,7 @@ public class SquareMatrixTests
 
         var result = Assert.IsType<SquareMatrix<int>>(m.Multiply(3));
 
-        Assert.Equal(new[] { 3, 6, 9, 12 }, ReadValues(result));
+        Assert.Equal([3, 6, 9, 12], ReadValues(result));
     }
 
     [Fact]

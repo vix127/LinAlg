@@ -215,15 +215,7 @@ public class RowMajorMatrix<T> : IMatrix<T>
         if (!IsSquare)
             throw new InvalidOperationException("In-place transpose is only supported for square matrices.");
 
-        for (int row = 0; row < _rows; row++)
-        {
-            for (int column = row + 1; column < _columns; column++)
-            {
-                T temp = UncheckedGet(row, column);
-                UncheckedSet(row, column, UncheckedGet(column, row));
-                UncheckedSet(column, row, temp);
-            }
-        }
+        MatrixTransposer.Transpose(AsSpan(), _rows);
     }
 
     /// <summary>

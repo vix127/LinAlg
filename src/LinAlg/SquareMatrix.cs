@@ -497,8 +497,8 @@ public sealed class SquareMatrix<T> : IMatrix<T>
         {
             0 => T.One,
             1 => UncheckedGet(0, 0),
-            2 => MatrixDeterminant.Determinant2x2<T>(_values),
-            3 => MatrixDeterminant.Determinant3x3<T>(_values),
+            2 => MatrixDeterminant.Determinant2x2(_values),
+            3 => MatrixDeterminant.Determinant3x3(_values),
             _ => throw new NotImplementedException($"Determinant is not implemented for {_size}x{_size} matrices.")
         };
     }

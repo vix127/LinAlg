@@ -19,7 +19,7 @@ LinAlg/
 │   ├── LinAlg/
 │   │   ├── IMatrix.cs
 │   │   ├── LinAlg.csproj
-│   │   ├── Matrix.cs
+│   │   ├── RowMajorMatrix.cs          # Very long; read only when necessary.
 │   │   ├── MatrixMultiplier.cs        # Very long; read only when necessary.
 │   │   └── MatrixScalarMultiplier.cs  # Very long; read only when necessary.
 │   └── LinAlg.Tests/

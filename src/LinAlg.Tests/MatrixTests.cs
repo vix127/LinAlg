@@ -11,7 +11,7 @@ public class MatrixTests
         const int columns = 3;
         const int flattenedLength = rows * columns;
 
-        var m = new Matrix<int>(rows, columns);
+        var m = new RowMajorMatrix<int>(rows, columns);
 
         Assert.Equal(rows, m.RowCount);
         Assert.Equal(columns, m.ColumnCount);
@@ -25,7 +25,7 @@ public class MatrixTests
     [InlineData(0, 0, true)]
     public void IsSquare_ReflectsDimensions(int rows, int columns, bool expected)
     {
-        var m = new Matrix<int>(rows, columns);
+        var m = new RowMajorMatrix<int>(rows, columns);
 
         Assert.Equal(expected, m.IsSquare);
     }
@@ -37,7 +37,7 @@ public class MatrixTests
         const int columns = 5;
         const int flattenedLength = rows * columns;
 
-        var m = new Matrix<int>(rows, columns);
+        var m = new RowMajorMatrix<int>(rows, columns);
 
         Assert.Equal(rows, m.RowCount);
         Assert.Equal(columns, m.ColumnCount);
@@ -50,19 +50,19 @@ public class MatrixTests
     [InlineData(-1, -1)]
     public void Constructor_NegativeDimension_Throws(int rows, int columns)
     {
-        Assert.Throws<ArgumentOutOfRangeException>(() => new Matrix<int>(rows, columns));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new RowMajorMatrix<int>(rows, columns));
     }
 
     [Fact]
     public void Constructor_Overflow_Throws()
     {
-        Assert.Throws<OverflowException>(() => new Matrix<int>(50000, 50000));
+        Assert.Throws<OverflowException>(() => new RowMajorMatrix<int>(50000, 50000));
     }
 
     [Fact]
     public void Indexer_SetAndGet_ReturnsValue()
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
 
         m[0, 0] = 42;
         m[1, 1] = 7;
@@ -78,7 +78,7 @@ public class MatrixTests
     [InlineData(0, 2)]
     public void Indexer_GetOutOfBounds_Throws(int row, int column)
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
 
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[row, column]);
     }
@@ -90,7 +90,7 @@ public class MatrixTests
     [InlineData(0, 2)]
     public void Indexer_SetOutOfBounds_Throws(int row, int column)
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
 
         Assert.Throws<IndexOutOfRangeException>(() => m[row, column] = 1);
     }
@@ -98,7 +98,7 @@ public class MatrixTests
     [Fact]
     public void RowIndexer_Get_ReturnsRowElementsInOrder()
     {
-        var m = new Matrix<int>(3, 2);
+        var m = new RowMajorMatrix<int>(3, 2);
         m[0, 0] = 1; m[0, 1] = 2;
         m[1, 0] = 3; m[1, 1] = 4;
         m[2, 0] = 5; m[2, 1] = 6;
@@ -113,7 +113,7 @@ public class MatrixTests
     [Fact]
     public void RowIndexer_Get_ReflectsMatrixMutation()
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
         Span<int> row = m[0];
 
         m[0, 1] = 42;
@@ -124,7 +124,7 @@ public class MatrixTests
     [Fact]
     public void RowIndexer_Get_WritesThroughToMatrix()
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
         Span<int> row = m[1];
 
         row[0] = 5;
@@ -138,7 +138,7 @@ public class MatrixTests
     [Fact]
     public void RowIndexer_Set_ReplacesEntireRow()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[1, 0] = 9; m[1, 1] = 9; m[1, 2] = 9;
 
         m[1] = new[] { 1, 2, 3 };
@@ -153,7 +153,7 @@ public class MatrixTests
     [Fact]
     public void RowIndexer_SetFromAnotherRow_CopiesValues()
     {
-        var m = new Matrix<int>(2, 3);
+        var m = new RowMajorMatrix<int>(2, 3);
         m[0, 0] = 1; m[0, 1] = 2; m[0, 2] = 3;
 
         m[1] = m[0];
@@ -170,7 +170,7 @@ public class MatrixTests
     [InlineData(2)]
     public void RowIndexer_GetOutOfBounds_Throws(int row)
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
 
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[row]);
     }
@@ -180,7 +180,7 @@ public class MatrixTests
     [InlineData(2)]
     public void RowIndexer_SetOutOfBounds_Throws(int row)
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
 
         Assert.Throws<IndexOutOfRangeException>(() => m[row] = new[] { 1, 2 });
     }
@@ -190,7 +190,7 @@ public class MatrixTests
     [InlineData(3)] // longer than row
     public void RowIndexer_SetWrongLength_ThrowsAndLeavesRowUnchanged(int length)
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
         m[0, 0] = 1; m[0, 1] = 2;
 
         Assert.Throws<ArgumentException>(() => m[0] = new int[length]);
@@ -202,7 +202,7 @@ public class MatrixTests
     [Fact]
     public void RowIndexer_ZeroColumns_GetReturnsEmptySpan()
     {
-        var m = new Matrix<int>(2, 0);
+        var m = new RowMajorMatrix<int>(2, 0);
 
         Assert.Empty(m[0].ToArray());
     }
@@ -210,7 +210,7 @@ public class MatrixTests
     [Fact]
     public void RowIndexer_ZeroColumns_SetEmpty_DoesNotThrow()
     {
-        var m = new Matrix<int>(2, 0);
+        var m = new RowMajorMatrix<int>(2, 0);
 
         m[0] = Array.Empty<int>();
     }
@@ -218,7 +218,7 @@ public class MatrixTests
     [Fact]
     public void IndexRowIndexer_GetFromStart_ReturnsRow()
     {
-        var m = new Matrix<int>(3, 2);
+        var m = new RowMajorMatrix<int>(3, 2);
         m[0, 0] = 1; m[0, 1] = 2;
         m[1, 0] = 3; m[1, 1] = 4;
         m[2, 0] = 5; m[2, 1] = 6;
@@ -233,7 +233,7 @@ public class MatrixTests
     [Fact]
     public void IndexRowIndexer_GetFromEnd_ReturnsRow()
     {
-        var m = new Matrix<int>(3, 2);
+        var m = new RowMajorMatrix<int>(3, 2);
         m[0, 0] = 1; m[0, 1] = 2;
         m[1, 0] = 3; m[1, 1] = 4;
         m[2, 0] = 5; m[2, 1] = 6;
@@ -250,7 +250,7 @@ public class MatrixTests
     [Fact]
     public void IndexRowIndexer_Get_WritesThroughToMatrix()
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
         Span<int> row = m[^1];
 
         row[0] = 5;
@@ -264,7 +264,7 @@ public class MatrixTests
     [Fact]
     public void IndexRowIndexer_Set_ReplacesEntireRow()
     {
-        var m = new Matrix<int>(3, 2);
+        var m = new RowMajorMatrix<int>(3, 2);
         m[2, 0] = 9; m[2, 1] = 9;
 
         m[^1] = new[] { 1, 2 };
@@ -278,7 +278,7 @@ public class MatrixTests
     [Fact]
     public void IndexRowIndexer_SetFromStart_ReplacesEntireRow()
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
         m[0, 0] = 9; m[0, 1] = 9;
 
         m[new Index(0)] = new[] { 4, 5 };
@@ -291,7 +291,7 @@ public class MatrixTests
     [Fact]
     public void IndexRowIndexer_FromEndZero_Throws()
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
 
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[^0]);
         Assert.Throws<IndexOutOfRangeException>(() => m[^0] = new[] { 1, 2 });
@@ -302,7 +302,7 @@ public class MatrixTests
     [InlineData(4)]
     public void IndexRowIndexer_FromEndOutOfBounds_Throws(int fromEnd)
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
 
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[new Index(fromEnd, fromEnd: true)]);
         Assert.Throws<IndexOutOfRangeException>(() => m[new Index(fromEnd, fromEnd: true)] = new[] { 1, 2 });
@@ -313,7 +313,7 @@ public class MatrixTests
     [InlineData(3)]
     public void IndexRowIndexer_FromStartOutOfBounds_Throws(int row)
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
 
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[new Index(row)]);
         Assert.Throws<IndexOutOfRangeException>(() => m[new Index(row)] = new[] { 1, 2 });
@@ -324,7 +324,7 @@ public class MatrixTests
     [InlineData(3)]
     public void IndexRowIndexer_SetWrongLength_ThrowsAndLeavesRowUnchanged(int length)
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
         m[1, 0] = 1; m[1, 1] = 2;
 
         Assert.Throws<ArgumentException>(() => m[^1] = new int[length]);
@@ -336,7 +336,7 @@ public class MatrixTests
     [Fact]
     public void IndexRowIndexer_ZeroColumns_GetReturnsEmptySpan()
     {
-        var m = new Matrix<int>(2, 0);
+        var m = new RowMajorMatrix<int>(2, 0);
 
         Assert.Empty(m[^1].ToArray());
     }
@@ -344,7 +344,7 @@ public class MatrixTests
     [Fact]
     public void UncheckedGetSet_WritesAndReadsValue()
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
 
         m.UncheckedSet(1, 0, 99);
 
@@ -354,7 +354,7 @@ public class MatrixTests
     [Fact]
     public void AsSpan_HasCorrectLength()
     {
-        var m = new Matrix<int>(2, 3);
+        var m = new RowMajorMatrix<int>(2, 3);
 
         Assert.Equal(6, m.AsSpan().Length);
     }
@@ -362,7 +362,7 @@ public class MatrixTests
     [Fact]
     public void AsSpan_MutationReflectsInMatrix()
     {
-        var m = new Matrix<int>(1, 2);
+        var m = new RowMajorMatrix<int>(1, 2);
         m[0, 0] = 1;
         m[0, 1] = 2;
 
@@ -377,7 +377,7 @@ public class MatrixTests
     [Fact]
     public void AsSpan_MatrixMutationReflectsInSpan()
     {
-        var m = new Matrix<int>(1, 2);
+        var m = new RowMajorMatrix<int>(1, 2);
         var span = m.AsSpan();
 
         m[0, 1] = 5;
@@ -388,7 +388,7 @@ public class MatrixTests
     [Fact]
     public void Transpose_NonSquareMatrix_SwapsDimensionsAndValues()
     {
-        var m = new Matrix<int>(2, 3);
+        var m = new RowMajorMatrix<int>(2, 3);
         m[0, 0] = 1;
         m[0, 1] = 2;
         m[0, 2] = 3;
@@ -412,7 +412,7 @@ public class MatrixTests
     [Fact]
     public void Transpose_SquareMatrix_SwapsElements()
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
         m[0, 0] = 1;
         m[0, 1] = 2;
         m[1, 0] = 3;
@@ -435,7 +435,7 @@ public class MatrixTests
     [InlineData(0, 0)]
     public void Transpose_EmptyMatrix_ReturnsEmptyMatrixWithSwappedDimensions(int rows, int columns)
     {
-        var m = new Matrix<int>(rows, columns);
+        var m = new RowMajorMatrix<int>(rows, columns);
 
         var transposed = m.Transpose();
 
@@ -447,7 +447,7 @@ public class MatrixTests
     [Fact]
     public void Transpose_DoesNotModifyOriginal()
     {
-        var m = new Matrix<int>(1, 2);
+        var m = new RowMajorMatrix<int>(1, 2);
         m[0, 0] = 1;
         m[0, 1] = 2;
 
@@ -465,7 +465,7 @@ public class MatrixTests
     [Fact]
     public void TransposeInPlace_SquareMatrix_SwapsElements()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1; m[0, 1] = 2; m[0, 2] = 3;
         m[1, 0] = 4; m[1, 1] = 5; m[1, 2] = 6;
         m[2, 0] = 7; m[2, 1] = 8; m[2, 2] = 9;
@@ -486,7 +486,7 @@ public class MatrixTests
     [Fact]
     public void TransposeInPlace_EmptySquareMatrix_DoesNothing()
     {
-        var m = new Matrix<int>(0, 0);
+        var m = new RowMajorMatrix<int>(0, 0);
 
         m.TransposeInPlace();
 
@@ -497,7 +497,7 @@ public class MatrixTests
     [Fact]
     public void TransposeInPlace_NonSquareMatrix_Throws()
     {
-        var m = new Matrix<int>(2, 3);
+        var m = new RowMajorMatrix<int>(2, 3);
 
         Assert.Throws<InvalidOperationException>(() => m.TransposeInPlace());
     }
@@ -505,11 +505,11 @@ public class MatrixTests
     [Fact]
     public void Add_SameDimensions_ReturnsElementWiseSum()
     {
-        var a = new Matrix<int>(2, 3);
+        var a = new RowMajorMatrix<int>(2, 3);
         a[0, 0] = 1; a[0, 1] = 2; a[0, 2] = 3;
         a[1, 0] = 4; a[1, 1] = 5; a[1, 2] = 6;
 
-        var b = new Matrix<int>(2, 3);
+        var b = new RowMajorMatrix<int>(2, 3);
         b[0, 0] = 10; b[0, 1] = 20; b[0, 2] = 30;
         b[1, 0] = 40; b[1, 1] = 50; b[1, 2] = 60;
 
@@ -528,11 +528,11 @@ public class MatrixTests
     [Fact]
     public void Add_DoesNotModifyOperands()
     {
-        var a = new Matrix<int>(2, 2);
+        var a = new RowMajorMatrix<int>(2, 2);
         a[0, 0] = 1; a[0, 1] = 2;
         a[1, 0] = 3; a[1, 1] = 4;
 
-        var b = new Matrix<int>(2, 2);
+        var b = new RowMajorMatrix<int>(2, 2);
         b[0, 0] = 5; b[0, 1] = 6;
         b[1, 0] = 7; b[1, 1] = 8;
 
@@ -548,8 +548,8 @@ public class MatrixTests
     [InlineData(3, 0)]
     public void Add_EmptyMatrices_ReturnsEmptyMatrix(int rows, int columns)
     {
-        var a = new Matrix<int>(rows, columns);
-        var b = new Matrix<int>(rows, columns);
+        var a = new RowMajorMatrix<int>(rows, columns);
+        var b = new RowMajorMatrix<int>(rows, columns);
 
         var result = a.Add(b);
 
@@ -564,8 +564,8 @@ public class MatrixTests
     [InlineData(2, 2, 3, 2)]
     public void Add_MismatchedDimensions_ThrowsArgumentException(int rowsA, int colsA, int rowsB, int colsB)
     {
-        var a = new Matrix<int>(rowsA, colsA);
-        var b = new Matrix<int>(rowsB, colsB);
+        var a = new RowMajorMatrix<int>(rowsA, colsA);
+        var b = new RowMajorMatrix<int>(rowsB, colsB);
 
         Assert.Throws<ArgumentException>(() => a.Add(b));
     }
@@ -573,11 +573,11 @@ public class MatrixTests
     [Fact]
     public void Subtract_SameDimensions_ReturnsElementWiseDifference()
     {
-        var a = new Matrix<int>(2, 3);
+        var a = new RowMajorMatrix<int>(2, 3);
         a[0, 0] = 10; a[0, 1] = 20; a[0, 2] = 30;
         a[1, 0] = 40; a[1, 1] = 50; a[1, 2] = 60;
 
-        var b = new Matrix<int>(2, 3);
+        var b = new RowMajorMatrix<int>(2, 3);
         b[0, 0] = 1; b[0, 1] = 2; b[0, 2] = 3;
         b[1, 0] = 4; b[1, 1] = 5; b[1, 2] = 6;
 
@@ -596,11 +596,11 @@ public class MatrixTests
     [Fact]
     public void Subtract_DoesNotModifyOperands()
     {
-        var a = new Matrix<int>(2, 2);
+        var a = new RowMajorMatrix<int>(2, 2);
         a[0, 0] = 5; a[0, 1] = 6;
         a[1, 0] = 7; a[1, 1] = 8;
 
-        var b = new Matrix<int>(2, 2);
+        var b = new RowMajorMatrix<int>(2, 2);
         b[0, 0] = 1; b[0, 1] = 2;
         b[1, 0] = 3; b[1, 1] = 4;
 
@@ -616,8 +616,8 @@ public class MatrixTests
     [InlineData(3, 0)]
     public void Subtract_EmptyMatrices_ReturnsEmptyMatrix(int rows, int columns)
     {
-        var a = new Matrix<int>(rows, columns);
-        var b = new Matrix<int>(rows, columns);
+        var a = new RowMajorMatrix<int>(rows, columns);
+        var b = new RowMajorMatrix<int>(rows, columns);
 
         var result = a.Subtract(b);
 
@@ -632,8 +632,8 @@ public class MatrixTests
     [InlineData(2, 2, 3, 2)]
     public void Subtract_MismatchedDimensions_ThrowsArgumentException(int rowsA, int colsA, int rowsB, int colsB)
     {
-        var a = new Matrix<int>(rowsA, colsA);
-        var b = new Matrix<int>(rowsB, colsB);
+        var a = new RowMajorMatrix<int>(rowsA, colsA);
+        var b = new RowMajorMatrix<int>(rowsB, colsB);
 
         Assert.Throws<ArgumentException>(() => a.Subtract(b));
     }
@@ -641,11 +641,11 @@ public class MatrixTests
     [Fact]
     public void AdditionOperator_ReturnsElementWiseSum()
     {
-        var a = new Matrix<int>(2, 2);
+        var a = new RowMajorMatrix<int>(2, 2);
         a[0, 0] = 1; a[0, 1] = 2;
         a[1, 0] = 3; a[1, 1] = 4;
 
-        var b = new Matrix<int>(2, 2);
+        var b = new RowMajorMatrix<int>(2, 2);
         b[0, 0] = 5; b[0, 1] = 6;
         b[1, 0] = 7; b[1, 1] = 8;
 
@@ -662,11 +662,11 @@ public class MatrixTests
     [Fact]
     public void SubtractionOperator_ReturnsElementWiseDifference()
     {
-        var a = new Matrix<int>(2, 2);
+        var a = new RowMajorMatrix<int>(2, 2);
         a[0, 0] = 10; a[0, 1] = 20;
         a[1, 0] = 30; a[1, 1] = 40;
 
-        var b = new Matrix<int>(2, 2);
+        var b = new RowMajorMatrix<int>(2, 2);
         b[0, 0] = 1; b[0, 1] = 2;
         b[1, 0] = 3; b[1, 1] = 4;
 
@@ -685,8 +685,8 @@ public class MatrixTests
     [InlineData(2, 2, 2, 3)]
     public void AdditionAndSubtractionOperators_MismatchedDimensions_ThrowArgumentException(int rowsA, int colsA, int rowsB, int colsB)
     {
-        var a = new Matrix<int>(rowsA, colsA);
-        var b = new Matrix<int>(rowsB, colsB);
+        var a = new RowMajorMatrix<int>(rowsA, colsA);
+        var b = new RowMajorMatrix<int>(rowsB, colsB);
 
         Assert.Throws<ArgumentException>(() => a + b);
         Assert.Throws<ArgumentException>(() => a - b);
@@ -695,8 +695,8 @@ public class MatrixTests
     [Fact]
     public void AdditionAndSubtractionOperators_NullOperand_ThrowArgumentNullException()
     {
-        Matrix<int>? nullMatrix = null;
-        var matrix = new Matrix<int>(1, 1);
+        RowMajorMatrix<int>? nullMatrix = null;
+        var matrix = new RowMajorMatrix<int>(1, 1);
 
         Assert.Throws<ArgumentNullException>(() => nullMatrix! + matrix);
         Assert.Throws<ArgumentNullException>(() => matrix + nullMatrix!);
@@ -707,7 +707,7 @@ public class MatrixTests
     [Fact]
     public void IsDiagonal_DiagonalMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1;
         m[1, 1] = 2;
         m[2, 2] = 3;
@@ -718,7 +718,7 @@ public class MatrixTests
     [Fact]
     public void IsDiagonal_IdentityMatrix_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new RowMajorMatrix<int>(3, 3));
 
         Assert.True(m.IsDiagonal());
     }
@@ -726,7 +726,7 @@ public class MatrixTests
     [Fact]
     public void IsDiagonal_ZeroMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
 
         Assert.True(m.IsDiagonal());
     }
@@ -734,7 +734,7 @@ public class MatrixTests
     [Fact]
     public void IsDiagonal_OffDiagonalNonZero_ReturnsFalse()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 1] = 1;
 
         Assert.False(m.IsDiagonal());
@@ -743,7 +743,7 @@ public class MatrixTests
     [Fact]
     public void IsDiagonal_SingleElement_ReturnsTrue()
     {
-        var m = new Matrix<int>(1, 1);
+        var m = new RowMajorMatrix<int>(1, 1);
         m[0, 0] = 5;
 
         Assert.True(m.IsDiagonal());
@@ -752,7 +752,7 @@ public class MatrixTests
     [Fact]
     public void IsDiagonal_EmptyMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(0, 0);
+        var m = new RowMajorMatrix<int>(0, 0);
 
         Assert.True(m.IsDiagonal());
     }
@@ -760,7 +760,7 @@ public class MatrixTests
     [Fact]
     public void IsDiagonal_RectangularMatrixWithOnlyDiagonalNonZero_ReturnsTrue()
     {
-        var m = new Matrix<int>(2, 3);
+        var m = new RowMajorMatrix<int>(2, 3);
         m[0, 0] = 1;
         m[1, 1] = 2;
 
@@ -770,7 +770,7 @@ public class MatrixTests
     [Fact]
     public void IsDiagonal_RectangularMatrixWithOffDiagonalNonZero_ReturnsFalse()
     {
-        var m = new Matrix<int>(2, 3);
+        var m = new RowMajorMatrix<int>(2, 3);
         m[0, 0] = 1;
         m[0, 2] = 2;
 
@@ -780,7 +780,7 @@ public class MatrixTests
     [Fact]
     public void IsIdentity_IdentityMatrix_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new RowMajorMatrix<int>(3, 3));
 
         Assert.True(m.IsIdentity());
     }
@@ -788,7 +788,7 @@ public class MatrixTests
     [Fact]
     public void IsIdentity_DoubleIdentity_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrixOf(new Matrix<double>(2, 2));
+        var m = Matrix.IdentityMatrixOf(new RowMajorMatrix<double>(2, 2));
 
         Assert.True(m.IsIdentity());
     }
@@ -796,7 +796,7 @@ public class MatrixTests
     [Fact]
     public void IsIdentity_ZeroMatrix_ReturnsFalse()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
 
         Assert.False(m.IsIdentity());
     }
@@ -804,7 +804,7 @@ public class MatrixTests
     [Fact]
     public void IsIdentity_MissingDiagonalOne_ReturnsFalse()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1;
         m[1, 1] = 1;
         m[2, 2] = 2;
@@ -815,7 +815,7 @@ public class MatrixTests
     [Fact]
     public void IsIdentity_OffDiagonalNonZero_ReturnsFalse()
     {
-        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new RowMajorMatrix<int>(3, 3));
         m[0, 1] = 1;
 
         Assert.False(m.IsIdentity());
@@ -824,7 +824,7 @@ public class MatrixTests
     [Fact]
     public void IsIdentity_NonSquareMatrix_ReturnsFalse()
     {
-        var m = new Matrix<int>(2, 3);
+        var m = new RowMajorMatrix<int>(2, 3);
 
         Assert.False(m.IsIdentity());
     }
@@ -832,7 +832,7 @@ public class MatrixTests
     [Fact]
     public void IsIdentity_SingleOne_ReturnsTrue()
     {
-        var m = new Matrix<int>(1, 1);
+        var m = new RowMajorMatrix<int>(1, 1);
         m[0, 0] = 1;
 
         Assert.True(m.IsIdentity());
@@ -841,7 +841,7 @@ public class MatrixTests
     [Fact]
     public void IsIdentity_SingleNonOne_ReturnsFalse()
     {
-        var m = new Matrix<int>(1, 1);
+        var m = new RowMajorMatrix<int>(1, 1);
         m[0, 0] = 2;
 
         Assert.False(m.IsIdentity());
@@ -850,7 +850,7 @@ public class MatrixTests
     [Fact]
     public void IsIdentity_EmptyMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(0, 0);
+        var m = new RowMajorMatrix<int>(0, 0);
 
         Assert.True(m.IsIdentity());
     }
@@ -858,7 +858,7 @@ public class MatrixTests
     [Fact]
     public void IsSymmetric_SymmetricMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1;
         m[0, 1] = 2;
         m[0, 2] = 3;
@@ -875,7 +875,7 @@ public class MatrixTests
     [Fact]
     public void IsSymmetric_IdentityMatrix_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new RowMajorMatrix<int>(3, 3));
 
         Assert.True(m.IsSymmetric());
     }
@@ -883,7 +883,7 @@ public class MatrixTests
     [Fact]
     public void IsSymmetric_DiagonalMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1;
         m[1, 1] = 2;
         m[2, 2] = 3;
@@ -894,7 +894,7 @@ public class MatrixTests
     [Fact]
     public void IsSymmetric_AsymmetricMatrix_ReturnsFalse()
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
         m[0, 1] = 1;
         m[1, 0] = 2;
 
@@ -904,7 +904,7 @@ public class MatrixTests
     [Fact]
     public void IsSymmetric_NonSquareMatrix_ReturnsFalse()
     {
-        var m = new Matrix<int>(2, 3);
+        var m = new RowMajorMatrix<int>(2, 3);
 
         Assert.False(m.IsSymmetric());
     }
@@ -912,7 +912,7 @@ public class MatrixTests
     [Fact]
     public void IsSymmetric_SingleElement_ReturnsTrue()
     {
-        var m = new Matrix<int>(1, 1);
+        var m = new RowMajorMatrix<int>(1, 1);
         m[0, 0] = 5;
 
         Assert.True(m.IsSymmetric());
@@ -921,7 +921,7 @@ public class MatrixTests
     [Fact]
     public void IsSymmetric_EmptyMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(0, 0);
+        var m = new RowMajorMatrix<int>(0, 0);
 
         Assert.True(m.IsSymmetric());
     }
@@ -929,7 +929,7 @@ public class MatrixTests
     [Fact]
     public void IsSymmetric_DoubleMatrix_ReturnsTrue()
     {
-        var m = new Matrix<double>(2, 2);
+        var m = new RowMajorMatrix<double>(2, 2);
         m[0, 0] = 1.5;
         m[0, 1] = -2.5;
         m[1, 0] = -2.5;
@@ -941,7 +941,7 @@ public class MatrixTests
     [Fact]
     public void IsUpperTriangular_UpperTriangularMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1;
         m[0, 1] = 2;
         m[0, 2] = 3;
@@ -955,7 +955,7 @@ public class MatrixTests
     [Fact]
     public void IsUpperTriangular_IdentityMatrix_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new RowMajorMatrix<int>(3, 3));
 
         Assert.True(m.IsUpperTriangular());
     }
@@ -963,7 +963,7 @@ public class MatrixTests
     [Fact]
     public void IsUpperTriangular_DiagonalMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1;
         m[1, 1] = 2;
         m[2, 2] = 3;
@@ -974,7 +974,7 @@ public class MatrixTests
     [Fact]
     public void IsUpperTriangular_ZeroMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
 
         Assert.True(m.IsUpperTriangular());
     }
@@ -982,7 +982,7 @@ public class MatrixTests
     [Fact]
     public void IsUpperTriangular_LowerTriangularMatrix_ReturnsFalse()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1;
         m[1, 0] = 2;
         m[1, 1] = 3;
@@ -996,7 +996,7 @@ public class MatrixTests
     [Fact]
     public void IsUpperTriangular_SingleElement_ReturnsTrue()
     {
-        var m = new Matrix<int>(1, 1);
+        var m = new RowMajorMatrix<int>(1, 1);
         m[0, 0] = 5;
 
         Assert.True(m.IsUpperTriangular());
@@ -1005,7 +1005,7 @@ public class MatrixTests
     [Fact]
     public void IsUpperTriangular_EmptyMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(0, 0);
+        var m = new RowMajorMatrix<int>(0, 0);
 
         Assert.True(m.IsUpperTriangular());
     }
@@ -1013,7 +1013,7 @@ public class MatrixTests
     [Fact]
     public void IsUpperTriangular_WideRectangularMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(2, 3);
+        var m = new RowMajorMatrix<int>(2, 3);
         m[0, 0] = 1;
         m[0, 1] = 2;
         m[0, 2] = 3;
@@ -1026,7 +1026,7 @@ public class MatrixTests
     [Fact]
     public void IsUpperTriangular_TallRectangularMatrixWithBelowDiagonalValue_ReturnsFalse()
     {
-        var m = new Matrix<int>(3, 2);
+        var m = new RowMajorMatrix<int>(3, 2);
         m[0, 0] = 1;
         m[0, 1] = 2;
         m[1, 1] = 3;
@@ -1039,7 +1039,7 @@ public class MatrixTests
     [Fact]
     public void IsLowerTriangular_LowerTriangularMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1;
         m[1, 0] = 2;
         m[1, 1] = 3;
@@ -1053,7 +1053,7 @@ public class MatrixTests
     [Fact]
     public void IsLowerTriangular_IdentityMatrix_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new RowMajorMatrix<int>(3, 3));
 
         Assert.True(m.IsLowerTriangular());
     }
@@ -1061,7 +1061,7 @@ public class MatrixTests
     [Fact]
     public void IsLowerTriangular_DiagonalMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1;
         m[1, 1] = 2;
         m[2, 2] = 3;
@@ -1072,7 +1072,7 @@ public class MatrixTests
     [Fact]
     public void IsLowerTriangular_ZeroMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
 
         Assert.True(m.IsLowerTriangular());
     }
@@ -1080,7 +1080,7 @@ public class MatrixTests
     [Fact]
     public void IsLowerTriangular_UpperTriangularMatrix_ReturnsFalse()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1;
         m[0, 1] = 2;
         m[0, 2] = 3;
@@ -1094,7 +1094,7 @@ public class MatrixTests
     [Fact]
     public void IsLowerTriangular_SingleElement_ReturnsTrue()
     {
-        var m = new Matrix<int>(1, 1);
+        var m = new RowMajorMatrix<int>(1, 1);
         m[0, 0] = 5;
 
         Assert.True(m.IsLowerTriangular());
@@ -1103,7 +1103,7 @@ public class MatrixTests
     [Fact]
     public void IsLowerTriangular_EmptyMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(0, 0);
+        var m = new RowMajorMatrix<int>(0, 0);
 
         Assert.True(m.IsLowerTriangular());
     }
@@ -1111,7 +1111,7 @@ public class MatrixTests
     [Fact]
     public void IsLowerTriangular_TallRectangularMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 2);
+        var m = new RowMajorMatrix<int>(3, 2);
         m[0, 0] = 1;
         m[1, 0] = 2;
         m[1, 1] = 3;
@@ -1124,7 +1124,7 @@ public class MatrixTests
     [Fact]
     public void IsLowerTriangular_WideRectangularMatrixWithAboveDiagonalValue_ReturnsFalse()
     {
-        var m = new Matrix<int>(2, 3);
+        var m = new RowMajorMatrix<int>(2, 3);
         m[0, 0] = 1;
         m[0, 1] = 2;
         m[0, 2] = 3;
@@ -1137,7 +1137,7 @@ public class MatrixTests
     [Fact]
     public void IsScalar_ScalarMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 5;
         m[1, 1] = 5;
         m[2, 2] = 5;
@@ -1148,7 +1148,7 @@ public class MatrixTests
     [Fact]
     public void IsScalar_DoubleScalarMatrix_ReturnsTrue()
     {
-        var m = new Matrix<double>(2, 2);
+        var m = new RowMajorMatrix<double>(2, 2);
         m[0, 0] = 2.5;
         m[1, 1] = 2.5;
 
@@ -1158,7 +1158,7 @@ public class MatrixTests
     [Fact]
     public void IsScalar_IdentityMatrix_ReturnsTrue()
     {
-        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new RowMajorMatrix<int>(3, 3));
 
         Assert.True(m.IsScalar());
     }
@@ -1166,7 +1166,7 @@ public class MatrixTests
     [Fact]
     public void IsScalar_ZeroMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
 
         Assert.True(m.IsScalar());
     }
@@ -1174,7 +1174,7 @@ public class MatrixTests
     [Fact]
     public void IsScalar_SingleElement_ReturnsTrue()
     {
-        var m = new Matrix<int>(1, 1);
+        var m = new RowMajorMatrix<int>(1, 1);
         m[0, 0] = 7;
 
         Assert.True(m.IsScalar());
@@ -1183,7 +1183,7 @@ public class MatrixTests
     [Fact]
     public void IsScalar_EmptyMatrix_ReturnsTrue()
     {
-        var m = new Matrix<int>(0, 0);
+        var m = new RowMajorMatrix<int>(0, 0);
 
         Assert.True(m.IsScalar());
     }
@@ -1191,7 +1191,7 @@ public class MatrixTests
     [Fact]
     public void IsScalar_DiagonalElementsNotEqual_ReturnsFalse()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 5;
         m[1, 1] = 6;
         m[2, 2] = 5;
@@ -1202,7 +1202,7 @@ public class MatrixTests
     [Fact]
     public void IsScalar_OffDiagonalNonZero_ReturnsFalse()
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
         m[0, 0] = 5;
         m[0, 1] = 1;
         m[1, 1] = 5;
@@ -1216,7 +1216,7 @@ public class MatrixTests
     [InlineData(1, 2)]
     public void IsScalar_NonSquareMatrix_ReturnsFalse(int rows, int columns)
     {
-        var m = new Matrix<int>(rows, columns);
+        var m = new RowMajorMatrix<int>(rows, columns);
         int diagonal = Math.Min(rows, columns);
 
         for (int i = 0; i < diagonal; i++)
@@ -1230,7 +1230,7 @@ public class MatrixTests
     [Fact]
     public void Trace_SquareMatrix_ReturnsSumOfMainDiagonal()
     {
-        var m = new Matrix<int>(3, 3);
+        var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1; m[0, 1] = 10; m[0, 2] = 20;
         m[1, 0] = 30; m[1, 1] = 2; m[1, 2] = 40;
         m[2, 0] = 50; m[2, 1] = 60; m[2, 2] = 3;
@@ -1241,7 +1241,7 @@ public class MatrixTests
     [Fact]
     public void Trace_DoubleMatrix_ReturnsSumOfMainDiagonal()
     {
-        var m = new Matrix<double>(2, 2);
+        var m = new RowMajorMatrix<double>(2, 2);
         m[0, 0] = 1.5;
         m[0, 1] = 100.0;
         m[1, 0] = -100.0;
@@ -1253,7 +1253,7 @@ public class MatrixTests
     [Fact]
     public void Trace_IdentityMatrix_ReturnsDimension()
     {
-        var m = Matrix.IdentityMatrixOf(new Matrix<int>(3, 3));
+        var m = Matrix.IdentityMatrixOf(new RowMajorMatrix<int>(3, 3));
 
         Assert.Equal(3, m.Trace());
     }
@@ -1261,7 +1261,7 @@ public class MatrixTests
     [Fact]
     public void Trace_SingleElement_ReturnsElement()
     {
-        var m = new Matrix<int>(1, 1);
+        var m = new RowMajorMatrix<int>(1, 1);
         m[0, 0] = 7;
 
         Assert.Equal(7, m.Trace());
@@ -1270,7 +1270,7 @@ public class MatrixTests
     [Fact]
     public void Trace_EmptyMatrix_ReturnsZero()
     {
-        var m = new Matrix<int>(0, 0);
+        var m = new RowMajorMatrix<int>(0, 0);
 
         Assert.Equal(0, m.Trace());
     }
@@ -1280,7 +1280,7 @@ public class MatrixTests
     [InlineData(3, 2)]
     public void Trace_NonSquareMatrix_Throws(int rows, int columns)
     {
-        var m = new Matrix<int>(rows, columns);
+        var m = new RowMajorMatrix<int>(rows, columns);
 
         Assert.Throws<InvalidOperationException>(() => m.Trace());
     }
@@ -1303,7 +1303,7 @@ public class MatrixTests
     [InlineData(100)]
     public void IsZero_ZeroMatrix_ReturnsTrue(int length)
     {
-        var m = new Matrix<int>(1, length);
+        var m = new RowMajorMatrix<int>(1, length);
 
         Assert.True(m.IsZero());
     }
@@ -1324,7 +1324,7 @@ public class MatrixTests
     [InlineData(100, 50)]
     public void IsZero_SingleNonZeroElement_ReturnsFalse(int length, int index)
     {
-        var m = new Matrix<int>(1, length);
+        var m = new RowMajorMatrix<int>(1, length);
         m[0, index] = 1;
 
         Assert.False(m.IsZero());
@@ -1333,7 +1333,7 @@ public class MatrixTests
     [Fact]
     public void IsZero_DoubleNegativeZero_ReturnsTrue()
     {
-        var m = new Matrix<double>(2, 2);
+        var m = new RowMajorMatrix<double>(2, 2);
         m[0, 0] = -0.0;
         m[1, 1] = -0.0;
 
@@ -1343,7 +1343,7 @@ public class MatrixTests
     [Fact]
     public void IsZero_DoubleNaN_ReturnsFalse()
     {
-        var m = new Matrix<double>(1, 1);
+        var m = new RowMajorMatrix<double>(1, 1);
         m[0, 0] = double.NaN;
 
         Assert.False(m.IsZero());

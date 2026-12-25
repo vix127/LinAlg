@@ -7,8 +7,8 @@ public class MatrixMultiplyTests
     [Fact]
     public void MultiplyBy_IncompatibleDimensions_ThrowsArgumentException()
     {
-        var a = new Matrix<int>(2, 3);
-        var b = new Matrix<int>(2, 2);
+        var a = new RowMajorMatrix<int>(2, 3);
+        var b = new RowMajorMatrix<int>(2, 2);
 
         Assert.Throws<ArgumentException>(() => a.MultiplyBy(b));
     }
@@ -19,8 +19,8 @@ public class MatrixMultiplyTests
     [InlineData(2, 3, 0)]
     public void MultiplyBy_EmptyOutputDimension_ReturnsEmptyMatrix(int m, int k, int n)
     {
-        var a = new Matrix<float>(m, k);
-        var b = new Matrix<float>(k, n);
+        var a = new RowMajorMatrix<float>(m, k);
+        var b = new RowMajorMatrix<float>(k, n);
 
         var c = a.MultiplyBy(b);
 
@@ -32,8 +32,8 @@ public class MatrixMultiplyTests
     [Fact]
     public void MultiplyBy_ZeroInnerDimension_ReturnsZeroMatrix()
     {
-        var a = new Matrix<double>(3, 0);
-        var b = new Matrix<double>(0, 4);
+        var a = new RowMajorMatrix<double>(3, 0);
+        var b = new RowMajorMatrix<double>(0, 4);
 
         var c = a.MultiplyBy(b);
 
@@ -46,11 +46,11 @@ public class MatrixMultiplyTests
     [Fact]
     public void MultiplyBy_KnownIntMatrix_ReturnsExpectedProduct()
     {
-        var a = new Matrix<int>(2, 3);
+        var a = new RowMajorMatrix<int>(2, 3);
         a[0, 0] = 1; a[0, 1] = 2; a[0, 2] = 3;
         a[1, 0] = 4; a[1, 1] = 5; a[1, 2] = 6;
 
-        var b = new Matrix<int>(3, 2);
+        var b = new RowMajorMatrix<int>(3, 2);
         b[0, 0] = 7; b[0, 1] = 8;
         b[1, 0] = 9; b[1, 1] = 10;
         b[2, 0] = 11; b[2, 1] = 12;
@@ -68,11 +68,11 @@ public class MatrixMultiplyTests
     [Fact]
     public void MultiplyOperator_ReturnsMatrixProduct()
     {
-        var a = new Matrix<int>(2, 3);
+        var a = new RowMajorMatrix<int>(2, 3);
         a[0, 0] = 1; a[0, 1] = 2; a[0, 2] = 3;
         a[1, 0] = 4; a[1, 1] = 5; a[1, 2] = 6;
 
-        var b = new Matrix<int>(3, 2);
+        var b = new RowMajorMatrix<int>(3, 2);
         b[0, 0] = 7; b[0, 1] = 8;
         b[1, 0] = 9; b[1, 1] = 10;
         b[2, 0] = 11; b[2, 1] = 12;
@@ -90,8 +90,8 @@ public class MatrixMultiplyTests
     [Fact]
     public void MultiplyOperator_NullOperand_ThrowsArgumentNullException()
     {
-        Matrix<int>? nullMatrix = null;
-        var matrix = new Matrix<int>(1, 1);
+        RowMajorMatrix<int>? nullMatrix = null;
+        var matrix = new RowMajorMatrix<int>(1, 1);
 
         Assert.Throws<ArgumentNullException>(() => nullMatrix! * matrix);
         Assert.Throws<ArgumentNullException>(() => matrix * nullMatrix!);
@@ -228,8 +228,8 @@ public class MatrixMultiplyTests
     public void MultiplyBy_Short_MatchesVectorizedReference()
     {
         var rng = new Random(707);
-        var a = new Matrix<short>(45, 53);
-        var b = new Matrix<short>(53, 49);
+        var a = new RowMajorMatrix<short>(45, 53);
+        var b = new RowMajorMatrix<short>(53, 49);
         for (int i = 0; i < a.AsSpan().Length; i++) a.AsSpan()[i] = (short)rng.Next(-50, 50);
         for (int i = 0; i < b.AsSpan().Length; i++) b.AsSpan()[i] = (short)rng.Next(-50, 50);
 
@@ -243,8 +243,8 @@ public class MatrixMultiplyTests
     public void MultiplyBy_Byte_MatchesVectorizedReference()
     {
         var rng = new Random(808);
-        var a = new Matrix<byte>(39, 47);
-        var b = new Matrix<byte>(47, 51);
+        var a = new RowMajorMatrix<byte>(39, 47);
+        var b = new RowMajorMatrix<byte>(47, 51);
         for (int i = 0; i < a.AsSpan().Length; i++) a.AsSpan()[i] = (byte)rng.Next(0, 256);
         for (int i = 0; i < b.AsSpan().Length; i++) b.AsSpan()[i] = (byte)rng.Next(0, 256);
 
@@ -258,8 +258,8 @@ public class MatrixMultiplyTests
     public void MultiplyBy_Decimal_MatchesGenericReference()
     {
         var rng = new Random(909);
-        var a = new Matrix<decimal>(37, 43);
-        var b = new Matrix<decimal>(43, 31);
+        var a = new RowMajorMatrix<decimal>(37, 43);
+        var b = new RowMajorMatrix<decimal>(43, 31);
         for (int i = 0; i < a.AsSpan().Length; i++) a.AsSpan()[i] = rng.Next(0, 3) == 0 ? 0m : (decimal)(rng.Next(-20, 20) / 4.0);
         for (int i = 0; i < b.AsSpan().Length; i++) b.AsSpan()[i] = (decimal)(rng.Next(-20, 20) / 4.0);
 
@@ -272,11 +272,11 @@ public class MatrixMultiplyTests
     [Fact]
     public void MultiplyBy_Decimal_FirstRowZero_ProducesExactResult()
     {
-        var a = new Matrix<decimal>(2, 3);
+        var a = new RowMajorMatrix<decimal>(2, 3);
         a[0, 0] = 0m; a[0, 1] = 2m; a[0, 2] = 0m;
         a[1, 0] = 0m; a[1, 1] = 0m; a[1, 2] = 0m;
 
-        var b = new Matrix<decimal>(3, 2);
+        var b = new RowMajorMatrix<decimal>(3, 2);
         b[0, 0] = 10m; b[0, 1] = 20m;
         b[1, 0] = 3m; b[1, 1] = 4m;
         b[2, 0] = 5m; b[2, 1] = 6m;
@@ -289,69 +289,69 @@ public class MatrixMultiplyTests
         Assert.Equal(0m, actual[1, 1]);
     }
 
-    private static Matrix<float> CreateRandomFloatMatrix(int rows, int cols, int seed)
+    private static RowMajorMatrix<float> CreateRandomFloatMatrix(int rows, int cols, int seed)
     {
         var rng = new Random(seed);
-        var m = new Matrix<float>(rows, cols);
+        var m = new RowMajorMatrix<float>(rows, cols);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = (float)(rng.NextDouble() * 2 - 1);
         return m;
     }
 
-    private static Matrix<double> CreateRandomDoubleMatrix(int rows, int cols, int seed)
+    private static RowMajorMatrix<double> CreateRandomDoubleMatrix(int rows, int cols, int seed)
     {
         var rng = new Random(seed);
-        var m = new Matrix<double>(rows, cols);
+        var m = new RowMajorMatrix<double>(rows, cols);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = rng.NextDouble() * 2 - 1;
         return m;
     }
 
-    private static Matrix<int> CreateRandomIntMatrix(int rows, int cols, int seed)
+    private static RowMajorMatrix<int> CreateRandomIntMatrix(int rows, int cols, int seed)
     {
         var rng = new Random(seed);
-        var m = new Matrix<int>(rows, cols);
+        var m = new RowMajorMatrix<int>(rows, cols);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = rng.Next(-1000, 1000);
         return m;
     }
 
-    private static Matrix<uint> CreateRandomUIntMatrix(int rows, int cols, int seed)
+    private static RowMajorMatrix<uint> CreateRandomUIntMatrix(int rows, int cols, int seed)
     {
         var rng = new Random(seed);
-        var m = new Matrix<uint>(rows, cols);
+        var m = new RowMajorMatrix<uint>(rows, cols);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = unchecked((uint)rng.NextInt64(0, uint.MaxValue));
         return m;
     }
 
-    private static Matrix<long> CreateRandomLongMatrix(int rows, int cols, int seed)
+    private static RowMajorMatrix<long> CreateRandomLongMatrix(int rows, int cols, int seed)
     {
         var rng = new Random(seed);
-        var m = new Matrix<long>(rows, cols);
+        var m = new RowMajorMatrix<long>(rows, cols);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = rng.Next(-10_000, 10_000);
         return m;
     }
 
-    private static Matrix<ulong> CreateRandomULongMatrix(int rows, int cols, int seed)
+    private static RowMajorMatrix<ulong> CreateRandomULongMatrix(int rows, int cols, int seed)
     {
         var rng = new Random(seed);
-        var m = new Matrix<ulong>(rows, cols);
+        var m = new RowMajorMatrix<ulong>(rows, cols);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = ((ulong)(uint)rng.Next() << 32) | (uint)rng.Next();
         return m;
     }
 
-    private static Matrix<float> ReferenceMultiplyFloat(Matrix<float> a, Matrix<float> b)
+    private static RowMajorMatrix<float> ReferenceMultiplyFloat(RowMajorMatrix<float> a, RowMajorMatrix<float> b)
     {
-        var c = new Matrix<float>(a.RowCount, b.ColumnCount);
+        var c = new RowMajorMatrix<float>(a.RowCount, b.ColumnCount);
         for (int i = 0; i < a.RowCount; i++)
         {
             for (int k = 0; k < a.ColumnCount; k++)
@@ -364,9 +364,9 @@ public class MatrixMultiplyTests
         return c;
     }
 
-    private static Matrix<double> ReferenceMultiplyDouble(Matrix<double> a, Matrix<double> b)
+    private static RowMajorMatrix<double> ReferenceMultiplyDouble(RowMajorMatrix<double> a, RowMajorMatrix<double> b)
     {
-        var c = new Matrix<double>(a.RowCount, b.ColumnCount);
+        var c = new RowMajorMatrix<double>(a.RowCount, b.ColumnCount);
         for (int i = 0; i < a.RowCount; i++)
         {
             for (int k = 0; k < a.ColumnCount; k++)
@@ -379,9 +379,9 @@ public class MatrixMultiplyTests
         return c;
     }
 
-    private static Matrix<T> ReferenceMultiply<T>(Matrix<T> a, Matrix<T> b) where T : INumberBase<T>
+    private static RowMajorMatrix<T> ReferenceMultiply<T>(RowMajorMatrix<T> a, RowMajorMatrix<T> b) where T : INumberBase<T>
     {
-        var c = new Matrix<T>(a.RowCount, b.ColumnCount);
+        var c = new RowMajorMatrix<T>(a.RowCount, b.ColumnCount);
         for (int i = 0; i < a.RowCount; i++)
         {
             for (int k = 0; k < a.ColumnCount; k++)
@@ -394,7 +394,7 @@ public class MatrixMultiplyTests
         return c;
     }
 
-    private static void AssertMatricesClose(Matrix<float> expected, Matrix<float> actual, float tolerance)
+    private static void AssertMatricesClose(RowMajorMatrix<float> expected, RowMajorMatrix<float> actual, float tolerance)
     {
         Assert.Equal(expected.RowCount, actual.RowCount);
         Assert.Equal(expected.ColumnCount, actual.ColumnCount);
@@ -407,7 +407,7 @@ public class MatrixMultiplyTests
         }
     }
 
-    private static void AssertMatricesClose(Matrix<double> expected, Matrix<double> actual, double tolerance)
+    private static void AssertMatricesClose(RowMajorMatrix<double> expected, RowMajorMatrix<double> actual, double tolerance)
     {
         Assert.Equal(expected.RowCount, actual.RowCount);
         Assert.Equal(expected.ColumnCount, actual.ColumnCount);
@@ -420,7 +420,7 @@ public class MatrixMultiplyTests
         }
     }
 
-    private static void AssertMatricesEqual<T>(Matrix<T> expected, Matrix<T> actual) where T : INumberBase<T>
+    private static void AssertMatricesEqual<T>(RowMajorMatrix<T> expected, RowMajorMatrix<T> actual) where T : INumberBase<T>
     {
         Assert.Equal(expected.RowCount, actual.RowCount);
         Assert.Equal(expected.ColumnCount, actual.ColumnCount);

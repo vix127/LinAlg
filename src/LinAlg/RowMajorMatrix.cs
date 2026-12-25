@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 
 namespace LinAlg;
 
-public class Matrix<T> : IMatrix<T>
+public class RowMajorMatrix<T> : IMatrix<T>
     where T : INumberBase<T>
 {
     private readonly int _rows;
@@ -39,7 +39,7 @@ public class Matrix<T> : IMatrix<T>
     /// elements exceeds the maximum array length.</remarks>
     /// <param name="rows">The number of rows.</param>
     /// <param name="columns">The number of columns.</param>
-    public Matrix(int rows, int columns)
+    public RowMajorMatrix(int rows, int columns)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(rows);
         ArgumentOutOfRangeException.ThrowIfNegative(columns);
@@ -52,7 +52,7 @@ public class Matrix<T> : IMatrix<T>
         _values = new T[length];
     }
 
-    private Matrix(int rows, int columns, T[] values)
+    private RowMajorMatrix(int rows, int columns, T[] values)
     {
         _rows = rows;
         _columns = columns;
@@ -182,14 +182,14 @@ public class Matrix<T> : IMatrix<T>
     /// Returns the transpose of the matrix.
     /// </summary>
     /// <returns>A new matrix with rows and columns swapped.</returns>
-    public Matrix<T> Transpose()
+    public RowMajorMatrix<T> Transpose()
     {
         if (_rows is 0 || _columns is 0)
         {
-            return new Matrix<T>(_columns, _rows);
+            return new RowMajorMatrix<T>(_columns, _rows);
         }
 
-        var result = new Matrix<T>(_columns, _rows);
+        var result = new RowMajorMatrix<T>(_columns, _rows);
 
         for (int row = 0; row < _rows; row++)
         {
@@ -232,7 +232,7 @@ public class Matrix<T> : IMatrix<T>
     /// <param name="other">The matrix to multiply by.</param>
     /// <returns>A new matrix containing the matrix product.</returns>
     /// <exception cref="ArgumentException">The column count of this matrix does not match the row count of <paramref name="other" />.</exception>
-    public Matrix<T> MultiplyBy(Matrix<T> other)
+    public RowMajorMatrix<T> MultiplyBy(RowMajorMatrix<T> other)
     {
         if (_columns != other._rows)
         {
@@ -242,18 +242,18 @@ public class Matrix<T> : IMatrix<T>
         }
 
         if (_rows is 0 || other._columns is 0)
-            return new Matrix<T>(_rows, other._columns);
+            return new RowMajorMatrix<T>(_rows, other._columns);
 
         if (_columns is 0)
         {
-            var zero = new Matrix<T>(_rows, other._columns);
+            var zero = new RowMajorMatrix<T>(_rows, other._columns);
             Array.Fill(zero._values, T.Zero);
 
             return zero;
         }
 
         T[] result = MatrixMultiplier.Multiply(_values, other._values, _rows, _columns, other._columns);
-        return new Matrix<T>(_rows, other._columns, result);
+        return new RowMajorMatrix<T>(_rows, other._columns, result);
     }
 
     /// <summary>
@@ -261,13 +261,13 @@ public class Matrix<T> : IMatrix<T>
     /// </summary>
     /// <param name="scalar">The scalar value to multiply each element by.</param>
     /// <returns>A new matrix containing the scaled elements.</returns>
-    public Matrix<T> MultiplyBy(T scalar)
+    public RowMajorMatrix<T> MultiplyBy(T scalar)
     {
         if (_rows is 0 || _columns is 0)
-            return new Matrix<T>(_rows, _columns);
+            return new RowMajorMatrix<T>(_rows, _columns);
 
         T[] result = MatrixScalarMultiplier.Multiply(_values, scalar);
-        return new Matrix<T>(_rows, _columns, result);
+        return new RowMajorMatrix<T>(_rows, _columns, result);
     }
 
     /// <summary>
@@ -613,11 +613,11 @@ public class Matrix<T> : IMatrix<T>
         }
 
         if (_rows is 0 || _columns is 0)
-            return new Matrix<T>(_rows, _columns);
+            return new RowMajorMatrix<T>(_rows, _columns);
 
-        var result = new Matrix<T>(_rows, _columns);
+        var result = new RowMajorMatrix<T>(_rows, _columns);
 
-        if (other is Matrix<T> otherMatrix)
+        if (other is RowMajorMatrix<T> otherMatrix)
         {
             for (int i = 0; i < _values.Length; i++)
             {
@@ -654,11 +654,11 @@ public class Matrix<T> : IMatrix<T>
         }
 
         if (_rows is 0 || _columns is 0)
-            return new Matrix<T>(_rows, _columns);
+            return new RowMajorMatrix<T>(_rows, _columns);
 
-        var result = new Matrix<T>(_rows, _columns);
+        var result = new RowMajorMatrix<T>(_rows, _columns);
 
-        if (other is Matrix<T> otherMatrix)
+        if (other is RowMajorMatrix<T> otherMatrix)
         {
             for (int i = 0; i < _values.Length; i++)
             {
@@ -687,12 +687,12 @@ public class Matrix<T> : IMatrix<T>
     /// <returns>A new matrix containing the element-wise sum.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="left"/> or <paramref name="right"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The dimensions of <paramref name="left"/> and <paramref name="right"/> do not match.</exception>
-    public static Matrix<T> operator +(Matrix<T> left, Matrix<T> right)
+    public static RowMajorMatrix<T> operator +(RowMajorMatrix<T> left, RowMajorMatrix<T> right)
     {
         ArgumentNullException.ThrowIfNull(left);
         ArgumentNullException.ThrowIfNull(right);
 
-        return (Matrix<T>)left.Add(right);
+        return (RowMajorMatrix<T>)left.Add(right);
     }
 
     /// <summary>
@@ -703,12 +703,12 @@ public class Matrix<T> : IMatrix<T>
     /// <returns>A new matrix containing the element-wise difference.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="left"/> or <paramref name="right"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The dimensions of <paramref name="left"/> and <paramref name="right"/> do not match.</exception>
-    public static Matrix<T> operator -(Matrix<T> left, Matrix<T> right)
+    public static RowMajorMatrix<T> operator -(RowMajorMatrix<T> left, RowMajorMatrix<T> right)
     {
         ArgumentNullException.ThrowIfNull(left);
         ArgumentNullException.ThrowIfNull(right);
 
-        return (Matrix<T>)left.Subtract(right);
+        return (RowMajorMatrix<T>)left.Subtract(right);
     }
 
     /// <summary>
@@ -719,7 +719,7 @@ public class Matrix<T> : IMatrix<T>
     /// <returns>A new matrix containing the matrix product.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="left"/> or <paramref name="right"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The column count of <paramref name="left"/> does not match the row count of <paramref name="right"/>.</exception>
-    public static Matrix<T> operator *(Matrix<T> left, Matrix<T> right)
+    public static RowMajorMatrix<T> operator *(RowMajorMatrix<T> left, RowMajorMatrix<T> right)
     {
         ArgumentNullException.ThrowIfNull(left);
         ArgumentNullException.ThrowIfNull(right);
@@ -734,7 +734,7 @@ public class Matrix<T> : IMatrix<T>
     /// <param name="scalar">The scalar value to multiply each element by.</param>
     /// <returns>A new matrix containing the scaled elements.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="matrix"/> is <see langword="null"/>.</exception>
-    public static Matrix<T> operator *(Matrix<T> matrix, T scalar)
+    public static RowMajorMatrix<T> operator *(RowMajorMatrix<T> matrix, T scalar)
     {
         ArgumentNullException.ThrowIfNull(matrix);
 
@@ -748,7 +748,7 @@ public class Matrix<T> : IMatrix<T>
     /// <param name="matrix">The matrix to scale.</param>
     /// <returns>A new matrix containing the scaled elements.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="matrix"/> is <see langword="null"/>.</exception>
-    public static Matrix<T> operator *(T scalar, Matrix<T> matrix)
+    public static RowMajorMatrix<T> operator *(T scalar, RowMajorMatrix<T> matrix)
     {
         ArgumentNullException.ThrowIfNull(matrix);
 
@@ -813,14 +813,14 @@ public static class Matrix
     /// <param name="matrix">The square matrix that determines the dimensions of the identity matrix.</param>
     /// <returns>A square identity matrix with the same dimensions as <paramref name="matrix" />.</returns>
     /// <exception cref="ArgumentException"><paramref name="matrix" /> is not square.</exception>
-    public static Matrix<T> IdentityMatrixOf<T>(Matrix<T> matrix) where T : INumberBase<T>
+    public static RowMajorMatrix<T> IdentityMatrixOf<T>(RowMajorMatrix<T> matrix) where T : INumberBase<T>
     {
         ArgumentNullException.ThrowIfNull(matrix);
 
         if (!matrix.IsSquare)
             throw new ArgumentException("An identity matrix must be square.", nameof(matrix));
 
-        var result = new Matrix<T>(matrix.RowCount, matrix.ColumnCount);
+        var result = new RowMajorMatrix<T>(matrix.RowCount, matrix.ColumnCount);
 
         for (int i = 0; i < matrix.RowCount; i++)
         {
@@ -835,5 +835,5 @@ public static class Matrix
     /// </summary>
     /// <typeparam name="T">The numeric type of the matrix elements.</typeparam>
     /// <returns>A matrix with zero rows and zero columns.</returns>
-    public static Matrix<T> Empty<T>() where T : INumberBase<T> => new(0, 0);
+    public static RowMajorMatrix<T> Empty<T>() where T : INumberBase<T> => new(0, 0);
 }

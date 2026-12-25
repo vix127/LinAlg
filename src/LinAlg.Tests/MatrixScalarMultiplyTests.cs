@@ -10,7 +10,7 @@ public class MatrixScalarMultiplyTests
     [InlineData(5, 0)]
     public void MultiplyByScalar_EmptyMatrix_ReturnsEmptyMatrixWithSameDimensions(int rows, int columns)
     {
-        var m = new Matrix<float>(rows, columns);
+        var m = new RowMajorMatrix<float>(rows, columns);
 
         var result = m.MultiplyBy(3.5f);
 
@@ -22,7 +22,7 @@ public class MatrixScalarMultiplyTests
     [Fact]
     public void MultiplyByScalar_DoesNotModifySourceMatrix()
     {
-        var m = new Matrix<int>(2, 3);
+        var m = new RowMajorMatrix<int>(2, 3);
         m[0, 0] = 1; m[0, 1] = 2; m[0, 2] = 3;
         m[1, 0] = 4; m[1, 1] = 5; m[1, 2] = 6;
 
@@ -39,7 +39,7 @@ public class MatrixScalarMultiplyTests
     [Fact]
     public void MultiplyByScalar_IdentityScalar_ReturnsDistinctCopy()
     {
-        var m = new Matrix<double>(3, 4);
+        var m = new RowMajorMatrix<double>(3, 4);
         m[0, 0] = 1.5;
         m[2, 3] = -2.5;
 
@@ -53,7 +53,7 @@ public class MatrixScalarMultiplyTests
     [Fact]
     public void MultiplyOperator_ScalarOnEitherSide_ReturnsScaledMatrix()
     {
-        var m = new Matrix<int>(2, 2);
+        var m = new RowMajorMatrix<int>(2, 2);
         m[0, 0] = 1; m[0, 1] = 2;
         m[1, 0] = 3; m[1, 1] = 4;
 
@@ -81,7 +81,7 @@ public class MatrixScalarMultiplyTests
     [Fact]
     public void MultiplyOperator_NullMatrix_ThrowsArgumentNullException()
     {
-        Matrix<int>? nullMatrix = null;
+        RowMajorMatrix<int>? nullMatrix = null;
 
         Assert.Throws<ArgumentNullException>(() => nullMatrix! * 2);
         Assert.Throws<ArgumentNullException>(() => 2 * nullMatrix!);
@@ -111,7 +111,7 @@ public class MatrixScalarMultiplyTests
     [Fact]
     public void MultiplyByScalar_Float_PreservesIeee754EdgeCases()
     {
-        var m = new Matrix<float>(1, 7);
+        var m = new RowMajorMatrix<float>(1, 7);
         m[0, 0] = 0.0f;
         m[0, 1] = -0.0f;
         m[0, 2] = 5.0f;
@@ -159,7 +159,7 @@ public class MatrixScalarMultiplyTests
     [Fact]
     public void MultiplyByScalar_Double_PreservesIeee754EdgeCases()
     {
-        var m = new Matrix<double>(1, 7);
+        var m = new RowMajorMatrix<double>(1, 7);
         m[0, 0] = 0.0;
         m[0, 1] = -0.0;
         m[0, 2] = 5.0;
@@ -217,7 +217,7 @@ public class MatrixScalarMultiplyTests
     public void MultiplyByScalar_UInt_MatchesWraparoundReference(uint scalar)
     {
         var rng = new Random(101);
-        var m = new Matrix<uint>(7, 13);
+        var m = new RowMajorMatrix<uint>(7, 13);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = unchecked((uint)rng.NextInt64(0, (long)uint.MaxValue + 1));
@@ -241,7 +241,7 @@ public class MatrixScalarMultiplyTests
     public void MultiplyByScalar_Long_MatchesReference(int length, long scalar)
     {
         var rng = new Random(length * 13 + 11);
-        var m = new Matrix<long>(1, length);
+        var m = new RowMajorMatrix<long>(1, length);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = rng.NextInt64(long.MinValue, long.MaxValue);
@@ -267,7 +267,7 @@ public class MatrixScalarMultiplyTests
     public void MultiplyByScalar_ULong_MatchesWraparoundReference(ulong scalar)
     {
         var rng = new Random(202);
-        var m = new Matrix<ulong>(5, 11);
+        var m = new RowMajorMatrix<ulong>(5, 11);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = ((ulong)(uint)rng.Next() << 32) | (uint)rng.Next();
@@ -289,7 +289,7 @@ public class MatrixScalarMultiplyTests
     public void MultiplyByScalar_Short_MatchesReference(short scalar)
     {
         var rng = new Random(303);
-        var m = new Matrix<short>(5, 19);
+        var m = new RowMajorMatrix<short>(5, 19);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = (short)rng.Next(short.MinValue, short.MaxValue + 1);
@@ -309,7 +309,7 @@ public class MatrixScalarMultiplyTests
     public void MultiplyByScalar_UShort_MatchesReference(ushort scalar)
     {
         var rng = new Random(304);
-        var m = new Matrix<ushort>(5, 19);
+        var m = new RowMajorMatrix<ushort>(5, 19);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = (ushort)rng.Next(0, ushort.MaxValue + 1);
@@ -332,7 +332,7 @@ public class MatrixScalarMultiplyTests
     public void MultiplyByScalar_Byte_MatchesReference(int length, byte scalar)
     {
         var rng = new Random(length * 7 + 404);
-        var m = new Matrix<byte>(1, length);
+        var m = new RowMajorMatrix<byte>(1, length);
         rng.NextBytes(m.AsSpan());
 
         var actual = m.MultiplyBy(scalar);
@@ -351,7 +351,7 @@ public class MatrixScalarMultiplyTests
     public void MultiplyByScalar_SByte_MatchesReference(sbyte scalar)
     {
         var rng = new Random(405);
-        var m = new Matrix<sbyte>(5, 29);
+        var m = new RowMajorMatrix<sbyte>(5, 29);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = (sbyte)rng.Next(sbyte.MinValue, sbyte.MaxValue + 1);
@@ -366,8 +366,8 @@ public class MatrixScalarMultiplyTests
     public void MultiplyByScalar_NIntAndNUInt_MatchReference()
     {
         var rng = new Random(505);
-        var mNInt = new Matrix<nint>(5, 13);
-        var mNUInt = new Matrix<nuint>(5, 13);
+        var mNInt = new RowMajorMatrix<nint>(5, 13);
+        var mNUInt = new RowMajorMatrix<nuint>(5, 13);
         for (int i = 0; i < mNInt.AsSpan().Length; i++)
         {
             mNInt.AsSpan()[i] = rng.Next(-1000, 1000);
@@ -382,7 +382,7 @@ public class MatrixScalarMultiplyTests
     public void MultiplyByScalar_Decimal_MatchesGenericReference()
     {
         var rng = new Random(606);
-        var m = new Matrix<decimal>(9, 11);
+        var m = new RowMajorMatrix<decimal>(9, 11);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = (decimal)(rng.Next(-500, 500) / 8.0);
@@ -412,7 +412,7 @@ public class MatrixScalarMultiplyTests
 
         const int longCols = 513; // ~2.1 MB
         var rng = new Random(909);
-        var lMat = new Matrix<long>(rows, longCols);
+        var lMat = new RowMajorMatrix<long>(rows, longCols);
         var lSpan = lMat.AsSpan();
         for (int i = 0; i < lSpan.Length; i++)
             lSpan[i] = rng.NextInt64(-100_000, 100_000);
@@ -421,7 +421,7 @@ public class MatrixScalarMultiplyTests
         AssertMatricesEqual(ReferenceScale(lMat, 16L), lMat.MultiplyBy(16L));
 
         const int byteCols = 4101; // ~2.1 MB
-        var bMat = new Matrix<byte>(rows, byteCols);
+        var bMat = new RowMajorMatrix<byte>(rows, byteCols);
         rng.NextBytes(bMat.AsSpan());
         AssertMatricesEqual(ReferenceScale(bMat, (byte)2), bMat.MultiplyBy((byte)2));
         AssertMatricesEqual(ReferenceScale(bMat, (byte)3), bMat.MultiplyBy((byte)3));
@@ -451,7 +451,7 @@ public class MatrixScalarMultiplyTests
         AssertMatricesEqual(ReferenceScale(iMat, -1), iMat.MultiplyBy(-1));
 
         var rng = new Random(1114);
-        var lMat = new Matrix<long>(1, doubleCount);
+        var lMat = new RowMajorMatrix<long>(1, doubleCount);
         var lSpan = lMat.AsSpan();
         for (int i = 0; i < lSpan.Length; i++)
             lSpan[i] = rng.NextInt64(-100_000, 100_000);
@@ -461,7 +461,7 @@ public class MatrixScalarMultiplyTests
         AssertMatricesEqual(ReferenceScale(lMat, -1L), lMat.MultiplyBy(-1L));
 
         const int shortCount = 4_200_007; // ~8.4 MB
-        var sMat = new Matrix<short>(1, shortCount);
+        var sMat = new RowMajorMatrix<short>(1, shortCount);
         var sSpan = sMat.AsSpan();
         for (int i = 0; i < sSpan.Length; i++)
             sSpan[i] = (short)(i * 31 - 123);
@@ -470,7 +470,7 @@ public class MatrixScalarMultiplyTests
         AssertMatricesEqual(ReferenceScale(sMat, (short)-1), sMat.MultiplyBy((short)-1));
 
         const int byteCount = 8_400_011; // ~8.4 MB
-        var bMat = new Matrix<byte>(1, byteCount);
+        var bMat = new RowMajorMatrix<byte>(1, byteCount);
         rng.NextBytes(bMat.AsSpan());
         AssertMatricesEqual(ReferenceScale(bMat, (byte)2), bMat.MultiplyBy((byte)2));
         AssertMatricesEqual(ReferenceScale(bMat, (byte)3), bMat.MultiplyBy((byte)3));
@@ -482,7 +482,7 @@ public class MatrixScalarMultiplyTests
     public void MultiplyByScalar_LargeDecimalParallelPath_MatchesReference()
     {
         var rng = new Random(1010);
-        var m = new Matrix<decimal>(200, 200); // 40,000 elements >= generic parallel threshold
+        var m = new RowMajorMatrix<decimal>(200, 200); // 40,000 elements >= generic parallel threshold
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = (decimal)(rng.Next(-100, 100) / 4.0);
@@ -495,45 +495,45 @@ public class MatrixScalarMultiplyTests
     [InlineData(199, 199)]
     public void MultiplyByScalar_LargeDecimalOverflow_ThrowsOverflowException(int row, int col)
     {
-        var m = new Matrix<decimal>(200, 200); // 40,000 elements >= generic parallel threshold
+        var m = new RowMajorMatrix<decimal>(200, 200); // 40,000 elements >= generic parallel threshold
         m[row, col] = decimal.MaxValue;
 
         Assert.Throws<OverflowException>(() => m.MultiplyBy(2m));
     }
 
-    private static Matrix<float> CreateRandomFloatMatrix(int rows, int cols, int seed)
+    private static RowMajorMatrix<float> CreateRandomFloatMatrix(int rows, int cols, int seed)
     {
         var rng = new Random(seed);
-        var m = new Matrix<float>(rows, cols);
+        var m = new RowMajorMatrix<float>(rows, cols);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = (float)(rng.NextDouble() * 20 - 10);
         return m;
     }
 
-    private static Matrix<double> CreateRandomDoubleMatrix(int rows, int cols, int seed)
+    private static RowMajorMatrix<double> CreateRandomDoubleMatrix(int rows, int cols, int seed)
     {
         var rng = new Random(seed);
-        var m = new Matrix<double>(rows, cols);
+        var m = new RowMajorMatrix<double>(rows, cols);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = rng.NextDouble() * 20 - 10;
         return m;
     }
 
-    private static Matrix<int> CreateRandomIntMatrix(int rows, int cols, int seed)
+    private static RowMajorMatrix<int> CreateRandomIntMatrix(int rows, int cols, int seed)
     {
         var rng = new Random(seed);
-        var m = new Matrix<int>(rows, cols);
+        var m = new RowMajorMatrix<int>(rows, cols);
         var span = m.AsSpan();
         for (int i = 0; i < span.Length; i++)
             span[i] = rng.Next(-100_000, 100_000);
         return m;
     }
 
-    private static Matrix<T> ReferenceScale<T>(Matrix<T> m, T scalar) where T : INumberBase<T>
+    private static RowMajorMatrix<T> ReferenceScale<T>(RowMajorMatrix<T> m, T scalar) where T : INumberBase<T>
     {
-        var result = new Matrix<T>(m.RowCount, m.ColumnCount);
+        var result = new RowMajorMatrix<T>(m.RowCount, m.ColumnCount);
         for (int r = 0; r < m.RowCount; r++)
         {
             for (int c = 0; c < m.ColumnCount; c++)
@@ -542,7 +542,7 @@ public class MatrixScalarMultiplyTests
         return result;
     }
 
-    private static void AssertMatricesEqual<T>(Matrix<T> expected, Matrix<T> actual) where T : INumberBase<T>
+    private static void AssertMatricesEqual<T>(RowMajorMatrix<T> expected, RowMajorMatrix<T> actual) where T : INumberBase<T>
     {
         Assert.Equal(expected.RowCount, actual.RowCount);
         Assert.Equal(expected.ColumnCount, actual.ColumnCount);

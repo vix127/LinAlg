@@ -7,7 +7,7 @@ public class MatrixUtilityTests
     [Fact]
     public void IdentityMatrix_SquareMatrix_ReturnsIdentityMatrix()
     {
-        var source = new Matrix<int>(3, 3);
+        var source = new RowMajorMatrix<int>(3, 3);
 
         var identity = Matrix.IdentityMatrixOf(source);
 
@@ -26,7 +26,7 @@ public class MatrixUtilityTests
     [Fact]
     public void IdentityMatrix_DoesNotModifySource()
     {
-        var source = new Matrix<int>(2, 2);
+        var source = new RowMajorMatrix<int>(2, 2);
         source[0, 0] = 5;
         source[1, 1] = 7;
 
@@ -41,7 +41,7 @@ public class MatrixUtilityTests
     [Fact]
     public void IdentityMatrix_ZeroSize_ReturnsEmptyMatrix()
     {
-        var source = new Matrix<int>(0, 0);
+        var source = new RowMajorMatrix<int>(0, 0);
 
         var identity = Matrix.IdentityMatrixOf(source);
 
@@ -53,7 +53,7 @@ public class MatrixUtilityTests
     [Fact]
     public void IdentityMatrix_Double_ReturnsIdentityMatrix()
     {
-        var source = new Matrix<double>(2, 2);
+        var source = new RowMajorMatrix<double>(2, 2);
 
         var identity = Matrix.IdentityMatrixOf(source);
 
@@ -66,7 +66,7 @@ public class MatrixUtilityTests
     [Fact]
     public void IdentityMatrix_NonSquareMatrix_Throws()
     {
-        var source = new Matrix<int>(2, 3);
+        var source = new RowMajorMatrix<int>(2, 3);
 
         Assert.Throws<ArgumentException>(() => Matrix.IdentityMatrixOf(source));
     }

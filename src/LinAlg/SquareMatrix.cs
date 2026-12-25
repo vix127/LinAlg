@@ -224,12 +224,9 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// </summary>
     /// <param name="other">The matrix to multiply by.</param>
     /// <returns>A new matrix containing the matrix product.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="other"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The size of <paramref name="other"/> does not match this matrix.</exception>
     public SquareMatrix<T> Multiply(SquareMatrix<T> other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         if (_size != other._size)
         {
             throw new ArgumentException(
@@ -559,12 +556,9 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// </summary>
     /// <param name="other">The matrix to add.</param>
     /// <returns>A new matrix containing the element-wise sum.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="other"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The size of <paramref name="other"/> does not match this matrix.</exception>
     public SquareMatrix<T> Add(SquareMatrix<T> other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         if (_size != other._size)
         {
             throw new ArgumentException(
@@ -580,12 +574,9 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// </summary>
     /// <param name="other">The matrix to subtract.</param>
     /// <returns>A new matrix containing the element-wise difference.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="other"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The size of <paramref name="other"/> does not match this matrix.</exception>
     public SquareMatrix<T> Subtract(SquareMatrix<T> other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         if (_size != other._size)
         {
             throw new ArgumentException(
@@ -602,13 +593,9 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="left">The first matrix.</param>
     /// <param name="right">The second matrix.</param>
     /// <returns>A new matrix containing the element-wise sum.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="left"/> or <paramref name="right"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The sizes of <paramref name="left"/> and <paramref name="right"/> do not match.</exception>
     public static SquareMatrix<T> operator +(SquareMatrix<T> left, SquareMatrix<T> right)
     {
-        ArgumentNullException.ThrowIfNull(left);
-        ArgumentNullException.ThrowIfNull(right);
-
         return left.Add(right);
     }
 
@@ -618,13 +605,9 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="left">The matrix to subtract from.</param>
     /// <param name="right">The matrix to subtract.</param>
     /// <returns>A new matrix containing the element-wise difference.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="left"/> or <paramref name="right"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The sizes of <paramref name="left"/> and <paramref name="right"/> do not match.</exception>
     public static SquareMatrix<T> operator -(SquareMatrix<T> left, SquareMatrix<T> right)
     {
-        ArgumentNullException.ThrowIfNull(left);
-        ArgumentNullException.ThrowIfNull(right);
-
         return left.Subtract(right);
     }
 
@@ -634,13 +617,9 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="left">The left matrix.</param>
     /// <param name="right">The right matrix.</param>
     /// <returns>A new matrix containing the matrix product.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="left"/> or <paramref name="right"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The sizes of <paramref name="left"/> and <paramref name="right"/> do not match.</exception>
     public static SquareMatrix<T> operator *(SquareMatrix<T> left, SquareMatrix<T> right)
     {
-        ArgumentNullException.ThrowIfNull(left);
-        ArgumentNullException.ThrowIfNull(right);
-
         return left.Multiply(right);
     }
 
@@ -650,11 +629,8 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="matrix">The matrix to scale.</param>
     /// <param name="scalar">The scalar value to multiply each element by.</param>
     /// <returns>A new matrix containing the scaled elements.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="matrix"/> is <see langword="null"/>.</exception>
     public static SquareMatrix<T> operator *(SquareMatrix<T> matrix, T scalar)
     {
-        ArgumentNullException.ThrowIfNull(matrix);
-
         return matrix.Multiply(scalar);
     }
 
@@ -664,11 +640,8 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="scalar">The scalar value to multiply each element by.</param>
     /// <param name="matrix">The matrix to scale.</param>
     /// <returns>A new matrix containing the scaled elements.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="matrix"/> is <see langword="null"/>.</exception>
     public static SquareMatrix<T> operator *(T scalar, SquareMatrix<T> matrix)
     {
-        ArgumentNullException.ThrowIfNull(matrix);
-
         return matrix.Multiply(scalar);
     }
 
@@ -694,8 +667,6 @@ public sealed class SquareMatrix<T> : IMatrix<T>
 
     IMatrix<T> IMatrix<T>.Add(IMatrix<T> other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         if (_size != other.RowCount || _size != other.ColumnCount)
         {
             throw new ArgumentException(
@@ -721,8 +692,6 @@ public sealed class SquareMatrix<T> : IMatrix<T>
 
     IMatrix<T> IMatrix<T>.Subtract(IMatrix<T> other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         if (_size != other.RowCount || _size != other.ColumnCount)
         {
             throw new ArgumentException(
@@ -748,8 +717,6 @@ public sealed class SquareMatrix<T> : IMatrix<T>
 
     IMatrix<T> IMatrix<T>.Multiply(IMatrix<T> other)
     {
-        ArgumentNullException.ThrowIfNull(other);
-
         if (_size != other.RowCount)
         {
             throw new ArgumentException(

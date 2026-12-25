@@ -356,14 +356,6 @@ public class SquareMatrixTests
     }
 
     [Fact]
-    public void Multiply_NullOther_ThrowsArgumentNullException()
-    {
-        var m = new SquareMatrix<int>(2);
-
-        Assert.Throws<ArgumentNullException>(() => m.Multiply((SquareMatrix<int>)null!));
-    }
-
-    [Fact]
     public void Multiply_EmptyMatrices_ReturnsEmptyMatrix()
     {
         var a = new SquareMatrix<int>(0);
@@ -532,31 +524,6 @@ public class SquareMatrixTests
         var result = new SquareMatrix<int>(0).Subtract(new SquareMatrix<int>(0));
 
         Assert.Equal(0, result.Size);
-    }
-
-    [Fact]
-    public void AddAndSubtract_NullOther_ThrowArgumentNullException()
-    {
-        var m = new SquareMatrix<int>(2);
-
-        Assert.Throws<ArgumentNullException>(() => m.Add(null!));
-        Assert.Throws<ArgumentNullException>(() => m.Subtract(null!));
-    }
-
-    [Fact]
-    public void Operators_NullOperands_ThrowArgumentNullException()
-    {
-        var m = new SquareMatrix<int>(2);
-        SquareMatrix<int>? nullMatrix = null;
-
-        Assert.Throws<ArgumentNullException>(() => nullMatrix! + m);
-        Assert.Throws<ArgumentNullException>(() => m + nullMatrix!);
-        Assert.Throws<ArgumentNullException>(() => nullMatrix! - m);
-        Assert.Throws<ArgumentNullException>(() => m - nullMatrix!);
-        Assert.Throws<ArgumentNullException>(() => nullMatrix! * m);
-        Assert.Throws<ArgumentNullException>(() => m * nullMatrix!);
-        Assert.Throws<ArgumentNullException>(() => nullMatrix! * 2);
-        Assert.Throws<ArgumentNullException>(() => 2 * nullMatrix!);
     }
 
     [Fact]
@@ -790,15 +757,6 @@ public class SquareMatrixTests
     }
 
     [Fact]
-    public void InterfaceAddAndSubtract_NullOther_ThrowArgumentNullException()
-    {
-        IMatrix<int> left = new SquareMatrix<int>(2);
-
-        Assert.Throws<ArgumentNullException>(() => left.Add(null!));
-        Assert.Throws<ArgumentNullException>(() => left.Subtract(null!));
-    }
-
-    [Fact]
     public void InterfaceMultiply_WithSquareMatrix_ReturnsSquareMatrix()
     {
         IMatrix<int> left = CreateSquare(2,
@@ -875,14 +833,6 @@ public class SquareMatrixTests
         var right = new RowMajorMatrix<int>(3, 2);
 
         Assert.Throws<ArgumentException>(() => left.Multiply(right));
-    }
-
-    [Fact]
-    public void InterfaceMultiply_NullOther_ThrowsArgumentNullException()
-    {
-        IMatrix<int> left = new SquareMatrix<int>(2);
-
-        Assert.Throws<ArgumentNullException>(() => left.Multiply((IMatrix<int>)null!));
     }
 
     [Fact]

@@ -254,7 +254,7 @@ public sealed class RowMajorSquareMatrix<T> : IMatrix<T>
     /// otherwise, <see langword="false"/>.</returns>
     public bool IsDiagonal()
     {
-        if (_size <= 1)
+        if (_size is <= 1)
             return true;
 
         for (int row = 0; row < _size; row++)

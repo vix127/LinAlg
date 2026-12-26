@@ -19,8 +19,8 @@ LinAlg/
 │   │   ├── IMatrix.cs
 │   │   ├── LinAlg.csproj
 │   │   ├── RowMajorMatrix.cs          # Very long; read only when necessary.
-│   │   ├── SquareMatrix.cs
 │   │   ├── MatrixDeterminant.cs
+│   │   ├── RowMajorSquareMatrix.cs
 │   │   ├── MatrixMultiplier.cs        # Very long; read only when necessary.
 │   │   └── MatrixScalarMultiplier.cs  # Very long; read only when necessary.
 │   └── LinAlg.Tests/
@@ -29,7 +29,7 @@ LinAlg/
 │       ├── MatrixScalarMultiplyTests.cs
 │       ├── MatrixTests.cs
 │       ├── MatrixUtilityTests.cs
-│       └── SquareMatrixTests.cs
+│       └── RowMajorSquareMatrixTests.cs
 ├── .gitignore
 ├── AGENTS.md
 ├── CLAUDE.md

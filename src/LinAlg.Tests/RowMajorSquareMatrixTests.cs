@@ -3,7 +3,7 @@ using LinAlg;
 
 namespace LinAlg.Tests;
 
-public class SquareMatrixTests
+public class RowMajorSquareMatrixTests
 {
     [Theory]
     [InlineData(0)]
@@ -11,7 +11,7 @@ public class SquareMatrixTests
     [InlineData(3)]
     public void Constructor_ValidSize_SetsPropertiesAndInitializesElementsToZero(int size)
     {
-        var m = new SquareMatrix<int>(size);
+        var m = new RowMajorSquareMatrix<int>(size);
 
         Assert.Equal(size, m.Size);
         Assert.Equal(size, m.RowCount);
@@ -26,19 +26,19 @@ public class SquareMatrixTests
     [InlineData(int.MinValue)]
     public void Constructor_NegativeSize_Throws(int size)
     {
-        Assert.Throws<ArgumentOutOfRangeException>(() => new SquareMatrix<int>(size));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new RowMajorSquareMatrix<int>(size));
     }
 
     [Fact]
     public void Constructor_Overflow_Throws()
     {
-        Assert.Throws<OverflowException>(() => new SquareMatrix<int>(50000));
+        Assert.Throws<OverflowException>(() => new RowMajorSquareMatrix<int>(50000));
     }
 
     [Fact]
     public void Indexer_SetAndGet_ReturnsValue()
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
 
         m[0, 0] = 42;
         m[1, 1] = 7;
@@ -54,7 +54,7 @@ public class SquareMatrixTests
     [InlineData(0, 2)]
     public void Indexer_GetOutOfBounds_Throws(int row, int column)
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
 
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[row, column]);
     }
@@ -66,7 +66,7 @@ public class SquareMatrixTests
     [InlineData(0, 2)]
     public void Indexer_SetOutOfBounds_Throws(int row, int column)
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
 
         Assert.Throws<IndexOutOfRangeException>(() => m[row, column] = 1);
     }
@@ -87,7 +87,7 @@ public class SquareMatrixTests
     [Fact]
     public void RowIndexer_Get_ReflectsMatrixMutation()
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
         Span<int> row = m[0];
 
         m[0, 1] = 42;
@@ -98,7 +98,7 @@ public class SquareMatrixTests
     [Fact]
     public void RowIndexer_Get_WritesThroughToMatrix()
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
         Span<int> row = m[1];
 
         row[0] = 5;
@@ -127,7 +127,7 @@ public class SquareMatrixTests
     [Fact]
     public void RowIndexer_SetFromAnotherRow_CopiesValues()
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
         m[0, 0] = 1; m[0, 1] = 2;
 
         m[1] = m[0];
@@ -143,7 +143,7 @@ public class SquareMatrixTests
     [InlineData(2)]
     public void RowIndexer_GetOutOfBounds_Throws(int row)
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
 
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[row]);
     }
@@ -153,7 +153,7 @@ public class SquareMatrixTests
     [InlineData(2)]
     public void RowIndexer_SetOutOfBounds_Throws(int row)
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
 
         Assert.Throws<IndexOutOfRangeException>(() => m[row] = [1, 2]);
     }
@@ -163,7 +163,7 @@ public class SquareMatrixTests
     [InlineData(3)]
     public void RowIndexer_SetWrongLength_ThrowsAndLeavesRowUnchanged(int length)
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
         m[0, 0] = 1; m[0, 1] = 2;
 
         Assert.Throws<ArgumentException>(() => m[0] = new int[length]);
@@ -199,7 +199,7 @@ public class SquareMatrixTests
     [Fact]
     public void IndexRowIndexer_InvalidIndexes_Throw()
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
 
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[^0]);
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[^3]);
@@ -210,7 +210,7 @@ public class SquareMatrixTests
     [Fact]
     public void ZeroSize_IndexersAndRowAccess_Throw()
     {
-        var m = new SquareMatrix<int>(0);
+        var m = new RowMajorSquareMatrix<int>(0);
 
         Assert.Throws<IndexOutOfRangeException>(() => _ = m[0, 0]);
         Assert.Throws<IndexOutOfRangeException>(() => m[0, 0] = 1);
@@ -222,7 +222,7 @@ public class SquareMatrixTests
     [Fact]
     public void UncheckedGetSet_WritesAndReadsValue()
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
 
         m.UncheckedSet(1, 0, 99);
 
@@ -233,7 +233,7 @@ public class SquareMatrixTests
     [Fact]
     public void AsSpan_HasCorrectLengthAndReflectsMutations()
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
 
         var span = m.AsSpan();
 
@@ -254,7 +254,7 @@ public class SquareMatrixTests
             4, 5, 6,
             7, 8, 9);
 
-        SquareMatrix<int> transposed = m.Transpose();
+        RowMajorSquareMatrix<int> transposed = m.Transpose();
 
         Assert.Equal(3, transposed.Size);
         Assert.Equal([
@@ -302,7 +302,7 @@ public class SquareMatrixTests
     [Fact]
     public void TransposeInPlace_EmptyMatrix_DoesNothing()
     {
-        var m = new SquareMatrix<int>(0);
+        var m = new RowMajorSquareMatrix<int>(0);
 
         m.TransposeInPlace();
 
@@ -349,7 +349,7 @@ public class SquareMatrixTests
             5, 6,
             7, 8);
 
-        SquareMatrix<int> result = a.MultiplyBy(b);
+        RowMajorSquareMatrix<int> result = a.MultiplyBy(b);
 
         Assert.Equal(2, result.Size);
         Assert.Equal([
@@ -379,8 +379,8 @@ public class SquareMatrixTests
     [InlineData(3, 2)]
     public void MultiplyBy_DifferentSizes_ThrowsArgumentException(int sizeA, int sizeB)
     {
-        var a = new SquareMatrix<int>(sizeA);
-        var b = new SquareMatrix<int>(sizeB);
+        var a = new RowMajorSquareMatrix<int>(sizeA);
+        var b = new RowMajorSquareMatrix<int>(sizeB);
 
         Assert.Throws<ArgumentException>(() => a.MultiplyBy(b));
     }
@@ -388,8 +388,8 @@ public class SquareMatrixTests
     [Fact]
     public void MultiplyBy_EmptyMatrices_ReturnsEmptyMatrix()
     {
-        var a = new SquareMatrix<int>(0);
-        var b = new SquareMatrix<int>(0);
+        var a = new RowMajorSquareMatrix<int>(0);
+        var b = new RowMajorSquareMatrix<int>(0);
 
         var result = a.MultiplyBy(b);
 
@@ -403,7 +403,7 @@ public class SquareMatrixTests
             1, -2,
             3, 4);
 
-        SquareMatrix<int> result = m.Multiply(3);
+        RowMajorSquareMatrix<int> result = m.Multiply(3);
 
         Assert.Equal([
             3, -6,
@@ -415,7 +415,7 @@ public class SquareMatrixTests
     [Fact]
     public void MultiplyByScalar_EmptyMatrix_ReturnsEmptyMatrix()
     {
-        var result = new SquareMatrix<int>(0).Multiply(3);
+        var result = new RowMajorSquareMatrix<int>(0).Multiply(3);
 
         Assert.Equal(0, result.Size);
     }
@@ -427,8 +427,8 @@ public class SquareMatrixTests
             1, 2,
             3, 4);
 
-        SquareMatrix<int> rightScaled = m * 3;
-        SquareMatrix<int> leftScaled = 3 * m;
+        RowMajorSquareMatrix<int> rightScaled = m * 3;
+        RowMajorSquareMatrix<int> leftScaled = 3 * m;
 
         Assert.Equal([3, 6, 9, 12], ReadValues(rightScaled));
         Assert.Equal([3, 6, 9, 12], ReadValues(leftScaled));
@@ -444,7 +444,7 @@ public class SquareMatrixTests
             5, 6,
             7, 8);
 
-        SquareMatrix<int> result = a + b;
+        RowMajorSquareMatrix<int> result = a + b;
 
         Assert.Equal([
             6, 8,
@@ -462,7 +462,7 @@ public class SquareMatrixTests
             1, 2,
             3, 4);
 
-        SquareMatrix<int> result = a - b;
+        RowMajorSquareMatrix<int> result = a - b;
 
         Assert.Equal([
             9, 18,
@@ -480,7 +480,7 @@ public class SquareMatrixTests
             5, 6,
             7, 8);
 
-        SquareMatrix<int> result = a * b;
+        RowMajorSquareMatrix<int> result = a * b;
 
         Assert.Equal([
             19, 22,
@@ -498,7 +498,7 @@ public class SquareMatrixTests
             5, 6,
             7, 8);
 
-        SquareMatrix<int> result = a.Add(b);
+        RowMajorSquareMatrix<int> result = a.Add(b);
 
         Assert.Equal([6, 8, 10, 12], ReadValues(result));
         Assert.Equal([1, 2, 3, 4], ReadValues(a));
@@ -508,8 +508,8 @@ public class SquareMatrixTests
     [Fact]
     public void Add_DifferentSizes_ThrowsArgumentException()
     {
-        var a = new SquareMatrix<int>(2);
-        var b = new SquareMatrix<int>(3);
+        var a = new RowMajorSquareMatrix<int>(2);
+        var b = new RowMajorSquareMatrix<int>(3);
 
         Assert.Throws<ArgumentException>(() => a.Add(b));
     }
@@ -517,7 +517,7 @@ public class SquareMatrixTests
     [Fact]
     public void Add_EmptyMatrices_ReturnsEmptyMatrix()
     {
-        var result = new SquareMatrix<int>(0).Add(new SquareMatrix<int>(0));
+        var result = new RowMajorSquareMatrix<int>(0).Add(new RowMajorSquareMatrix<int>(0));
 
         Assert.Equal(0, result.Size);
     }
@@ -532,7 +532,7 @@ public class SquareMatrixTests
             1, 2,
             3, 4);
 
-        SquareMatrix<int> result = a.Subtract(b);
+        RowMajorSquareMatrix<int> result = a.Subtract(b);
 
         Assert.Equal([9, 18, 27, 36], ReadValues(result));
         Assert.Equal([10, 20, 30, 40], ReadValues(a));
@@ -542,8 +542,8 @@ public class SquareMatrixTests
     [Fact]
     public void Subtract_DifferentSizes_ThrowsArgumentException()
     {
-        var a = new SquareMatrix<int>(2);
-        var b = new SquareMatrix<int>(3);
+        var a = new RowMajorSquareMatrix<int>(2);
+        var b = new RowMajorSquareMatrix<int>(3);
 
         Assert.Throws<ArgumentException>(() => a.Subtract(b));
     }
@@ -551,7 +551,7 @@ public class SquareMatrixTests
     [Fact]
     public void Subtract_EmptyMatrices_ReturnsEmptyMatrix()
     {
-        var result = new SquareMatrix<int>(0).Subtract(new SquareMatrix<int>(0));
+        var result = new RowMajorSquareMatrix<int>(0).Subtract(new RowMajorSquareMatrix<int>(0));
 
         Assert.Equal(0, result.Size);
     }
@@ -559,7 +559,7 @@ public class SquareMatrixTests
     [Fact]
     public void Predicates_EmptyMatrix_MatchRowMajorMatrixConventions()
     {
-        var m = new SquareMatrix<int>(0);
+        var m = new RowMajorSquareMatrix<int>(0);
 
         Assert.True(m.IsZero());
         Assert.True(m.IsDiagonal());
@@ -576,7 +576,7 @@ public class SquareMatrixTests
     [Fact]
     public void IsZero_ReflectsAllElements()
     {
-        var zero = new SquareMatrix<int>(2);
+        var zero = new RowMajorSquareMatrix<int>(2);
         var nonZero = CreateSquare(2,
             0, 0,
             0, 1);
@@ -635,7 +635,7 @@ public class SquareMatrixTests
             0, 3);
 
         Assert.True(scalar.IsScalar());
-        Assert.True(new SquareMatrix<int>(2).IsScalar());
+        Assert.True(new RowMajorSquareMatrix<int>(2).IsScalar());
         Assert.False(unequalDiagonal.IsScalar());
         Assert.False(nonZeroOffDiagonal.IsScalar());
     }
@@ -712,7 +712,7 @@ public class SquareMatrixTests
     [Fact]
     public void Determinant_LargerThanThree_ThrowsNotImplementedException()
     {
-        var m = new SquareMatrix<int>(4);
+        var m = new RowMajorSquareMatrix<int>(4);
 
         Assert.Throws<NotImplementedException>(() => m.Determinant());
     }
@@ -729,7 +729,7 @@ public class SquareMatrixTests
 
         Assert.True(singular.IsSingular());
         Assert.False(invertible.IsSingular());
-        Assert.Throws<NotImplementedException>(() => new SquareMatrix<int>(4).IsSingular());
+        Assert.Throws<NotImplementedException>(() => new RowMajorSquareMatrix<int>(4).IsSingular());
     }
 
     [Fact]
@@ -754,7 +754,7 @@ public class SquareMatrixTests
             1, 2,
             3, 4);
 
-        var result = Assert.IsType<SquareMatrix<int>>(m.Transpose());
+        var result = Assert.IsType<RowMajorSquareMatrix<int>>(m.Transpose());
 
         Assert.Equal([1, 3, 2, 4], ReadValues(result));
     }
@@ -769,8 +769,8 @@ public class SquareMatrixTests
             1, 2,
             3, 4);
 
-        var sum = Assert.IsType<SquareMatrix<int>>(left.Add(right));
-        var difference = Assert.IsType<SquareMatrix<int>>(left.Subtract(right));
+        var sum = Assert.IsType<RowMajorSquareMatrix<int>>(left.Add(right));
+        var difference = Assert.IsType<RowMajorSquareMatrix<int>>(left.Subtract(right));
 
         Assert.Equal([11, 22, 33, 44], ReadValues(sum));
         Assert.Equal([9, 18, 27, 36], ReadValues(difference));
@@ -779,7 +779,7 @@ public class SquareMatrixTests
     [Fact]
     public void InterfaceAddAndSubtract_MismatchedDimensions_ThrowArgumentException()
     {
-        IMatrix<int> left = new SquareMatrix<int>(2);
+        IMatrix<int> left = new RowMajorSquareMatrix<int>(2);
         var right = new RowMajorMatrix<int>(2, 3);
 
         Assert.Throws<ArgumentException>(() => left.Add(right));
@@ -796,7 +796,7 @@ public class SquareMatrixTests
             5, 6,
             7, 8);
 
-        var result = Assert.IsType<SquareMatrix<int>>(left.Multiply(right));
+        var result = Assert.IsType<RowMajorSquareMatrix<int>>(left.Multiply(right));
 
         Assert.Equal([19, 22, 43, 50], ReadValues(result));
     }
@@ -811,7 +811,7 @@ public class SquareMatrixTests
             5, 6,
             7, 8);
 
-        var result = Assert.IsType<SquareMatrix<int>>(left.Multiply(right));
+        var result = Assert.IsType<RowMajorSquareMatrix<int>>(left.Multiply(right));
 
         Assert.Equal([19, 22, 43, 50], ReadValues(result));
     }
@@ -836,20 +836,20 @@ public class SquareMatrixTests
     [Fact]
     public void InterfaceMultiply_WithZeroSizedOperands_ReturnsCorrectShapesAndTypes()
     {
-        IMatrix<int> empty = new SquareMatrix<int>(0);
-        IMatrix<int> square = new SquareMatrix<int>(2);
+        IMatrix<int> empty = new RowMajorSquareMatrix<int>(0);
+        IMatrix<int> square = new RowMajorSquareMatrix<int>(2);
         var emptyRectangular = new RowMajorMatrix<int>(0, 3);
         var emptyColumns = new RowMajorMatrix<int>(2, 0);
 
         var emptyByRectangular = empty.Multiply(emptyRectangular);
-        var emptyBySquare = empty.Multiply(new SquareMatrix<int>(0));
+        var emptyBySquare = empty.Multiply(new RowMajorSquareMatrix<int>(0));
         var squareByEmptyColumns = square.Multiply(emptyColumns);
 
         var rectangularResult = Assert.IsType<RowMajorMatrix<int>>(emptyByRectangular);
         Assert.Equal(0, rectangularResult.RowCount);
         Assert.Equal(3, rectangularResult.ColumnCount);
 
-        Assert.IsType<SquareMatrix<int>>(emptyBySquare);
+        Assert.IsType<RowMajorSquareMatrix<int>>(emptyBySquare);
 
         var emptyColumnsResult = Assert.IsType<RowMajorMatrix<int>>(squareByEmptyColumns);
         Assert.Equal(2, emptyColumnsResult.RowCount);
@@ -859,7 +859,7 @@ public class SquareMatrixTests
     [Fact]
     public void InterfaceMultiply_MismatchedDimensions_ThrowsArgumentException()
     {
-        IMatrix<int> left = new SquareMatrix<int>(2);
+        IMatrix<int> left = new RowMajorSquareMatrix<int>(2);
         var right = new RowMajorMatrix<int>(3, 2);
 
         Assert.Throws<ArgumentException>(() => left.Multiply(right));
@@ -872,7 +872,7 @@ public class SquareMatrixTests
             1, 2,
             3, 4);
 
-        var result = Assert.IsType<SquareMatrix<int>>(m.Multiply(3));
+        var result = Assert.IsType<RowMajorSquareMatrix<int>>(m.Multiply(3));
 
         Assert.Equal([3, 6, 9, 12], ReadValues(result));
     }
@@ -880,7 +880,7 @@ public class SquareMatrixTests
     [Fact]
     public void UnsupportedPublicOperations_ThrowNotImplementedException()
     {
-        var m = new SquareMatrix<int>(2);
+        var m = new RowMajorSquareMatrix<int>(2);
 
         Assert.Throws<NotImplementedException>(() => m.IsSkewSymmetric());
         Assert.Throws<NotImplementedException>(() => m.IsInvertible());
@@ -899,7 +899,7 @@ public class SquareMatrixTests
     [Fact]
     public void UnsupportedInterfaceOperations_ThrowNotImplementedException()
     {
-        IMatrix<int> m = new SquareMatrix<int>(2);
+        IMatrix<int> m = new RowMajorSquareMatrix<int>(2);
 
         Assert.Throws<NotImplementedException>(() => m.IsSkewSymmetric());
         Assert.Throws<NotImplementedException>(() => m.IsInvertible());
@@ -915,11 +915,11 @@ public class SquareMatrixTests
         Assert.Throws<NotImplementedException>(() => m.Adjugate());
     }
 
-    private static SquareMatrix<int> CreateSquare(int size, params int[] values)
+    private static RowMajorSquareMatrix<int> CreateSquare(int size, params int[] values)
     {
         Assert.Equal(size * size, values.Length);
 
-        var matrix = new SquareMatrix<int>(size);
+        var matrix = new RowMajorSquareMatrix<int>(size);
 
         for (int i = 0; i < values.Length; i++)
         {
@@ -931,7 +931,7 @@ public class SquareMatrixTests
 
     private static void VerifyTransposeInPlace<T>(int size) where T : INumberBase<T>
     {
-        var matrix = new SquareMatrix<T>(size);
+        var matrix = new RowMajorSquareMatrix<T>(size);
         Span<T> values = matrix.AsSpan();
         var original = new T[size * size];
 

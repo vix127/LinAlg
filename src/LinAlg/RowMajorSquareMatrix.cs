@@ -8,7 +8,7 @@ namespace LinAlg;
 /// Represents a square matrix of elements of type <typeparamref name="T"/>.
 /// </summary>
 /// <typeparam name="T">The numeric element type.</typeparam>
-public sealed class SquareMatrix<T> : IMatrix<T>
+public sealed class RowMajorSquareMatrix<T> : IMatrix<T>
     where T : INumberBase<T>
 {
     private readonly int _size;
@@ -45,7 +45,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="size">The number of rows and columns.</param>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="size"/> is negative.</exception>
     /// <exception cref="OverflowException">The total number of elements exceeds the maximum array length.</exception>
-    public SquareMatrix(int size)
+    public RowMajorSquareMatrix(int size)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(size);
 
@@ -55,7 +55,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
         _values = new T[length];
     }
 
-    private SquareMatrix(int size, T[] values)
+    private RowMajorSquareMatrix(int size, T[] values)
     {
         _size = size;
         _values = values;
@@ -185,12 +185,12 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// Returns the transpose of the matrix.
     /// </summary>
     /// <returns>A new matrix with rows and columns swapped.</returns>
-    public SquareMatrix<T> Transpose()
+    public RowMajorSquareMatrix<T> Transpose()
     {
         if (_size is 0)
-            return new SquareMatrix<T>(0);
+            return new RowMajorSquareMatrix<T>(0);
 
-        var result = new SquareMatrix<T>(_size);
+        var result = new RowMajorSquareMatrix<T>(_size);
 
         for (int row = 0; row < _size; row++)
         {
@@ -217,7 +217,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="other">The matrix to multiply by.</param>
     /// <returns>A new matrix containing the matrix product.</returns>
     /// <exception cref="ArgumentException">The size of <paramref name="other"/> does not match this matrix.</exception>
-    public SquareMatrix<T> MultiplyBy(SquareMatrix<T> other)
+    public RowMajorSquareMatrix<T> MultiplyBy(RowMajorSquareMatrix<T> other)
     {
         if (_size != other._size)
         {
@@ -227,10 +227,10 @@ public sealed class SquareMatrix<T> : IMatrix<T>
         }
 
         if (_size is 0)
-            return new SquareMatrix<T>(0);
+            return new RowMajorSquareMatrix<T>(0);
 
         T[] result = MatrixMultiplier.Multiply(_values, other._values, _size, _size, _size);
-        return new SquareMatrix<T>(_size, result);
+        return new RowMajorSquareMatrix<T>(_size, result);
     }
 
     /// <summary>
@@ -238,13 +238,13 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// </summary>
     /// <param name="scalar">The scalar value to multiply each element by.</param>
     /// <returns>A new matrix containing the scaled elements.</returns>
-    public SquareMatrix<T> Multiply(T scalar)
+    public RowMajorSquareMatrix<T> Multiply(T scalar)
     {
         if (_size is 0)
-            return new SquareMatrix<T>(0);
+            return new RowMajorSquareMatrix<T>(0);
 
         T[] result = MatrixScalarMultiplier.Multiply(_values, scalar);
-        return new SquareMatrix<T>(_size, result);
+        return new RowMajorSquareMatrix<T>(_size, result);
     }
 
     /// <summary>
@@ -514,7 +514,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <summary>
     /// Returns the multiplicative inverse of this matrix.
     /// </summary>
-    public SquareMatrix<T> Inverse()
+    public RowMajorSquareMatrix<T> Inverse()
     {
         throw new NotImplementedException();
     }
@@ -522,7 +522,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <summary>
     /// Returns the submatrix obtained by deleting the specified row and column.
     /// </summary>
-    public SquareMatrix<T> Minor(int row, int column)
+    public RowMajorSquareMatrix<T> Minor(int row, int column)
     {
         throw new NotImplementedException();
     }
@@ -538,7 +538,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <summary>
     /// Returns the adjugate (classical adjoint) of this matrix.
     /// </summary>
-    public SquareMatrix<T> Adjugate()
+    public RowMajorSquareMatrix<T> Adjugate()
     {
         throw new NotImplementedException();
     }
@@ -549,7 +549,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="other">The matrix to add.</param>
     /// <returns>A new matrix containing the element-wise sum.</returns>
     /// <exception cref="ArgumentException">The size of <paramref name="other"/> does not match this matrix.</exception>
-    public SquareMatrix<T> Add(SquareMatrix<T> other)
+    public RowMajorSquareMatrix<T> Add(RowMajorSquareMatrix<T> other)
     {
         if (_size != other._size)
         {
@@ -567,7 +567,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="other">The matrix to subtract.</param>
     /// <returns>A new matrix containing the element-wise difference.</returns>
     /// <exception cref="ArgumentException">The size of <paramref name="other"/> does not match this matrix.</exception>
-    public SquareMatrix<T> Subtract(SquareMatrix<T> other)
+    public RowMajorSquareMatrix<T> Subtract(RowMajorSquareMatrix<T> other)
     {
         if (_size != other._size)
         {
@@ -586,7 +586,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="right">The second matrix.</param>
     /// <returns>A new matrix containing the element-wise sum.</returns>
     /// <exception cref="ArgumentException">The sizes of <paramref name="left"/> and <paramref name="right"/> do not match.</exception>
-    public static SquareMatrix<T> operator +(SquareMatrix<T> left, SquareMatrix<T> right)
+    public static RowMajorSquareMatrix<T> operator +(RowMajorSquareMatrix<T> left, RowMajorSquareMatrix<T> right)
     {
         return left.Add(right);
     }
@@ -598,7 +598,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="right">The matrix to subtract.</param>
     /// <returns>A new matrix containing the element-wise difference.</returns>
     /// <exception cref="ArgumentException">The sizes of <paramref name="left"/> and <paramref name="right"/> do not match.</exception>
-    public static SquareMatrix<T> operator -(SquareMatrix<T> left, SquareMatrix<T> right)
+    public static RowMajorSquareMatrix<T> operator -(RowMajorSquareMatrix<T> left, RowMajorSquareMatrix<T> right)
     {
         return left.Subtract(right);
     }
@@ -610,7 +610,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="right">The right matrix.</param>
     /// <returns>A new matrix containing the matrix product.</returns>
     /// <exception cref="ArgumentException">The sizes of <paramref name="left"/> and <paramref name="right"/> do not match.</exception>
-    public static SquareMatrix<T> operator *(SquareMatrix<T> left, SquareMatrix<T> right)
+    public static RowMajorSquareMatrix<T> operator *(RowMajorSquareMatrix<T> left, RowMajorSquareMatrix<T> right)
     {
         return left.MultiplyBy(right);
     }
@@ -621,7 +621,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="matrix">The matrix to scale.</param>
     /// <param name="scalar">The scalar value to multiply each element by.</param>
     /// <returns>A new matrix containing the scaled elements.</returns>
-    public static SquareMatrix<T> operator *(SquareMatrix<T> matrix, T scalar)
+    public static RowMajorSquareMatrix<T> operator *(RowMajorSquareMatrix<T> matrix, T scalar)
     {
         return matrix.Multiply(scalar);
     }
@@ -632,7 +632,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
     /// <param name="scalar">The scalar value to multiply each element by.</param>
     /// <param name="matrix">The matrix to scale.</param>
     /// <returns>A new matrix containing the scaled elements.</returns>
-    public static SquareMatrix<T> operator *(T scalar, SquareMatrix<T> matrix)
+    public static RowMajorSquareMatrix<T> operator *(T scalar, RowMajorSquareMatrix<T> matrix)
     {
         return matrix.Multiply(scalar);
     }
@@ -666,10 +666,10 @@ public sealed class SquareMatrix<T> : IMatrix<T>
                 nameof(other));
         }
 
-        if (other is SquareMatrix<T> square)
+        if (other is RowMajorSquareMatrix<T> square)
             return AddValues(square);
 
-        var result = new SquareMatrix<T>(_size);
+        var result = new RowMajorSquareMatrix<T>(_size);
 
         for (int row = 0; row < _size; row++)
         {
@@ -691,10 +691,10 @@ public sealed class SquareMatrix<T> : IMatrix<T>
                 nameof(other));
         }
 
-        if (other is SquareMatrix<T> square)
+        if (other is RowMajorSquareMatrix<T> square)
             return SubtractValues(square);
 
-        var result = new SquareMatrix<T>(_size);
+        var result = new RowMajorSquareMatrix<T>(_size);
 
         for (int row = 0; row < _size; row++)
         {
@@ -716,7 +716,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
                 nameof(other));
         }
 
-        if (other is SquareMatrix<T> square)
+        if (other is RowMajorSquareMatrix<T> square)
             return MultiplyBy(square);
 
         int columns = other.ColumnCount;
@@ -724,7 +724,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
         if (_size is 0 || columns is 0)
         {
             return _size == columns
-                ? new SquareMatrix<T>(_size)
+                ? new RowMajorSquareMatrix<T>(_size)
                 : new RowMajorMatrix<T>(_size, columns);
         }
 
@@ -741,7 +741,7 @@ public sealed class SquareMatrix<T> : IMatrix<T>
         T[] values = MatrixMultiplier.Multiply(_values, right, _size, _size, columns);
 
         if (_size == columns)
-            return new SquareMatrix<T>(_size, values);
+            return new RowMajorSquareMatrix<T>(_size, values);
 
         var result = new RowMajorMatrix<T>(_size, columns);
 
@@ -761,12 +761,12 @@ public sealed class SquareMatrix<T> : IMatrix<T>
         return Multiply(scalar);
     }
 
-    private SquareMatrix<T> AddValues(SquareMatrix<T> other)
+    private RowMajorSquareMatrix<T> AddValues(RowMajorSquareMatrix<T> other)
     {
         if (_size is 0)
-            return new SquareMatrix<T>(0);
+            return new RowMajorSquareMatrix<T>(0);
 
-        var result = new SquareMatrix<T>(_size);
+        var result = new RowMajorSquareMatrix<T>(_size);
 
         for (int i = 0; i < _values.Length; i++)
         {
@@ -776,12 +776,12 @@ public sealed class SquareMatrix<T> : IMatrix<T>
         return result;
     }
 
-    private SquareMatrix<T> SubtractValues(SquareMatrix<T> other)
+    private RowMajorSquareMatrix<T> SubtractValues(RowMajorSquareMatrix<T> other)
     {
         if (_size is 0)
-            return new SquareMatrix<T>(0);
+            return new RowMajorSquareMatrix<T>(0);
 
-        var result = new SquareMatrix<T>(_size);
+        var result = new RowMajorSquareMatrix<T>(_size);
 
         for (int i = 0; i < _values.Length; i++)
         {

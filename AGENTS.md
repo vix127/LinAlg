@@ -49,8 +49,6 @@ LinAlg/
   - `fix/<name>` for bug fixes
   - `test/<name>` for test-only changes
   - `refactor/<name>` for refactors
-- If an AI model was involved in making a change, it should attribute itself in the commit message (e.g. `Co-Authored-By: Claude Code <noreply@anthropic.com>`).
-
 ## Development
 
 - Target framework: `net11.0` (dotnet SDK 11.x). Solution: `LinAlg.slnx`.

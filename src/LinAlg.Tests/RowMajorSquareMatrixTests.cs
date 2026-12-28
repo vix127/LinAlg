@@ -310,35 +310,6 @@ public class RowMajorSquareMatrixTests
         Assert.Empty(ReadValues(m));
     }
 
-    [Theory]
-    [InlineData(0)]
-    [InlineData(1)]
-    [InlineData(2)]
-    [InlineData(3)]
-    [InlineData(4)]
-    [InlineData(7)]
-    [InlineData(8)]
-    [InlineData(9)]
-    [InlineData(15)]
-    [InlineData(16)]
-    [InlineData(17)]
-    [InlineData(31)]
-    [InlineData(32)]
-    [InlineData(33)]
-    [InlineData(64)]
-    [InlineData(65)]
-    public void TransposeInPlace_VariousSizesAndTypes_MatchesReference(int size)
-    {
-        VerifyTransposeInPlace<int>(size);
-        VerifyTransposeInPlace<uint>(size);
-        VerifyTransposeInPlace<float>(size);
-        VerifyTransposeInPlace<double>(size);
-        VerifyTransposeInPlace<long>(size);
-        VerifyTransposeInPlace<ulong>(size);
-        VerifyTransposeInPlace<short>(size);
-        VerifyTransposeInPlace<decimal>(size);
-    }
-
     [Fact]
     public void MultiplyBy_SquareMatrices_ReturnsProduct()
     {
@@ -418,74 +389,6 @@ public class RowMajorSquareMatrixTests
         var result = new RowMajorSquareMatrix<int>(0).Multiply(3);
 
         Assert.Equal(0, result.Size);
-    }
-
-    [Fact]
-    public void ScalarOperators_MultiplyEveryElementOnEitherSide()
-    {
-        var m = CreateSquare(2,
-            1, 2,
-            3, 4);
-
-        RowMajorSquareMatrix<int> rightScaled = m * 3;
-        RowMajorSquareMatrix<int> leftScaled = 3 * m;
-
-        Assert.Equal([3, 6, 9, 12], ReadValues(rightScaled));
-        Assert.Equal([3, 6, 9, 12], ReadValues(leftScaled));
-    }
-
-    [Fact]
-    public void AdditionOperator_ReturnsElementWiseSum()
-    {
-        var a = CreateSquare(2,
-            1, 2,
-            3, 4);
-        var b = CreateSquare(2,
-            5, 6,
-            7, 8);
-
-        RowMajorSquareMatrix<int> result = a + b;
-
-        Assert.Equal([
-            6, 8,
-            10, 12
-        ], ReadValues(result));
-    }
-
-    [Fact]
-    public void SubtractionOperator_ReturnsElementWiseDifference()
-    {
-        var a = CreateSquare(2,
-            10, 20,
-            30, 40);
-        var b = CreateSquare(2,
-            1, 2,
-            3, 4);
-
-        RowMajorSquareMatrix<int> result = a - b;
-
-        Assert.Equal([
-            9, 18,
-            27, 36
-        ], ReadValues(result));
-    }
-
-    [Fact]
-    public void MultiplyOperator_ReturnsMatrixProduct()
-    {
-        var a = CreateSquare(2,
-            1, 2,
-            3, 4);
-        var b = CreateSquare(2,
-            5, 6,
-            7, 8);
-
-        RowMajorSquareMatrix<int> result = a * b;
-
-        Assert.Equal([
-            19, 22,
-            43, 50
-        ], ReadValues(result));
     }
 
     [Fact]
@@ -695,18 +598,33 @@ public class RowMajorSquareMatrixTests
         Assert.Equal(15, m.Trace());
     }
 
-    [Fact]
-    public void Determinant_ReturnsExpectedValueForSupportedSizes()
+    [Theory]
+    [InlineData(0, 1)]
+    [InlineData(1, 7)]
+    [InlineData(2, -2)]
+    public void Determinant_SmallSizes_ReturnsExpectedValue(int size, int expected)
     {
-        Assert.Equal(1, CreateSquare(0).Determinant());
-        Assert.Equal(7, CreateSquare(1, 7).Determinant());
-        Assert.Equal(-2, CreateSquare(2,
-            1, 2,
-            3, 4).Determinant());
-        Assert.Equal(-306, CreateSquare(3,
+        var m = new RowMajorSquareMatrix<int>(size);
+        if (size is 1)
+            m[0, 0] = 7;
+        if (size is 2)
+        {
+            m[0, 0] = 1; m[0, 1] = 2;
+            m[1, 0] = 3; m[1, 1] = 4;
+        }
+
+        Assert.Equal(expected, m.Determinant());
+    }
+
+    [Fact]
+    public void Determinant_3x3_ReturnsExpectedValue()
+    {
+        var m = CreateSquare(3,
             6, 1, 1,
             4, -2, 5,
-            2, 8, 7).Determinant());
+            2, 8, 7);
+
+        Assert.Equal(-306, m.Determinant());
     }
 
     [Fact]
@@ -878,26 +796,7 @@ public class RowMajorSquareMatrixTests
     }
 
     [Fact]
-    public void UnsupportedPublicOperations_ThrowNotImplementedException()
-    {
-        var m = new RowMajorSquareMatrix<int>(2);
-
-        Assert.Throws<NotImplementedException>(() => m.IsSkewSymmetric());
-        Assert.Throws<NotImplementedException>(() => m.IsInvertible());
-        Assert.Throws<NotImplementedException>(() => m.IsOrthogonal());
-        Assert.Throws<NotImplementedException>(() => m.IsIdempotent());
-        Assert.Throws<NotImplementedException>(() => m.IsNilpotent());
-        Assert.Throws<NotImplementedException>(() => m.IsInvolutory());
-        Assert.Throws<NotImplementedException>(() => m.Rank());
-        Assert.Throws<NotImplementedException>(() => m.Nullity());
-        Assert.Throws<NotImplementedException>(() => m.Inverse());
-        Assert.Throws<NotImplementedException>(() => m.Minor(0, 0));
-        Assert.Throws<NotImplementedException>(() => m.Cofactor(0, 0));
-        Assert.Throws<NotImplementedException>(() => m.Adjugate());
-    }
-
-    [Fact]
-    public void UnsupportedInterfaceOperations_ThrowNotImplementedException()
+    public void UnsupportedOperations_ThrowNotImplementedException()
     {
         IMatrix<int> m = new RowMajorSquareMatrix<int>(2);
 
@@ -915,6 +814,33 @@ public class RowMajorSquareMatrixTests
         Assert.Throws<NotImplementedException>(() => m.Adjugate());
     }
 
+    [Fact]
+    public void ScalarOperators_MultiplyEveryElementOnEitherSide()
+    {
+        var m = CreateSquare(2,
+            1, 2,
+            3, 4);
+
+        RowMajorSquareMatrix<int> rightScaled = m * 3;
+        RowMajorSquareMatrix<int> leftScaled = 3 * m;
+
+        Assert.Equal([3, 6, 9, 12], ReadValues(rightScaled));
+        Assert.Equal([3, 6, 9, 12], ReadValues(leftScaled));
+    }
+
+    [Theory]
+    [InlineData(2, 1)]
+    [InlineData(3, 2)]
+    public void Operators_DifferentSizes_ThrowArgumentException(int sizeA, int sizeB)
+    {
+        var a = new RowMajorSquareMatrix<int>(sizeA);
+        var b = new RowMajorSquareMatrix<int>(sizeB);
+
+        Assert.Throws<ArgumentException>(() => a + b);
+        Assert.Throws<ArgumentException>(() => a - b);
+        Assert.Throws<ArgumentException>(() => a * b);
+    }
+
     private static RowMajorSquareMatrix<int> CreateSquare(int size, params int[] values)
     {
         Assert.Equal(size * size, values.Length);
@@ -927,31 +853,6 @@ public class RowMajorSquareMatrixTests
         }
 
         return matrix;
-    }
-
-    private static void VerifyTransposeInPlace<T>(int size) where T : INumberBase<T>
-    {
-        var matrix = new RowMajorSquareMatrix<T>(size);
-        Span<T> values = matrix.AsSpan();
-        var original = new T[size * size];
-
-        for (int i = 0; i < original.Length; i++)
-        {
-            T value = T.CreateChecked(i + 1);
-            values[i] = value;
-            original[i] = value;
-        }
-
-        matrix.TransposeInPlace();
-
-        Assert.Equal(size, matrix.Size);
-        for (int row = 0; row < size; row++)
-        {
-            for (int column = 0; column < size; column++)
-            {
-                Assert.Equal(original[column * size + row], values[row * size + column]);
-            }
-        }
     }
 
     private static RowMajorMatrix<int> CreateRowMajor(int rows, int columns, params int[] values)

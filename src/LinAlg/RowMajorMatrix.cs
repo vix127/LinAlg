@@ -223,9 +223,12 @@ public class RowMajorMatrix<T> : IMatrix<T>
     /// </summary>
     /// <param name="other">The matrix to multiply by.</param>
     /// <returns>A new matrix containing the matrix product.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="other" /> is <see langword="null" />.</exception>
     /// <exception cref="ArgumentException">The column count of this matrix does not match the row count of <paramref name="other" />.</exception>
     public RowMajorMatrix<T> MultiplyBy(RowMajorMatrix<T> other)
     {
+        ArgumentNullException.ThrowIfNull(other);
+
         if (_columns != other._rows)
         {
             throw new ArgumentException(
@@ -594,9 +597,12 @@ public class RowMajorMatrix<T> : IMatrix<T>
     /// </summary>
     /// <param name="other">The matrix to add.</param>
     /// <returns>A new matrix containing the element-wise sum.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="other"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The dimensions of <paramref name="other"/> do not match this matrix.</exception>
     public IMatrix<T> Add(IMatrix<T> other)
     {
+        ArgumentNullException.ThrowIfNull(other);
+
         if (_rows != other.RowCount || _columns != other.ColumnCount)
         {
             throw new ArgumentException(
@@ -635,9 +641,12 @@ public class RowMajorMatrix<T> : IMatrix<T>
     /// </summary>
     /// <param name="other">The matrix to subtract.</param>
     /// <returns>A new matrix containing the element-wise difference.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="other"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The dimensions of <paramref name="other"/> do not match this matrix.</exception>
     public IMatrix<T> Subtract(IMatrix<T> other)
     {
+        ArgumentNullException.ThrowIfNull(other);
+
         if (_rows != other.RowCount || _columns != other.ColumnCount)
         {
             throw new ArgumentException(

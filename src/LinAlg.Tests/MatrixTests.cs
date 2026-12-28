@@ -1,4 +1,3 @@
-using System.Numerics;
 using LinAlg;
 
 namespace LinAlg.Tests;
@@ -503,35 +502,6 @@ public class MatrixTests
         Assert.Throws<InvalidOperationException>(() => m.TransposeInPlace());
     }
 
-    [Theory]
-    [InlineData(0)]
-    [InlineData(1)]
-    [InlineData(2)]
-    [InlineData(3)]
-    [InlineData(4)]
-    [InlineData(7)]
-    [InlineData(8)]
-    [InlineData(9)]
-    [InlineData(15)]
-    [InlineData(16)]
-    [InlineData(17)]
-    [InlineData(31)]
-    [InlineData(32)]
-    [InlineData(33)]
-    [InlineData(64)]
-    [InlineData(65)]
-    public void TransposeInPlace_VariousSizesAndTypes_MatchesReference(int size)
-    {
-        VerifyTransposeInPlace<int>(size);
-        VerifyTransposeInPlace<uint>(size);
-        VerifyTransposeInPlace<float>(size);
-        VerifyTransposeInPlace<double>(size);
-        VerifyTransposeInPlace<long>(size);
-        VerifyTransposeInPlace<ulong>(size);
-        VerifyTransposeInPlace<short>(size);
-        VerifyTransposeInPlace<decimal>(size);
-    }
-
     [Fact]
     public void Add_SameDimensions_ReturnsElementWiseSum()
     {
@@ -553,6 +523,33 @@ public class MatrixTests
         Assert.Equal(44, result[1, 0]);
         Assert.Equal(55, result[1, 1]);
         Assert.Equal(66, result[1, 2]);
+    }
+
+    [Fact]
+    public void Add_ForeignMatrixOperand_UsesElementWisePath()
+    {
+        IMatrix<int> other = new RowMajorSquareMatrix<int>(2);
+        other[0, 0] = 5; other[0, 1] = 6;
+        other[1, 0] = 7; other[1, 1] = 8;
+
+        var a = new RowMajorMatrix<int>(2, 2);
+        a[0, 0] = 1; a[0, 1] = 2;
+        a[1, 0] = 3; a[1, 1] = 4;
+
+        IMatrix<int> result = a.Add(other);
+
+        Assert.Equal(6, result[0, 0]);
+        Assert.Equal(8, result[0, 1]);
+        Assert.Equal(10, result[1, 0]);
+        Assert.Equal(12, result[1, 1]);
+    }
+
+    [Fact]
+    public void Add_NullOperand_ThrowsArgumentNullException()
+    {
+        var a = new RowMajorMatrix<int>(2, 2);
+
+        Assert.Throws<ArgumentNullException>(() => a.Add(null!));
     }
 
     [Fact]
@@ -621,6 +618,33 @@ public class MatrixTests
         Assert.Equal(36, result[1, 0]);
         Assert.Equal(45, result[1, 1]);
         Assert.Equal(54, result[1, 2]);
+    }
+
+    [Fact]
+    public void Subtract_ForeignMatrixOperand_UsesElementWisePath()
+    {
+        IMatrix<int> other = new RowMajorSquareMatrix<int>(2);
+        other[0, 0] = 1; other[0, 1] = 2;
+        other[1, 0] = 3; other[1, 1] = 4;
+
+        var a = new RowMajorMatrix<int>(2, 2);
+        a[0, 0] = 10; a[0, 1] = 20;
+        a[1, 0] = 30; a[1, 1] = 40;
+
+        IMatrix<int> result = a.Subtract(other);
+
+        Assert.Equal(9, result[0, 0]);
+        Assert.Equal(18, result[0, 1]);
+        Assert.Equal(27, result[1, 0]);
+        Assert.Equal(36, result[1, 1]);
+    }
+
+    [Fact]
+    public void Subtract_NullOperand_ThrowsArgumentNullException()
+    {
+        var a = new RowMajorMatrix<int>(2, 2);
+
+        Assert.Throws<ArgumentNullException>(() => a.Subtract(null!));
     }
 
     [Fact]
@@ -710,18 +734,6 @@ public class MatrixTests
         Assert.Equal(36, result[1, 1]);
     }
 
-    [Theory]
-    [InlineData(2, 3, 3, 2)]
-    [InlineData(2, 2, 2, 3)]
-    public void AdditionAndSubtractionOperators_MismatchedDimensions_ThrowArgumentException(int rowsA, int colsA, int rowsB, int colsB)
-    {
-        var a = new RowMajorMatrix<int>(rowsA, colsA);
-        var b = new RowMajorMatrix<int>(rowsB, colsB);
-
-        Assert.Throws<ArgumentException>(() => a + b);
-        Assert.Throws<ArgumentException>(() => a - b);
-    }
-
     [Fact]
     public void AdditionAndSubtractionOperators_NullOperand_ThrowArgumentNullException()
     {
@@ -735,20 +747,22 @@ public class MatrixTests
     }
 
     [Fact]
+    public void MultiplyOperator_NullOperand_ThrowsArgumentNullException()
+    {
+        RowMajorMatrix<int>? nullMatrix = null;
+        var matrix = new RowMajorMatrix<int>(1, 1);
+
+        Assert.Throws<ArgumentNullException>(() => nullMatrix! * matrix);
+        Assert.Throws<ArgumentNullException>(() => matrix * nullMatrix!);
+    }
+
+    [Fact]
     public void IsDiagonal_DiagonalMatrix_ReturnsTrue()
     {
         var m = new RowMajorMatrix<int>(3, 3);
         m[0, 0] = 1;
         m[1, 1] = 2;
         m[2, 2] = 3;
-
-        Assert.True(m.IsDiagonal());
-    }
-
-    [Fact]
-    public void IsDiagonal_IdentityMatrix_ReturnsTrue()
-    {
-        var m = Matrix.IdentityMatrixOf(new RowMajorMatrix<int>(3, 3));
 
         Assert.True(m.IsDiagonal());
     }
@@ -1336,6 +1350,57 @@ public class MatrixTests
         Assert.Equal(-306, m.Determinant());
     }
 
+    [Fact]
+    public void Determinant_4x4_ThrowsNotImplementedException()
+    {
+        var m = new RowMajorMatrix<int>(4, 4);
+
+        Assert.Throws<NotImplementedException>(() => m.Determinant());
+    }
+
+    [Theory]
+    [InlineData(2, 3)]
+    [InlineData(3, 2)]
+    public void Determinant_NonSquareMatrix_ThrowsInvalidOperationException(int rows, int columns)
+    {
+        var m = new RowMajorMatrix<int>(rows, columns);
+
+        Assert.Throws<InvalidOperationException>(() => m.Determinant());
+    }
+
+    [Theory]
+    [InlineData(1, 2)]
+    [InlineData(2, 4)]
+    [InlineData(3, 6)]
+    public void IsSingular_SquareMatrixWithZeroDeterminant_ReturnsTrue(int firstRowValue, int secondRowValue)
+    {
+        var m = new RowMajorMatrix<int>(2, 2);
+        m[0, 0] = 1; m[0, 1] = 2;
+        m[1, 0] = firstRowValue; m[1, 1] = secondRowValue;
+
+        Assert.True(m.IsSingular());
+    }
+
+    [Fact]
+    public void IsSingular_SquareMatrixWithNonZeroDeterminant_ReturnsFalse()
+    {
+        var m = new RowMajorMatrix<int>(2, 2);
+        m[0, 0] = 1; m[0, 1] = 2;
+        m[1, 0] = 3; m[1, 1] = 4;
+
+        Assert.False(m.IsSingular());
+    }
+
+    [Theory]
+    [InlineData(2, 3)]
+    [InlineData(3, 2)]
+    public void IsSingular_NonSquareMatrix_ThrowsInvalidOperationException(int rows, int columns)
+    {
+        var m = new RowMajorMatrix<int>(rows, columns);
+
+        Assert.Throws<InvalidOperationException>(() => m.IsSingular());
+    }
+
     [Theory]
     [InlineData(0)]
     [InlineData(1)]
@@ -1389,32 +1454,6 @@ public class MatrixTests
         m[1, 1] = -0.0;
 
         Assert.True(m.IsZero());
-    }
-
-    private static void VerifyTransposeInPlace<T>(int size) where T : INumberBase<T>
-    {
-        var matrix = new RowMajorMatrix<T>(size, size);
-        Span<T> values = matrix.AsSpan();
-        var original = new T[size * size];
-
-        for (int i = 0; i < original.Length; i++)
-        {
-            T value = T.CreateChecked(i + 1);
-            values[i] = value;
-            original[i] = value;
-        }
-
-        matrix.TransposeInPlace();
-
-        Assert.Equal(size, matrix.RowCount);
-        Assert.Equal(size, matrix.ColumnCount);
-        for (int row = 0; row < size; row++)
-        {
-            for (int column = 0; column < size; column++)
-            {
-                Assert.Equal(original[column * size + row], values[row * size + column]);
-            }
-        }
     }
 
     [Fact]

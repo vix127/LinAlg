@@ -13,6 +13,14 @@ public class MatrixMultiplyTests
         Assert.Throws<ArgumentException>(() => a.MultiplyBy(b));
     }
 
+    [Fact]
+    public void MultiplyBy_NullOperand_ThrowsArgumentNullException()
+    {
+        var a = new RowMajorMatrix<int>(2, 2);
+
+        Assert.Throws<ArgumentNullException>(() => a.MultiplyBy(null!));
+    }
+
     [Theory]
     [InlineData(0, 0, 0)]
     [InlineData(0, 3, 2)]
